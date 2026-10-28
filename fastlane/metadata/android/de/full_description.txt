@@ -29,7 +29,10 @@ Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. 
 Erhalte regelmäßige Erinnerungen für dein Kopfrechentraining. Die Benachrichtigungen werden am frühen Abend (nach 18 Uhr) gesendet und können täglich, alle drei Tage oder wöchentlich geplant werden.
 
 Anpassbare Benutzeroberfläche
-Wähle deine bevorzugte Eingabemethode (Ziffernblock oder Telefon-Tastatur), zeige die Aufgaben horizontal oder vertikal an und passe die Eingaberichtung (links-nach-rechts oder rechts-nach-links) an deine persönlichen Vorlieben an.
+Wähle deine bevorzugte Eingabemethode (Ziffernblock oder Telefon-Tastatur), zeige die Aufgaben horizontal oder vertikal an und passe die Eingaberichtung an deine persönlichen Vorlieben an (links-nach-rechts oder rechts-nach-links).
+
+Sound & Vibration
+Wähle Sound und Vibration für eine unmittelbare Rückmeldung während des Spiels. Beide Optionen können unabhängig voneinander aktiviert oder deaktiviert werden. Die Vibrationsfunktion hängt vom Gerät und den Systemeinstellungen ab.
 
 Übersichtliches Design
 Die App besitzt ein einfaches und minimalistisches Design ohne unnötige Elemente, damit du dich voll und ganz auf das Kopfrechentraining konzentrieren kannst. Es wird sowohl ein Light- als auch ein Dark-Mode unterstützt.

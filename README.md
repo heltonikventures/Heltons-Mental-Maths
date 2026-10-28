@@ -48,10 +48,10 @@ Explore the complete history of all your scored games. You can sort the list by 
 Set up periodic reminders to support regular mental math practice. Notifications are sent in the evening (around 6 p.m.) and can be scheduled daily, every three days, or weekly.
 
 #### Customizable Interface
-Choose your preferred keypad (numeric or phone-style), display math problems horizontally or vertically, and adjust the input direction (left-to-right or right-to-left) to suit your preferences.
+Display math problems horizontally or vertically. Set the input direction to left-to-right or right-to-left. Choose your preferred keypad style, either numeric or phone-style.
 
 #### Sound & Vibration
-Choose sound and/or vibration as feedback during games for clearer, more immediate feedback. Both options can be enabled or disabled independently. Vibration may depend on your device or system settings.
+Choose sound and vibration for clearer, more immediate responses during games. Both options can be enabled or disabled independently. Vibration may depend on your device or system settings.
 
 #### Clean Design
 A simple and minimalist app design with no unnecessary elements or distractions, designed to keep your focus fully on mental math training. Supports both light and dark modes.
