@@ -1,3 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Mental Math</string>
+    <string name="mode_instruction">Välj läge och begränsning</string>
+    <string name="second">s</string>
+    <string name="start">Starta</string>
+    <string name="share_game">Dela spel</string>
+    <string name="random_game">Slumpmässigt spel</string>
+    <string name="history">Historik</string>
+    <string name="right_to_left">Höger till vänster</string>
+    <string name="left_to_right">Vänster till höger</string>
+    <string name="horizontal">Horisontalt</string>
+    <string name="vertical">Vertikalt</string>
+    <string name="reminder_off">Påminnelse av</string>
+    <string name="daily_reminder">Daglig påminnelse</string>
+    <string name="every_three_days">Var 3:e dag</string>
+    <string name="weekly_reminder">Veckovis påminnelse</string>
+    <string name="light_mode">Ljust läge</string>
+    <string name="dark_mode">Mörkt läge</string>
+    <string name="sound_on">Ljud på</string>
+    <string name="sound_off">Ljud av</string>
+    <string name="vibration_on">Vibration på</string>
+    <string name="vibration_off">Vibration av</string>
+    <string name="difficulty_addition">Svårighetsgrad för addition</string>
+    <string name="difficulty_subtraction">Svårighetsgrad för subtraktion</string>
+    <string name="difficulty_multiplication">Svårighetsgrad för multiplikation</string>
+    <string name="difficulty_division">Svårighetsgrad för division</string>
+    <string name="time_spent">Förbrukad tid</string>
+    <string name="problems_completed">Lösta problem</string>
+    <string name="correct_answers">Korrekta svar</string>
+    <string name="incorrect_answers">Felaktiga svar</string>
+    <string name="avg_time_per_correct_answer">Förbrukad tid per korrekt svar</string>
+    <string name="score">Poäng</string>
+    <string name="problem">Problem</string>
+    <string name="status">Status</string>
+    <string name="status_correct">Korrekt</string>
+    <string name="status_incorrect">Fel</string>
+    <string name="status_skipped">Överhoppad</string>
+    <string name="notification_popup_confirmation_text">Öppna inställningarna</string>
+    <string name="reset_app_popup_title">Nollställ appen?</string>
+    <string name="draw_title">Oavgjort</string>
+    <string name="result_popup_confirmation_text">Dela</string>
 </resources>
