@@ -97,8 +97,9 @@ fun ResultScreen(
     var hasCapturedCoordinates by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val navigatedFromHistory = resultViewModel.navigatedFromHistory.collectAsState().value
+    val showLoadedGameRecord = resultViewModel.showLoadedGameRecord.collectAsState().value
     val resultGameRecord =
-        if (resultViewModel.showLoadedGameRecord.collectAsState().value) {
+        if (showLoadedGameRecord) {
             resultViewModel.loadedGameRecord.collectAsState().value
         } else {
             resultViewModel.lastGameRecord.collectAsState().value
@@ -251,11 +252,19 @@ fun ResultScreen(
         }
     )
 
-    // play the feedback only once per pop up, also across configuration changes
-    var feedbackPlayed by rememberSaveable(popUp) { mutableStateOf(false) }
+    var screenOpenFeedbackChecked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (screenOpenFeedbackChecked) return@LaunchedEffect
+        screenOpenFeedbackChecked = true
+        if (!showLoadedGameRecord && popUp == null) {
+            resultViewModel.playResultFeedback()
+        }
+    }
+
+    var currentPopUpFeedbackPlayed by rememberSaveable(popUp) { mutableStateOf(false) }
     fun playPopUpFeedback(feedbackType: FeedbackType) {
-        if (!feedbackPlayed) {
-            feedbackPlayed = true
+        if (!currentPopUpFeedbackPlayed) {
+            currentPopUpFeedbackPlayed = true
             resultViewModel.playDelayedFeedback(feedbackType)
         }
     }
@@ -276,12 +285,7 @@ fun ResultScreen(
             val shareMessage = if (linkScore < 0f) {
                 AppLocale.format(stringResource(R.string.result_share_message_waiting), formatScore(currentScore), seed)
             } else {
-                AppLocale.format(
-                    stringResource(R.string.result_share_message),
-                    formatScore(currentScore),
-                    formatScore(linkScore),
-                    seed
-                )
+                AppLocale.format(stringResource(R.string.result_share_message), formatScore(currentScore), formatScore(linkScore), seed)
             }
             LaunchedEffect(popUp) { playPopUpFeedback(gamePopUpInfo.feedbackType) }
             LinkGameResultPopUp(

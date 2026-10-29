@@ -145,6 +145,18 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `answering after the game has ended does not save it again`() = runGameTest {
+        startGame(GameMode.TIMED, limit = 1)
+        advanceTime(1.minutes)
+
+        answerCorrectly()
+
+        val record = gameRecordDao.records.single()
+        assertEquals(0, record.totalAnswers)
+        assertEquals(0, state.totalAnswers)
+    }
+
+    @Test
     fun `survival - running out of time costs a life`() = runGameTest {
         startGame(GameMode.SURVIVAL, limit = 1)
 

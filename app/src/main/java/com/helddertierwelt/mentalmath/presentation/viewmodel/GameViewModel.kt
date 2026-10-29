@@ -160,6 +160,8 @@ class GameViewModel @Inject constructor(
 
     fun submitAnswer() {
         val state = _gameState.value
+        if (!state.isGameStarted) return
+
         val (status, userInput) = evaluateInput(state)
 
         when (state.gameMode) {
@@ -305,37 +307,15 @@ class GameViewModel @Inject constructor(
             val enabledOperators = _gameState.value.enabledOperators
             val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
             val operation = operationSetting.key
-            val difficulty =
-                random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
-            val lastOperands = max(_gameState.value.operand1, _gameState.value.operand2) to min(
-                _gameState.value.operand1,
-                _gameState.value.operand2
-            )
+            val difficulty = random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
+            val lastOperands =
+                max(_gameState.value.operand1, _gameState.value.operand2) to min(_gameState.value.operand1, _gameState.value.operand2)
 
             val mathProblem: MathProblem = when (operation) {
-                Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(
-                    difficulty,
-                    random,
-                    lastOperands
-                )
-
-                Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(
-                    difficulty,
-                    random,
-                    lastOperands
-                )
-
-                Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(
-                    difficulty,
-                    random,
-                    lastOperands
-                )
-
-                Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(
-                    difficulty,
-                    random,
-                    lastOperands
-                )
+                Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(difficulty, random, lastOperands)
             }
 
             val operands = when (operation) {
@@ -370,25 +350,15 @@ class GameViewModel @Inject constructor(
         _disableEnterButton.value = false
     }
 
-    fun endGame() {
+    private fun endGame() {
+        if (!_gameState.value.isGameStarted) return
+
         pauseTimer()
-        saveGameRecord()
-        val gameState = _gameState.value
-        saveState(gameState.copy(isGameStarted = false))
-
-        if (!gameState.isLinkGame) {
-            val correctPercentage = gameState.correctAnswers.toFloat() / gameState.totalAnswers.coerceAtLeast(1)
-
-            val feedbackType = when {
-                correctPercentage == 1f -> FeedbackType.RESULT_PERFECT
-                correctPercentage >= 0.8f -> FeedbackType.RESULT_GOOD
-                correctPercentage >= 0.6f -> FeedbackType.RESULT_OKAY
-                else -> FeedbackType.RESULT_BAD
-            }
-            playDelayedFeedback(feedbackType)
-        }
+        val state = _gameState.value
+        saveState(state.copy(isGameStarted = false))
 
         viewModelScope.launch {
+            saveGameRecord(state)
             _gameEvents.emit(GameEvent.GameFinished)
         }
     }
@@ -404,49 +374,35 @@ class GameViewModel @Inject constructor(
         return (this / 100L) / 10f
     }
 
-    private fun saveGameRecord() {
-        val state = _gameState.value
+    private suspend fun saveGameRecord(state: GameState) {
+        val gameRecord = createGameRecord(
+            state = state,
+            activeScore = calculateScore(state, state.activeTime),
+            totalScore = calculateScore(state, state.totalTime)
+        )
 
-        val activeSeconds = max(0.1f, state.activeTime.toTenths())
-        val totalSeconds = max(0.1f, state.totalTime.toTenths())
-        val activeMinutes = activeSeconds / 60f
-        val totalMinutes = totalSeconds / 60f
+        val newId = gameRecordRepository.insertGameRecord(gameRecord)
+        gameRecordRepository.setLastGameRecord(
+            gameRecord.copy(id = newId.toInt())
+        )
+    }
 
+    private fun calculateScore(state: GameState, time: Long): Float {
+        val seconds = max(0.1f, time.toTenths())
         val correctAnswers = state.correctAnswers.toFloat()
         val totalAnswers = max(1, state.totalAnswers).toFloat()
 
-        fun standardScore(minutes: Float): Float {
-            if (minutes <= 0f || totalAnswers <= 0f) return 0f
+        return when (state.gameMode) {
+            GameMode.PROBLEMS, GameMode.TIMED -> {
+                val minutes = seconds / 60f
+                10f * correctAnswers.pow(2f) / (minutes * totalAnswers)
+            }
 
-            return 10f * correctAnswers.pow(2f) / (minutes * totalAnswers)
-        }
-
-        fun survivalScore(seconds: Float): Float {
-            if (totalAnswers <= 0f) return 0f
-
-            val timeLimit = gameState.value.modeLimit * 10f
-            val timeRatio = seconds / (totalAnswers * timeLimit)
-
-            return (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
-        }
-
-        val (activeScore, totalScore) = if (state.gameMode == GameMode.SURVIVAL) {
-            survivalScore(activeSeconds) to survivalScore(totalSeconds)
-        } else {
-            standardScore(activeMinutes) to standardScore(totalMinutes)
-        }
-
-        val gameRecord = createGameRecord(
-            state = state,
-            activeScore = activeScore,
-            totalScore = totalScore
-        )
-
-        viewModelScope.launch {
-            val newId = gameRecordRepository.insertGameRecord(gameRecord)
-            gameRecordRepository.setLastGameRecord(
-                gameRecord.copy(id = newId.toInt())
-            )
+            GameMode.SURVIVAL -> {
+                val timeLimit = state.modeLimit * 10f
+                val timeRatio = seconds / (totalAnswers * timeLimit)
+                (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
+            }
         }
     }
 
@@ -612,13 +568,6 @@ class GameViewModel @Inject constructor(
 
     fun playFeedback(feedbackType: FeedbackType) {
         feedbackPlayer.play(feedbackType)
-    }
-
-    fun playDelayedFeedback(feedbackType: FeedbackType) {
-        viewModelScope.launch {
-            delay(400.milliseconds)
-            playFeedback(feedbackType)
-        }
     }
 
     private fun setStartTimestamps() {

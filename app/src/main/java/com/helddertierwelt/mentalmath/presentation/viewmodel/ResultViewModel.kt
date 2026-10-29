@@ -138,6 +138,19 @@ class ResultViewModel @Inject constructor(
         feedbackController.play(feedbackType)
     }
 
+    fun playResultFeedback() {
+        val gameRecord = lastGameRecord.value
+        val correctPercentage = gameRecord.correctAnswers.toFloat() / gameRecord.totalAnswers.coerceAtLeast(1)
+
+        val feedbackType = when {
+            correctPercentage == 1f -> FeedbackType.RESULT_PERFECT
+            correctPercentage >= 0.8f -> FeedbackType.RESULT_GOOD
+            correctPercentage >= 0.6f -> FeedbackType.RESULT_OKAY
+            else -> FeedbackType.RESULT_BAD
+        }
+        playDelayedFeedback(feedbackType)
+    }
+
     fun playDelayedFeedback(feedbackType: FeedbackType) {
         viewModelScope.launch {
             delay(400.milliseconds)
