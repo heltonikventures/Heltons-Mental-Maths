@@ -147,7 +147,7 @@ class GameViewModel @Inject constructor(
     fun startGame(seed: Long) {
         _disableEnterButton.value = false
         random = Random(seed)
-        generateNewProblem()
+        nextProblem()
         setStartTimestamps()
         saveState(
             _gameState.value.copy(
@@ -158,7 +158,52 @@ class GameViewModel @Inject constructor(
         startTimer()
     }
 
-    private fun finishProblem(
+    fun submitAnswer() {
+        val state = _gameState.value
+        val (status, userInput) = evaluateInput(state)
+
+        when (state.gameMode) {
+            GameMode.PROBLEMS, GameMode.TIMED -> submitStandard(status, userInput)
+            GameMode.SURVIVAL -> submitSurvival(status, userInput)
+        }
+    }
+
+    private fun submitStandard(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+        if (shouldEndGame()) endGame() else nextProblem()
+    }
+
+    private fun submitSurvival(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+        if (status != ProblemStatus.CORRECT) loseLife()
+
+        if (shouldEndGame()) {
+            endGame()
+        } else {
+            nextProblem()
+            resetSurvivalTimer()
+        }
+    }
+
+    private fun onSurvivalTimeout() = submitSurvival(ProblemStatus.TIMEOUT, "")
+
+    private fun evaluateInput(state: GameState): Pair<ProblemStatus, String> {
+        val status = when (state.input.toIntOrNull()) {
+            null -> ProblemStatus.SKIPPED
+            calculateResult(state) -> ProblemStatus.CORRECT
+            else -> ProblemStatus.INCORRECT
+        }
+
+        val formattedInput = if (state.input.isNotEmpty()) {
+            state.input.trimStart('0').ifEmpty { "0" }
+        } else {
+            ""
+        }
+
+        return status to formattedInput
+    }
+
+    private fun recordAnswer(
         problemStatus: ProblemStatus,
         userInput: String
     ) {
@@ -166,9 +211,9 @@ class GameViewModel @Inject constructor(
 
         val state = _gameState.value
         val newState = when (problemStatus) {
+
             ProblemStatus.CORRECT -> {
                 playFeedback(FeedbackType.CORRECT)
-
                 state.copy(
                     correctAnswers = state.correctAnswers + 1,
                     totalAnswers = state.totalAnswers + 1,
@@ -178,7 +223,6 @@ class GameViewModel @Inject constructor(
 
             ProblemStatus.INCORRECT -> {
                 playFeedback(FeedbackType.WRONG)
-
                 state.copy(
                     wrongAnswers = state.wrongAnswers + 1,
                     totalAnswers = state.totalAnswers + 1,
@@ -188,7 +232,6 @@ class GameViewModel @Inject constructor(
 
             ProblemStatus.SKIPPED -> {
                 playFeedback(FeedbackType.SKIPPED)
-
                 state.copy(
                     skippedAnswers = state.skippedAnswers + 1,
                     totalAnswers = state.totalAnswers + 1,
@@ -198,7 +241,6 @@ class GameViewModel @Inject constructor(
 
             ProblemStatus.TIMEOUT -> {
                 playFeedback(FeedbackType.TIMEOUT)
-
                 state.copy(
                     timeoutAnswers = state.timeoutAnswers + 1,
                     totalAnswers = state.totalAnswers + 1,
@@ -222,49 +264,12 @@ class GameViewModel @Inject constructor(
         )
     }
 
-    fun submitAnswer() {
-        val state = _gameState.value
-        val userInput = state.input.toIntOrNull()
-        val correctResult = calculateResult()
-
-        val status = when (userInput) {
-            null -> ProblemStatus.SKIPPED
-            correctResult -> ProblemStatus.CORRECT
-            else -> ProblemStatus.INCORRECT
-        }
-
-        val formattedInput = if (state.input.isNotEmpty()) {
-            state.input.trimStart('0').ifEmpty { "0" }
-        } else {
-            ""
-        }
-
-        finishProblem(
-            problemStatus = status,
-            userInput = formattedInput
-        )
-
-        if (
-            state.gameMode == GameMode.SURVIVAL &&
-            status != ProblemStatus.CORRECT
-        ) {
-            loseLife()
-        }
-
-        if (shouldEndGame()) {
-            endGame()
-        } else {
-            generateNewProblem()
-            resetSurvivalProblemStart()
-        }
-    }
-
-    private fun calculateResult(): Int {
-        return when (_gameState.value.operator) {
-            Operation.ADDITION -> _gameState.value.operand1 + _gameState.value.operand2
-            Operation.SUBTRACTION -> _gameState.value.operand1 - _gameState.value.operand2
-            Operation.MULTIPLICATION -> _gameState.value.operand1 * _gameState.value.operand2
-            Operation.DIVISION -> if (_gameState.value.operand2 != 0) _gameState.value.operand1 / _gameState.value.operand2 else 0
+    private fun calculateResult(state: GameState): Int {
+        return when (state.operator) {
+            Operation.ADDITION -> state.operand1 + state.operand2
+            Operation.SUBTRACTION -> state.operand1 - state.operand2
+            Operation.MULTIPLICATION -> state.operand1 * state.operand2
+            Operation.DIVISION -> if (state.operand2 != 0) state.operand1 / state.operand2 else 0
         }
     }
 
@@ -273,8 +278,8 @@ class GameViewModel @Inject constructor(
 
         return when (state.gameMode) {
             GameMode.PROBLEMS -> {
-                val totalProblems = state.modeLimit * 10
-                state.totalAnswers >= totalProblems
+                val problemLimit = state.modeLimit * 10
+                state.totalAnswers >= problemLimit
             }
 
             GameMode.TIMED -> {
@@ -287,77 +292,82 @@ class GameViewModel @Inject constructor(
         }
     }
 
-    private fun generateNewProblem() {
-
+    private fun nextProblem() {
         viewModelScope.launch {
+            val (operation, operands) = rollProblem()
+            showProblem(operands.first, operands.second, operation)
+        }
+    }
 
-            // lock all calls with the random-object to keep the order of problems deterministic
-            val (operation, operands) = randomMutex.withLock {
-                val enabledOperators = _gameState.value.enabledOperators
-                val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
-                val operation = operationSetting.key
-                val difficulty =
-                    random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
-                val lastOperands = max(_gameState.value.operand1, _gameState.value.operand2) to min(
-                    _gameState.value.operand1,
-                    _gameState.value.operand2
-                )
-
-                val mathProblem: MathProblem = when (operation) {
-                    Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(
-                        difficulty,
-                        random,
-                        lastOperands
-                    )
-
-                    Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(
-                        difficulty,
-                        random,
-                        lastOperands
-                    )
-
-                    Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(
-                        difficulty,
-                        random,
-                        lastOperands
-                    )
-
-                    Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(
-                        difficulty,
-                        random,
-                        lastOperands
-                    )
-                }
-
-                val operands = when (operation) {
-                    Operation.SUBTRACTION -> mathProblem.operand1 to mathProblem.operand2
-                    Operation.DIVISION -> mathProblem.operand1 to mathProblem.operand2
-                    Operation.ADDITION,
-                    Operation.MULTIPLICATION -> {
-                        if (random.nextBoolean())
-                            mathProblem.operand1 to mathProblem.operand2
-                        else
-                            mathProblem.operand2 to mathProblem.operand1
-                    }
-                }
-                operation to operands
-            }
-
-            // delay to let the ui show if the answer was correct
-            delay(80.milliseconds)
-            saveState(
-                _gameState.value.copy(
-                    operand1 = operands.first,
-                    operand2 = operands.second,
-                    operator = operation,
-                    input = "",
-                    problemStatus = ProblemStatus.SKIPPED
-                )
+    private suspend fun rollProblem(): Pair<Operation, Pair<Int, Int>> {
+        // lock all calls with the random-object to keep the order of problems deterministic
+        return randomMutex.withLock {
+            val enabledOperators = _gameState.value.enabledOperators
+            val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
+            val operation = operationSetting.key
+            val difficulty =
+                random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
+            val lastOperands = max(_gameState.value.operand1, _gameState.value.operand2) to min(
+                _gameState.value.operand1,
+                _gameState.value.operand2
             )
 
-            delay(170.milliseconds)
-            _disableEnterButton.value = false
+            val mathProblem: MathProblem = when (operation) {
+                Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(
+                    difficulty,
+                    random,
+                    lastOperands
+                )
+
+                Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(
+                    difficulty,
+                    random,
+                    lastOperands
+                )
+
+                Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(
+                    difficulty,
+                    random,
+                    lastOperands
+                )
+
+                Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(
+                    difficulty,
+                    random,
+                    lastOperands
+                )
+            }
+
+            val operands = when (operation) {
+                Operation.SUBTRACTION -> mathProblem.operand1 to mathProblem.operand2
+                Operation.DIVISION -> mathProblem.operand1 to mathProblem.operand2
+                Operation.ADDITION,
+                Operation.MULTIPLICATION -> {
+                    if (random.nextBoolean())
+                        mathProblem.operand1 to mathProblem.operand2
+                    else
+                        mathProblem.operand2 to mathProblem.operand1
+                }
+            }
+            operation to operands
         }
+    }
+
+    private suspend fun showProblem(operand1: Int, operand2: Int, operator: Operation) {
+        // delay to let the ui show if the answer was correct
+        delay(80.milliseconds)
+        saveState(
+            _gameState.value.copy(
+                operand1 = operand1,
+                operand2 = operand2,
+                operator = operator,
+                input = "",
+                problemStatus = ProblemStatus.SKIPPED
+            )
+        )
+
+        delay(170.milliseconds)
+        _disableEnterButton.value = false
     }
 
     fun endGame() {
@@ -662,7 +672,7 @@ class GameViewModel @Inject constructor(
         )
 
         if (state.gameMode == GameMode.SURVIVAL) {
-            handleSurvivalTimeout()
+            if (_gameState.value.survivalTimeLeft <= 0L) onSurvivalTimeout()
             return
         }
 
@@ -679,26 +689,7 @@ class GameViewModel @Inject constructor(
         )
     }
 
-    private fun handleSurvivalTimeout() {
-        if (_gameState.value.survivalTimeLeft <= 0L) {
-            finishProblem(
-                problemStatus = ProblemStatus.TIMEOUT,
-                userInput = ""
-            )
-            loseLife()
-
-            if (shouldEndGame()) {
-                endGame()
-            } else {
-                generateNewProblem()
-                resetSurvivalProblemStart()
-            }
-        }
-    }
-
-    private fun resetSurvivalProblemStart() {
-        if (_gameState.value.gameMode != GameMode.SURVIVAL) return
-
+    private fun resetSurvivalTimer() {
         saveState(
             _gameState.value.copy(
                 survivalProblemStartTime = timeProvider.now(),
