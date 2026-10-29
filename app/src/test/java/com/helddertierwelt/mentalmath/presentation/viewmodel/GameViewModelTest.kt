@@ -232,6 +232,22 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `survival timer continues where it stopped after the background`() = runGameTest {
+        startGame(GameMode.SURVIVAL, limit = 1)
+        advanceTime(15.seconds)
+
+        leaveApp()
+        advanceTime(1.minutes)
+        returnToApp()
+
+        advanceTime(4.seconds)
+        assertEquals(3, state.lives)
+
+        advanceTime(1.seconds)
+        assertEquals(2, state.lives)
+    }
+
+    @Test
     fun `game is restored after the app was killed in the background`() = runGameTest {
         startGame(GameMode.PROBLEMS)
         repeat(3) { answerCorrectly() }

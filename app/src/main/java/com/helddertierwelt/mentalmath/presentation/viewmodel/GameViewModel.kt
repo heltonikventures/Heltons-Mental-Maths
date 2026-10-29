@@ -85,356 +85,7 @@ class GameViewModel @Inject constructor(
     private val _disableEnterButton = MutableStateFlow(false)
     val disableEnterButton = _disableEnterButton.asStateFlow()
 
-    fun addLastDigit(number: Int) {
-        if (_gameState.value.input.length < 7) {
-            if (_gameState.value.input == "0") {
-                clearInput()
-            }
-            saveState(_gameState.value.copy(input = _gameState.value.input + number))
-        }
-    }
-
-    fun addFirstDigit(number: Int) {
-        if (_gameState.value.input.length < 7) {
-            saveState(_gameState.value.copy(input = number.toString() + _gameState.value.input))
-        }
-    }
-
-    fun removeFirstDigit() {
-        if (_gameState.value.input.isNotEmpty()) {
-            saveState(_gameState.value.copy(input = _gameState.value.input.drop(1)))
-        }
-    }
-
-    fun removeLastDigit() {
-        if (_gameState.value.input.isNotEmpty()) {
-            saveState(_gameState.value.copy(input = _gameState.value.input.dropLast(1)))
-        }
-    }
-
-    fun clearInput() {
-        saveState(_gameState.value.copy(input = ""))
-    }
-
-    fun toggleInputDirection(): InputDirectionMode {
-        playFeedback(FeedbackType.TAP)
-
-        val newInputDirectionMode = when (_gameState.value.inputDirectionMode) {
-            InputDirectionMode.LEFT_TO_RIGHT -> InputDirectionMode.RIGHT_TO_LEFT
-            InputDirectionMode.RIGHT_TO_LEFT -> InputDirectionMode.LEFT_TO_RIGHT
-        }
-
-        saveState(
-            _gameState.value.copy(inputDirectionMode = newInputDirectionMode)
-        )
-        return newInputDirectionMode
-    }
-
-    fun toggleFormMode(): FormMode {
-        playFeedback(FeedbackType.TAP)
-
-        val newFormMode = when (_gameState.value.formMode) {
-            FormMode.HORIZONTAL -> FormMode.VERTICAL
-            FormMode.VERTICAL -> FormMode.HORIZONTAL
-        }
-
-        saveState(
-            _gameState.value.copy(formMode = newFormMode)
-        )
-        return newFormMode
-    }
-
-    fun startGame(seed: Long) {
-        _disableEnterButton.value = false
-        random = Random(seed)
-        nextProblem()
-        setStartTimestamps()
-        saveState(
-            _gameState.value.copy(
-                isGameStarted = true,
-                seed = seed
-            )
-        )
-        startTimer()
-    }
-
-    fun submitAnswer() {
-        val state = _gameState.value
-        if (!state.isGameStarted) return
-
-        val (status, userInput) = evaluateInput(state)
-
-        when (state.gameMode) {
-            GameMode.PROBLEMS, GameMode.TIMED -> submitStandard(status, userInput)
-            GameMode.SURVIVAL -> submitSurvival(status, userInput)
-        }
-    }
-
-    private fun submitStandard(status: ProblemStatus, userInput: String) {
-        recordAnswer(status, userInput)
-        if (shouldEndGame()) endGame() else nextProblem()
-    }
-
-    private fun submitSurvival(status: ProblemStatus, userInput: String) {
-        recordAnswer(status, userInput)
-        if (status != ProblemStatus.CORRECT) loseLife()
-
-        if (shouldEndGame()) {
-            endGame()
-        } else {
-            nextProblem()
-            resetSurvivalTimer()
-        }
-    }
-
-    private fun onSurvivalTimeout() = submitSurvival(ProblemStatus.TIMEOUT, "")
-
-    private fun evaluateInput(state: GameState): Pair<ProblemStatus, String> {
-        val status = when (state.input.toIntOrNull()) {
-            null -> ProblemStatus.SKIPPED
-            calculateResult(state) -> ProblemStatus.CORRECT
-            else -> ProblemStatus.INCORRECT
-        }
-
-        val formattedInput = if (state.input.isNotEmpty()) {
-            state.input.trimStart('0').ifEmpty { "0" }
-        } else {
-            ""
-        }
-
-        return status to formattedInput
-    }
-
-    private fun recordAnswer(
-        problemStatus: ProblemStatus,
-        userInput: String
-    ) {
-        _disableEnterButton.value = true
-
-        val state = _gameState.value
-        val newState = when (problemStatus) {
-
-            ProblemStatus.CORRECT -> {
-                playFeedback(FeedbackType.CORRECT)
-                state.copy(
-                    correctAnswers = state.correctAnswers + 1,
-                    totalAnswers = state.totalAnswers + 1,
-                    problemStatus = problemStatus
-                )
-            }
-
-            ProblemStatus.INCORRECT -> {
-                playFeedback(FeedbackType.WRONG)
-                state.copy(
-                    wrongAnswers = state.wrongAnswers + 1,
-                    totalAnswers = state.totalAnswers + 1,
-                    problemStatus = problemStatus
-                )
-            }
-
-            ProblemStatus.SKIPPED -> {
-                playFeedback(FeedbackType.SKIPPED)
-                state.copy(
-                    skippedAnswers = state.skippedAnswers + 1,
-                    totalAnswers = state.totalAnswers + 1,
-                    problemStatus = problemStatus
-                )
-            }
-
-            ProblemStatus.TIMEOUT -> {
-                playFeedback(FeedbackType.TIMEOUT)
-                state.copy(
-                    timeoutAnswers = state.timeoutAnswers + 1,
-                    totalAnswers = state.totalAnswers + 1,
-                    problemStatus = problemStatus
-                )
-            }
-        }
-
-        val solvedProblem = SolvedProblem(
-            operand1 = state.operand1,
-            operand2 = state.operand2,
-            operator = state.operator,
-            userInput = userInput,
-            status = problemStatus
-        )
-
-        saveState(
-            newState.copy(
-                solvedProblems = state.solvedProblems + solvedProblem
-            )
-        )
-    }
-
-    private fun calculateResult(state: GameState): Int {
-        return when (state.operator) {
-            Operation.ADDITION -> state.operand1 + state.operand2
-            Operation.SUBTRACTION -> state.operand1 - state.operand2
-            Operation.MULTIPLICATION -> state.operand1 * state.operand2
-            Operation.DIVISION -> if (state.operand2 != 0) state.operand1 / state.operand2 else 0
-        }
-    }
-
-    private fun shouldEndGame(): Boolean {
-        val state = _gameState.value
-
-        return when (state.gameMode) {
-            GameMode.PROBLEMS -> {
-                val problemLimit = state.modeLimit * 10
-                state.totalAnswers >= problemLimit
-            }
-
-            GameMode.TIMED -> {
-                val totalTime = state.modeLimit.toLong() * 60_000L
-                state.activeTime >= totalTime
-            }
-
-            GameMode.SURVIVAL -> state.lives <= 0 || state.totalAnswers >= 100
-
-        }
-    }
-
-    private fun nextProblem() {
-        viewModelScope.launch {
-            val (operation, operands) = rollProblem()
-            showProblem(operands.first, operands.second, operation)
-        }
-    }
-
-    private suspend fun rollProblem(): Pair<Operation, Pair<Int, Int>> {
-        // lock all calls with the random-object to keep the order of problems deterministic
-        return randomMutex.withLock {
-            val enabledOperators = _gameState.value.enabledOperators
-            val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
-            val operation = operationSetting.key
-            val difficulty = random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
-            val lastOperands =
-                max(_gameState.value.operand1, _gameState.value.operand2) to min(_gameState.value.operand1, _gameState.value.operand2)
-
-            val mathProblem: MathProblem = when (operation) {
-                Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(difficulty, random, lastOperands)
-                Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(difficulty, random, lastOperands)
-                Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(difficulty, random, lastOperands)
-                Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(difficulty, random, lastOperands)
-            }
-
-            val operands = when (operation) {
-                Operation.SUBTRACTION -> mathProblem.operand1 to mathProblem.operand2
-                Operation.DIVISION -> mathProblem.operand1 to mathProblem.operand2
-                Operation.ADDITION,
-                Operation.MULTIPLICATION -> {
-                    if (random.nextBoolean())
-                        mathProblem.operand1 to mathProblem.operand2
-                    else
-                        mathProblem.operand2 to mathProblem.operand1
-                }
-            }
-            operation to operands
-        }
-    }
-
-    private suspend fun showProblem(operand1: Int, operand2: Int, operator: Operation) {
-        // delay to let the ui show if the answer was correct
-        delay(80.milliseconds)
-        saveState(
-            _gameState.value.copy(
-                operand1 = operand1,
-                operand2 = operand2,
-                operator = operator,
-                input = "",
-                problemStatus = ProblemStatus.SKIPPED
-            )
-        )
-
-        delay(170.milliseconds)
-        _disableEnterButton.value = false
-    }
-
-    private fun endGame() {
-        if (!_gameState.value.isGameStarted) return
-
-        pauseTimer()
-        val state = _gameState.value
-        saveState(state.copy(isGameStarted = false))
-
-        viewModelScope.launch {
-            saveGameRecord(state)
-            _gameEvents.emit(GameEvent.GameFinished)
-        }
-    }
-
-    fun cancelGame() {
-        playFeedback(FeedbackType.STOP)
-        pauseTimer()
-        saveCancelledGameRecord()
-        saveState(_gameState.value.copy(isGameStarted = false))
-    }
-
-    private fun Long.toTenths(): Float {
-        return (this / 100L) / 10f
-    }
-
-    private suspend fun saveGameRecord(state: GameState) {
-        val gameRecord = createGameRecord(
-            state = state,
-            activeScore = calculateScore(state, state.activeTime),
-            totalScore = calculateScore(state, state.totalTime)
-        )
-
-        val newId = gameRecordRepository.insertGameRecord(gameRecord)
-        gameRecordRepository.setLastGameRecord(
-            gameRecord.copy(id = newId.toInt())
-        )
-    }
-
-    private fun calculateScore(state: GameState, time: Long): Float {
-        val seconds = max(0.1f, time.toTenths())
-        val correctAnswers = state.correctAnswers.toFloat()
-        val totalAnswers = max(1, state.totalAnswers).toFloat()
-
-        return when (state.gameMode) {
-            GameMode.PROBLEMS, GameMode.TIMED -> {
-                val minutes = seconds / 60f
-                10f * correctAnswers.pow(2f) / (minutes * totalAnswers)
-            }
-
-            GameMode.SURVIVAL -> {
-                val timeLimit = state.modeLimit * 10f
-                val timeRatio = seconds / (totalAnswers * timeLimit)
-                (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
-            }
-        }
-    }
-
-    private fun saveCancelledGameRecord() {
-        val cancelledGame = createGameRecord(_gameState.value)
-        viewModelScope.launch {
-            gameRecordRepository.insertGameRecord(cancelledGame)
-        }
-    }
-
-    private fun createGameRecord(state: GameState, activeScore: Float = 0f, totalScore: Float = 0f): GameRecord {
-        return GameRecord(
-            gameMode = state.gameMode,
-            modeLimit = state.modeLimit,
-            additionRangeStart = state.enabledOperators[Operation.ADDITION]?.first?.toInt() ?: 0,
-            additionRangeEnd = state.enabledOperators[Operation.ADDITION]?.second?.toInt() ?: 0,
-            subtractionRangeStart = state.enabledOperators[Operation.SUBTRACTION]?.first?.toInt() ?: 0,
-            subtractionRangeEnd = state.enabledOperators[Operation.SUBTRACTION]?.second?.toInt() ?: 0,
-            multiplicationRangeStart = state.enabledOperators[Operation.MULTIPLICATION]?.first?.toInt() ?: 0,
-            multiplicationRangeEnd = state.enabledOperators[Operation.MULTIPLICATION]?.second?.toInt() ?: 0,
-            divisionRangeStart = state.enabledOperators[Operation.DIVISION]?.first?.toInt() ?: 0,
-            divisionRangeEnd = state.enabledOperators[Operation.DIVISION]?.second?.toInt() ?: 0,
-            totalAnswers = state.totalAnswers,
-            correctAnswers = state.correctAnswers,
-            totalTime = state.totalTime,
-            activeTime = state.activeTime,
-            activeScore = activeScore,
-            totalScore = totalScore,
-            solvedProblems = state.solvedProblems,
-            seed = state.seed
-        )
-    }
+    // Settings ---------------------------------------------------------------------------------------
 
     fun setSettings(settingsState: SettingsState) : Boolean {
         val enabledOperators = buildMap {
@@ -554,6 +205,123 @@ class GameViewModel @Inject constructor(
             )
         )
     }
+    
+    // Input ---------------------------------------------------------------------------------------
+
+    fun addLastDigit(number: Int) {
+        if (_gameState.value.input.length < 7) {
+            if (_gameState.value.input == "0") {
+                clearInput()
+            }
+            saveState(_gameState.value.copy(input = _gameState.value.input + number))
+        }
+    }
+
+    fun addFirstDigit(number: Int) {
+        if (_gameState.value.input.length < 7) {
+            saveState(_gameState.value.copy(input = number.toString() + _gameState.value.input))
+        }
+    }
+
+    fun removeLastDigit() {
+        if (_gameState.value.input.isNotEmpty()) {
+            saveState(_gameState.value.copy(input = _gameState.value.input.dropLast(1)))
+        }
+    }
+
+    fun removeFirstDigit() {
+        if (_gameState.value.input.isNotEmpty()) {
+            saveState(_gameState.value.copy(input = _gameState.value.input.drop(1)))
+        }
+    }
+
+    fun clearInput() {
+        saveState(_gameState.value.copy(input = ""))
+    }
+
+    fun toggleInputDirection(): InputDirectionMode {
+        playFeedback(FeedbackType.TAP)
+
+        val newInputDirectionMode = when (_gameState.value.inputDirectionMode) {
+            InputDirectionMode.LEFT_TO_RIGHT -> InputDirectionMode.RIGHT_TO_LEFT
+            InputDirectionMode.RIGHT_TO_LEFT -> InputDirectionMode.LEFT_TO_RIGHT
+        }
+
+        saveState(
+            _gameState.value.copy(inputDirectionMode = newInputDirectionMode)
+        )
+        return newInputDirectionMode
+    }
+
+    fun toggleFormMode(): FormMode {
+        playFeedback(FeedbackType.TAP)
+
+        val newFormMode = when (_gameState.value.formMode) {
+            FormMode.HORIZONTAL -> FormMode.VERTICAL
+            FormMode.VERTICAL -> FormMode.HORIZONTAL
+        }
+
+        saveState(
+            _gameState.value.copy(formMode = newFormMode)
+        )
+        return newFormMode
+    }
+
+
+    // Game ---------------------------------------------------------------------------------------
+
+    fun startGame(seed: Long) {
+        _disableEnterButton.value = false
+        random = Random(seed)
+        nextProblem()
+        setStartTimestamps()
+        saveState(
+            _gameState.value.copy(
+                isGameStarted = true,
+                seed = seed
+            )
+        )
+        startTimer()
+    }
+
+    private fun shouldEndGame(): Boolean {
+        val state = _gameState.value
+
+        return when (state.gameMode) {
+            GameMode.PROBLEMS -> {
+                val problemLimit = state.modeLimit * 10
+                state.totalAnswers >= problemLimit
+            }
+
+            GameMode.TIMED -> {
+                val totalTime = state.modeLimit.toLong() * 60_000L
+                state.activeTime >= totalTime
+            }
+
+            GameMode.SURVIVAL -> state.lives <= 0 || state.totalAnswers >= 100
+
+        }
+    }
+
+    private fun endGame() {
+        if (!_gameState.value.isGameStarted) return
+
+        pauseTimer()
+        val state = _gameState.value
+        saveState(state.copy(isGameStarted = false))
+
+        viewModelScope.launch {
+            saveGameRecord(state)
+            _gameEvents.emit(GameEvent.GameFinished)
+        }
+    }
+
+    fun cancelGame() {
+        playFeedback(FeedbackType.STOP)
+        pauseTimer()
+        saveCancelledGameRecord()
+        saveState(_gameState.value.copy(isGameStarted = false))
+    }
 
     fun resetGameState() {
         saveState(GameState())
@@ -566,83 +334,192 @@ class GameViewModel @Inject constructor(
         }
     }
 
-    fun playFeedback(feedbackType: FeedbackType) {
-        feedbackPlayer.play(feedbackType)
-    }
 
-    private fun setStartTimestamps() {
+    // Submit ---------------------------------------------------------------------------------------
+
+    fun submitAnswer() {
         val state = _gameState.value
-        saveState(state.copy(
-            startTimeStamp = timeProvider.now(),
-            survivalProblemStartTime = timeProvider.now(),
-            survivalTimeLeft = if (state.gameMode == GameMode.SURVIVAL) {
-                getSurvivalTimeLimit(state) * 1000L
-            } else {
-                state.survivalTimeLeft
-            }
-        ))
-    }
+        if (!state.isGameStarted) return
 
-    private fun startTimer() {
-        if (!_gameState.value.isGameStarted) return
-        saveState(_gameState.value.copy(isTimerRunning = true))
+        val (status, userInput) = evaluateInput(state)
 
-        timerJob = viewModelScope.launch {
-            while (_gameState.value.isTimerRunning) {
-                updateGameTime()
-                delay(100.milliseconds)
-            }
+        when (state.gameMode) {
+            GameMode.PROBLEMS, GameMode.TIMED -> submitStandard(status, userInput)
+            GameMode.SURVIVAL -> submitSurvival(status, userInput)
         }
     }
 
-    fun startTimerIfNeeded() {
-        if (_gameState.value.isTimerRunning && (timerJob == null || timerJob?.isCompleted == true)) {
-            startTimer()
-        }
+    private fun submitStandard(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+        if (shouldEndGame()) endGame() else nextProblem()
     }
 
-    private fun updateGameTime() {
-        val state = _gameState.value
-
-        val elapsedTime = timeProvider.now() - state.startTimeStamp
-        val activeTime = elapsedTime - state.totalPauseDuration
-        val survivalTimeLeft = if (state.gameMode == GameMode.SURVIVAL) {
-            calculateSurvivalTimeLeft(state)
-        } else {
-            state.survivalTimeLeft
-        }
-
-        saveState(
-            state.copy(
-                activeTime = activeTime,
-                totalTime = elapsedTime,
-                survivalTimeLeft = survivalTimeLeft
-            )
-        )
-
-        if (state.gameMode == GameMode.SURVIVAL) {
-            if (_gameState.value.survivalTimeLeft <= 0L) onSurvivalTimeout()
-            return
-        }
+    private fun submitSurvival(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+        if (status != ProblemStatus.CORRECT) loseLife()
 
         if (shouldEndGame()) {
             endGame()
+        } else {
+            nextProblem()
+            resetSurvivalTimer()
         }
     }
+
+    private fun onSurvivalTimeout() = submitSurvival(ProblemStatus.TIMEOUT, "")
+
+    private fun evaluateInput(state: GameState): Pair<ProblemStatus, String> {
+        val status = when (state.input.toIntOrNull()) {
+            null -> ProblemStatus.SKIPPED
+            calculateResult(state) -> ProblemStatus.CORRECT
+            else -> ProblemStatus.INCORRECT
+        }
+
+        val formattedInput = if (state.input.isNotEmpty()) {
+            state.input.trimStart('0').ifEmpty { "0" }
+        } else {
+            ""
+        }
+
+        return status to formattedInput
+    }
+
+    private fun calculateResult(state: GameState): Int {
+        return when (state.operator) {
+            Operation.ADDITION -> state.operand1 + state.operand2
+            Operation.SUBTRACTION -> state.operand1 - state.operand2
+            Operation.MULTIPLICATION -> state.operand1 * state.operand2
+            Operation.DIVISION -> if (state.operand2 != 0) state.operand1 / state.operand2 else 0
+        }
+    }
+
+    private fun recordAnswer(
+        problemStatus: ProblemStatus,
+        userInput: String
+    ) {
+        _disableEnterButton.value = true
+
+        val state = _gameState.value
+        val newState = when (problemStatus) {
+
+            ProblemStatus.CORRECT -> {
+                playFeedback(FeedbackType.CORRECT)
+                state.copy(
+                    correctAnswers = state.correctAnswers + 1,
+                    totalAnswers = state.totalAnswers + 1,
+                    problemStatus = problemStatus
+                )
+            }
+
+            ProblemStatus.INCORRECT -> {
+                playFeedback(FeedbackType.WRONG)
+                state.copy(
+                    wrongAnswers = state.wrongAnswers + 1,
+                    totalAnswers = state.totalAnswers + 1,
+                    problemStatus = problemStatus
+                )
+            }
+
+            ProblemStatus.SKIPPED -> {
+                playFeedback(FeedbackType.SKIPPED)
+                state.copy(
+                    skippedAnswers = state.skippedAnswers + 1,
+                    totalAnswers = state.totalAnswers + 1,
+                    problemStatus = problemStatus
+                )
+            }
+
+            ProblemStatus.TIMEOUT -> {
+                playFeedback(FeedbackType.TIMEOUT)
+                state.copy(
+                    timeoutAnswers = state.timeoutAnswers + 1,
+                    totalAnswers = state.totalAnswers + 1,
+                    problemStatus = problemStatus
+                )
+            }
+        }
+
+        val solvedProblem = SolvedProblem(
+            operand1 = state.operand1,
+            operand2 = state.operand2,
+            operator = state.operator,
+            userInput = userInput,
+            status = problemStatus
+        )
+
+        saveState(
+            newState.copy(
+                solvedProblems = state.solvedProblems + solvedProblem
+            )
+        )
+    }
+
+
+    // Problems ---------------------------------------------------------------------------------------
+
+    private fun nextProblem() {
+        viewModelScope.launch {
+            val (operation, operands) = rollProblem()
+            showProblem(operands.first, operands.second, operation)
+        }
+    }
+
+    private suspend fun rollProblem(): Pair<Operation, Pair<Int, Int>> {
+        // lock all calls with the random-object to keep the order of problems deterministic
+        return randomMutex.withLock {
+            val enabledOperators = _gameState.value.enabledOperators
+            val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
+            val operation = operationSetting.key
+            val difficulty = random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
+            val lastOperands =
+                max(_gameState.value.operand1, _gameState.value.operand2) to min(_gameState.value.operand1, _gameState.value.operand2)
+
+            val mathProblem: MathProblem = when (operation) {
+                Operation.ADDITION -> mathProblemRepository.getRandomAdditionProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.SUBTRACTION -> mathProblemRepository.getRandomSubtractionProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.MULTIPLICATION -> mathProblemRepository.getRandomMultiplicationProblemByDifficulty(difficulty, random, lastOperands)
+                Operation.DIVISION -> mathProblemRepository.getRandomDivisionProblemByDifficulty(difficulty, random, lastOperands)
+            }
+
+            val operands = when (operation) {
+                Operation.SUBTRACTION -> mathProblem.operand1 to mathProblem.operand2
+                Operation.DIVISION -> mathProblem.operand1 to mathProblem.operand2
+                Operation.ADDITION,
+                Operation.MULTIPLICATION -> {
+                    if (random.nextBoolean())
+                        mathProblem.operand1 to mathProblem.operand2
+                    else
+                        mathProblem.operand2 to mathProblem.operand1
+                }
+            }
+            operation to operands
+        }
+    }
+
+    private suspend fun showProblem(operand1: Int, operand2: Int, operator: Operation) {
+        // delay to let the ui show if the answer was correct
+        delay(80.milliseconds)
+        saveState(
+            _gameState.value.copy(
+                operand1 = operand1,
+                operand2 = operand2,
+                operator = operator,
+                input = "",
+                problemStatus = ProblemStatus.SKIPPED
+            )
+        )
+
+        delay(170.milliseconds)
+        _disableEnterButton.value = false
+    }
+
+
+    // Survival ---------------------------------------------------------------------------------------
 
     private fun loseLife() {
         saveState(
             _gameState.value.copy(
                 lives = (_gameState.value.lives - 1).coerceAtLeast(0)
-            )
-        )
-    }
-
-    private fun resetSurvivalTimer() {
-        saveState(
-            _gameState.value.copy(
-                survivalProblemStartTime = timeProvider.now(),
-                survivalTimeLeft = getSurvivalTimeLimit(_gameState.value) * 1000L
             )
         )
     }
@@ -659,21 +536,84 @@ class GameViewModel @Inject constructor(
         return percentageTime.coerceAtLeast(minimumTime)
     }
 
-    private fun calculateSurvivalTimeLeft(state: GameState): Long {
-        val elapsedTime = timeProvider.now() - state.survivalProblemStartTime
+    private fun resetSurvivalTimer() {
+        val state = _gameState.value
+        saveState(
+            state.copy(
+                survivalProblemStartActiveTime = timeProvider.now() - state.startTimeStamp - state.totalPauseDuration,
+                survivalTimeLeft = getSurvivalTimeLimit(state) * 1000L
+            )
+        )
+    }
+
+    private fun updateSurvivalTimeLeft() {
+        val state = _gameState.value
+        val elapsedTime = state.activeTime - state.survivalProblemStartActiveTime
         val timeLimit = getSurvivalTimeLimit(state) * 1000L
 
-        return (timeLimit - elapsedTime).coerceAtLeast(0L)
+        saveState(
+            state.copy(
+                survivalTimeLeft = (timeLimit - elapsedTime).coerceAtLeast(0L)
+            )
+        )
     }
 
     fun getSurvivalProgress(): Float {
-
         val state = _gameState.value
         val timeLimit = getSurvivalTimeLimit(state) * 1000L
         val timeLeft = state.survivalTimeLeft
 
         return (1f - timeLeft.toFloat() / timeLimit)
             .coerceIn(0f, 1f)
+    }
+
+
+    // Timer ---------------------------------------------------------------------------------------
+
+    fun startTimerIfNeeded() {
+        if (_gameState.value.isTimerRunning && (timerJob == null || timerJob?.isCompleted == true)) {
+            startTimer()
+        }
+    }
+
+    private fun setStartTimestamps() {
+        saveState(_gameState.value.copy(
+            startTimeStamp = timeProvider.now(),
+            survivalProblemStartActiveTime = 0L
+        ))
+    }
+
+    private fun startTimer() {
+        if (!_gameState.value.isGameStarted) return
+        saveState(_gameState.value.copy(isTimerRunning = true))
+
+        timerJob = viewModelScope.launch {
+            while (_gameState.value.isTimerRunning) {
+                onTimerTick()
+                delay(100.milliseconds)
+            }
+        }
+    }
+
+    private fun onTimerTick() {
+        val state = _gameState.value
+        val elapsedTime = timeProvider.now() - state.startTimeStamp
+
+        saveState(
+            state.copy(
+                activeTime = elapsedTime - state.totalPauseDuration,
+                totalTime = elapsedTime
+            )
+        )
+
+        when (state.gameMode) {
+            GameMode.TIMED -> if (shouldEndGame()) endGame()
+            GameMode.SURVIVAL -> {
+                updateSurvivalTimeLeft()
+                if (_gameState.value.survivalTimeLeft <= 0L) onSurvivalTimeout()
+            }
+            GameMode.PROBLEMS -> Unit
+        }
     }
 
     private fun pauseTimer() {
@@ -697,18 +637,16 @@ class GameViewModel @Inject constructor(
         val now = timeProvider.now()
         val pauseDuration = now - state.pausedAt
 
-        val newState = state.copy(
-            totalPauseDuration = state.totalPauseDuration + pauseDuration,
-            survivalProblemStartTime = if (state.gameMode == GameMode.SURVIVAL) {
-                state.survivalProblemStartTime + pauseDuration
-            } else {
-                state.survivalProblemStartTime
-            }
+        saveState(
+            state.copy(
+                totalPauseDuration = state.totalPauseDuration + pauseDuration
+            )
         )
-
-        saveState(newState)
         startTimer()
     }
+
+
+    // Lifecycle ---------------------------------------------------------------------------------------
 
     override fun onPause(owner: LifecycleOwner) {
         super.onPause(owner)
@@ -728,8 +666,84 @@ class GameViewModel @Inject constructor(
         }
     }
 
+
+    // Persistence ---------------------------------------------------------------------------------------
+
+    private suspend fun saveGameRecord(state: GameState) {
+        val gameRecord = createGameRecord(
+            state = state,
+            activeScore = calculateScore(state, state.activeTime),
+            totalScore = calculateScore(state, state.totalTime)
+        )
+
+        val newId = gameRecordRepository.insertGameRecord(gameRecord)
+        gameRecordRepository.setLastGameRecord(
+            gameRecord.copy(id = newId.toInt())
+        )
+    }
+
+    private fun calculateScore(state: GameState, time: Long): Float {
+        val seconds = max(0.1f, time.toTenths())
+        val correctAnswers = state.correctAnswers.toFloat()
+        val totalAnswers = max(1, state.totalAnswers).toFloat()
+
+        return when (state.gameMode) {
+            GameMode.PROBLEMS, GameMode.TIMED -> {
+                val minutes = seconds / 60f
+                10f * correctAnswers.pow(2f) / (minutes * totalAnswers)
+            }
+
+            GameMode.SURVIVAL -> {
+                val timeLimit = state.modeLimit * 10f
+                val timeRatio = seconds / (totalAnswers * timeLimit)
+                (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
+            }
+        }
+    }
+
+    private fun saveCancelledGameRecord() {
+        val cancelledGame = createGameRecord(_gameState.value)
+        viewModelScope.launch {
+            gameRecordRepository.insertGameRecord(cancelledGame)
+        }
+    }
+
+    private fun createGameRecord(state: GameState, activeScore: Float = 0f, totalScore: Float = 0f): GameRecord {
+        return GameRecord(
+            gameMode = state.gameMode,
+            modeLimit = state.modeLimit,
+            additionRangeStart = state.enabledOperators[Operation.ADDITION]?.first?.toInt() ?: 0,
+            additionRangeEnd = state.enabledOperators[Operation.ADDITION]?.second?.toInt() ?: 0,
+            subtractionRangeStart = state.enabledOperators[Operation.SUBTRACTION]?.first?.toInt() ?: 0,
+            subtractionRangeEnd = state.enabledOperators[Operation.SUBTRACTION]?.second?.toInt() ?: 0,
+            multiplicationRangeStart = state.enabledOperators[Operation.MULTIPLICATION]?.first?.toInt() ?: 0,
+            multiplicationRangeEnd = state.enabledOperators[Operation.MULTIPLICATION]?.second?.toInt() ?: 0,
+            divisionRangeStart = state.enabledOperators[Operation.DIVISION]?.first?.toInt() ?: 0,
+            divisionRangeEnd = state.enabledOperators[Operation.DIVISION]?.second?.toInt() ?: 0,
+            totalAnswers = state.totalAnswers,
+            correctAnswers = state.correctAnswers,
+            totalTime = state.totalTime,
+            activeTime = state.activeTime,
+            activeScore = activeScore,
+            totalScore = totalScore,
+            solvedProblems = state.solvedProblems,
+            seed = state.seed
+        )
+    }
+
+
+    // Helpers ---------------------------------------------------------------------------------------
+
+    fun playFeedback(feedbackType: FeedbackType) {
+        feedbackPlayer.play(feedbackType)
+    }
+
     private fun saveState(newState: GameState) {
         _gameState.value = newState
         savedStateHandle["game_state"] = newState
+    }
+
+    private fun Long.toTenths(): Float {
+        return (this / 100L) / 10f
     }
 }

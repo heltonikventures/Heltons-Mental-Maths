@@ -51,7 +51,7 @@ data class GameState(
     val pausedAt: Long = Long.MAX_VALUE,
     val totalPauseDuration: Long = 0L,
     val lives: Int = 3,
-    val survivalProblemStartTime: Long = 0L,
+    val survivalProblemStartActiveTime: Long = 0L,
     val survivalTimeLeft: Long = 0L,
     val seed: Long = 0L,
     val isLinkGame: Boolean = false,
