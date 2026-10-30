@@ -28,6 +28,13 @@ class FakeGameRecordDao : GameRecordDao {
     val records = mutableListOf<GameRecord>()
 
     override suspend fun insert(gameScore: GameRecord): Long {
+        // like OnConflictStrategy.REPLACE: an existing id replaces the record
+        val index = records.indexOfFirst { it.id == gameScore.id }
+        if (gameScore.id != 0 && index >= 0) {
+            records[index] = gameScore
+            return gameScore.id.toLong()
+        }
+
         val record = gameScore.copy(id = records.size + 1)
         records += record
         return record.id.toLong()

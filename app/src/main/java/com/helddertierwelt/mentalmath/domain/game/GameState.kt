@@ -27,6 +27,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class GameState(
 
+    val gameRecordId: Int = 0,
     val gameMode: GameMode = GameMode.PROBLEMS,
     val modeLimit: Int = 1,
     val operand1: Int = 1,

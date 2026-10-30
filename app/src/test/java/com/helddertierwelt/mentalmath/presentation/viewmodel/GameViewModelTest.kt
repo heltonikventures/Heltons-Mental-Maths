@@ -33,6 +33,7 @@ import com.helddertierwelt.mentalmath.fake.FakeGameRecordDao
 import com.helddertierwelt.mentalmath.fake.FakeMathProblemDao
 import com.helddertierwelt.mentalmath.testutil.FakeLifecycleOwner
 import com.helddertierwelt.mentalmath.testutil.MainDispatcherRule
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.runTest
@@ -272,7 +273,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `closing the app during a game saves it as cancelled game`() = runGameTest {
+    fun `closing the app during a game keeps it as cancelled game`() = runGameTest {
         startGame(GameMode.PROBLEMS)
         repeat(3) { answerCorrectly() }
 
@@ -280,8 +281,36 @@ class GameViewModelTest {
 
         val record = gameRecordDao.records.single()
         assertFalse(state.isGameStarted)
-        assertEquals(3, record.correctAnswers)
+        assertEquals(42L, record.seed)
         assertEquals(0f, record.activeScore)
+    }
+
+    @Test
+    fun `started game is saved even if the app is gone without closing it`() = runGameTest {
+        startGame(GameMode.PROBLEMS)
+        answerCorrectly()
+
+        viewModel.viewModelScope.cancel()
+        scheduler.runCurrent()
+
+        val record = gameRecordDao.records.single()
+        assertEquals(42L, record.seed)
+        assertEquals(0f, record.activeScore)
+    }
+
+    @Test
+    fun `finished game replaces its started record also after the app was killed`() = runGameTest {
+        startGame(GameMode.PROBLEMS, limit = 1)
+        repeat(5) { answerCorrectly() }
+        leaveApp()
+
+        restoreAfterAppWasKilled()
+        returnToApp()
+        repeat(5) { answerCorrectly() }
+
+        val record = gameRecordDao.records.single()
+        assertEquals(10, record.totalAnswers)
+        assertTrue(record.activeScore > 0f)
     }
 
     @Test
@@ -361,7 +390,8 @@ class GameViewModelTest {
             gameRecordRepository = GameRecordRepository(gameRecordDao),
             feedbackPlayer = {},
             timeProvider = { scheduler.currentTime },
-            savedStateHandle = savedStateHandle
+            savedStateHandle = savedStateHandle,
+            applicationScope = CoroutineScope(mainDispatcherRule.testDispatcher)
         )
     }
 

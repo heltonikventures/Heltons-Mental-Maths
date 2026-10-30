@@ -26,6 +26,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.MathProblem
+import com.helddertierwelt.mentalmath.data.module.ApplicationScope
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
@@ -40,7 +41,10 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import com.helddertierwelt.mentalmath.domain.time.TimeProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,11 +62,12 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class GameViewModel @Inject constructor(
+    @ApplicationScope private val applicationScope: CoroutineScope,
     private val mathProblemRepository: MathProblemRepository,
     private val gameRecordRepository: GameRecordRepository,
     private val feedbackPlayer: FeedbackPlayer,
-    private val timeProvider: TimeProvider,
     private val savedStateHandle: SavedStateHandle,
+    private val timeProvider: TimeProvider,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val _gameState = MutableStateFlow(
@@ -71,6 +76,7 @@ class GameViewModel @Inject constructor(
     val gameState = _gameState.asStateFlow()
 
     private var timerJob: Job? = null
+    private var startedGameRecordId: Deferred<Long>? = null
 
     sealed interface GameEvent {
         data object GameFinished : GameEvent
@@ -281,6 +287,7 @@ class GameViewModel @Inject constructor(
                 seed = seed
             )
         )
+        saveStartedGameRecord()
         startTimer()
     }
 
@@ -311,7 +318,7 @@ class GameViewModel @Inject constructor(
         saveState(state.copy(isGameStarted = false))
 
         viewModelScope.launch {
-            saveGameRecord(state)
+            saveFinishedGameRecord(state)
             _gameEvents.emit(GameEvent.GameFinished)
         }
     }
@@ -319,7 +326,6 @@ class GameViewModel @Inject constructor(
     fun cancelGame() {
         playFeedback(FeedbackType.STOP)
         pauseTimer()
-        saveCancelledGameRecord()
         saveState(_gameState.value.copy(isGameStarted = false))
     }
 
@@ -329,7 +335,7 @@ class GameViewModel @Inject constructor(
 
     fun resetGameData() {
         resetGameState()
-        viewModelScope.launch {
+        applicationScope.launch {
             gameRecordRepository.reset()
         }
     }
@@ -669,17 +675,33 @@ class GameViewModel @Inject constructor(
 
     // Persistence ---------------------------------------------------------------------------------------
 
-    private suspend fun saveGameRecord(state: GameState) {
-        val gameRecord = createGameRecord(
-            state = state,
-            activeScore = calculateScore(state, state.activeTime),
-            totalScore = calculateScore(state, state.totalTime)
-        )
+    private fun saveStartedGameRecord() {
+        val startedGame = createGameRecord(_gameState.value)
+        val insert = applicationScope.async {
+            gameRecordRepository.insertGameRecord(startedGame)
+        }
+        startedGameRecordId = insert
 
-        val newId = gameRecordRepository.insertGameRecord(gameRecord)
-        gameRecordRepository.setLastGameRecord(
-            gameRecord.copy(id = newId.toInt())
-        )
+        viewModelScope.launch {
+            saveState(_gameState.value.copy(gameRecordId = insert.await().toInt()))
+        }
+    }
+
+    // replaces the started game record, the insert uses OnConflictStrategy.REPLACE
+    private suspend fun saveFinishedGameRecord(state: GameState) {
+        applicationScope.launch {
+            val id = startedGameRecordId?.await()?.toInt() ?: state.gameRecordId
+            val gameRecord = createGameRecord(
+                state = state,
+                activeScore = calculateScore(state, state.activeTime),
+                totalScore = calculateScore(state, state.totalTime)
+            ).copy(id = id)
+
+            val newId = gameRecordRepository.insertGameRecord(gameRecord)
+            gameRecordRepository.setLastGameRecord(
+                gameRecord.copy(id = newId.toInt())
+            )
+        }.join()
     }
 
     private fun calculateScore(state: GameState, time: Long): Float {
@@ -698,13 +720,6 @@ class GameViewModel @Inject constructor(
                 val timeRatio = seconds / (totalAnswers * timeLimit)
                 (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
             }
-        }
-    }
-
-    private fun saveCancelledGameRecord() {
-        val cancelledGame = createGameRecord(_gameState.value)
-        viewModelScope.launch {
-            gameRecordRepository.insertGameRecord(cancelledGame)
         }
     }
 
