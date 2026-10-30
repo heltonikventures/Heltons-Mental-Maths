@@ -40,4 +40,21 @@
     <string name="reset_app_popup_title">Nollställ appen?</string>
     <string name="draw_title">Oavgjort</string>
     <string name="result_popup_confirmation_text">Dela</string>
+    <string name="operator_instruction">Välj räknesätt och svårighetsgrader</string>
+    <string name="system_mode">Systemets läge</string>
+    <string name="vibration_toast_text">Vibration kan påverkas av din enhet eller systeminställningarna</string>
+    <string name="language">Språk</string>
+    <string name="about">Om</string>
+    <string name="feedback">Återkoppling</string>
+    <string name="recommend">Rekommendera</string>
+    <string name="donate">Donera</string>
+    <string name="reset_app">Nollställ appen</string>
+    <string name="unknown_error">Ett okänt fel inträffade.</string>
+    <string name="no_browser">Ingen tillgänglig app kan öppna länken.</string>
+    <string name="notification_popup_title">Aviseringar är inaktiverade</string>
+    <string name="reset_app_popup_description">Raderar alla resultat och inställningar.</string>
+    <string name="reset_app_popup_confirmation_text">Nollställ</string>
+    <string name="quit_game_popup_title">Avsluta spelet?</string>
+    <string name="quit_game_popup_confirmation_text">Avsluta</string>
+    <string name="quit_game_popup_cancel_text">Fortsätt</string>
 </resources>
