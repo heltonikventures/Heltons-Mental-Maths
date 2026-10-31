@@ -569,7 +569,9 @@ class GameViewModel @Inject constructor(
         startedGameRecordId = insert
 
         viewModelScope.launch {
-            saveState(_gameState.value.copy(gameRecordId = insert.await().toInt()))
+            // wait first, the state must be read after the insert, otherwise an outdated state is saved
+            val gameRecordId = insert.await().toInt()
+            saveState(_gameState.value.copy(gameRecordId = gameRecordId))
         }
     }
 
