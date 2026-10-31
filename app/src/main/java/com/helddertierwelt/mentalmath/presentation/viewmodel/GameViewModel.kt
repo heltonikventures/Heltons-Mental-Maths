@@ -88,7 +88,7 @@ class GameViewModel @Inject constructor(
     private val _gameEvents = MutableSharedFlow<GameEvent>()
     val gameEvents = _gameEvents.asSharedFlow()
 
-    private var random: Random = Random(timeProvider.now())
+    private var random: Random = savedStateHandle.get<Random>("random") ?: Random(timeProvider.now())
     private val randomMutex = Mutex()
 
     private val _disableEnterButton = MutableStateFlow(false)
@@ -172,6 +172,7 @@ class GameViewModel @Inject constructor(
         )
         _disableEnterButton.value = false
         random = Random(config.seed)
+        savedStateHandle["random"] = random
         nextProblem()
         setStartTimestamps()
         saveState(_gameState.value.copy(isGameStarted = true))
@@ -382,6 +383,7 @@ class GameViewModel @Inject constructor(
                         mathProblem.operand2 to mathProblem.operand1
                 }
             }
+            savedStateHandle["random"] = random
             operation to operands
         }
     }

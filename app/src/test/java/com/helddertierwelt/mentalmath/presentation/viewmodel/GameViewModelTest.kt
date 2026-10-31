@@ -250,6 +250,21 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `problems still follow the seed after the app was killed in the background`() = runGameTest {
+        val uninterruptedProblems = solveTenProblems(seed = 7)
+
+        viewModel = createViewModel(savedStateHandle = savedStateHandle)
+        startGame(GameMode.PROBLEMS, limit = 1, seed = 7)
+        repeat(5) { answerCorrectly() }
+        leaveApp()
+        restoreAfterAppWasKilled()
+        returnToApp()
+        repeat(5) { answerCorrectly() }
+
+        assertEquals(uninterruptedProblems, state.solvedProblems)
+    }
+
+    @Test
     fun `game is restored after the app was killed in the background`() = runGameTest {
         startGame(GameMode.PROBLEMS)
         repeat(3) { answerCorrectly() }
