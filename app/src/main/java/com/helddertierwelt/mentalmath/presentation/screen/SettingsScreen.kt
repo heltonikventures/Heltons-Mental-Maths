@@ -70,7 +70,7 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.MainActivityViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
-import java.security.SecureRandom
+import com.helddertierwelt.mentalmath.domain.game.newSeed
 
 @Composable
 fun SettingsScreen(
@@ -165,7 +165,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomSlider(
-                            valueRange = 1f..5f,
+                            valueRange = 1..5,
                             value = settingsState.limit,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)
@@ -200,7 +200,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomRangeSlider(
-                            valueRange = 1f..9f,
+                            valueRange = 1..9,
                             value = settingsState.additionRange,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)
@@ -229,7 +229,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomRangeSlider(
-                            valueRange = 1f..9f,
+                            valueRange = 1..9,
                             value = settingsState.subtractionRange,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)
@@ -258,7 +258,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomRangeSlider(
-                            valueRange = 1f..9f,
+                            valueRange = 1..9,
                             value = settingsState.multiplicationRange,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)
@@ -287,7 +287,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomRangeSlider(
-                            valueRange = 1f..9f,
+                            valueRange = 1..9,
                             value = settingsState.divisionRange,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)
@@ -306,19 +306,14 @@ fun SettingsScreen(
                             settingsViewModel.playFeedback(FeedbackType.START)
                             settingsViewModel.setIsStartButtonClicked(true)
                             resultViewModel.closeAllPopUps()
-                            gameViewModel.resetGameState()
-                            val validSettings = gameViewModel.setSettings(settingsViewModel.settingsState.value)
-                            if (validSettings) {
+                            val settings = settingsViewModel.settingsState.value
+                            val config = settings.toGameConfig(seed = newSeed())
+                            if (config != null) {
                                 navController.navigate("game") {
                                     popUpTo(0) { inclusive = true }
                                     launchSingleTop = true
                                 }
-
-                                var seed: Long
-                                do {
-                                    seed = SecureRandom().nextLong()
-                                } while (seed < 0)
-                                gameViewModel.startGame(seed)
+                                gameViewModel.startGame(config, settings)
                             }
                         },
                         isEnabled = settingsState.isAdditionEnabled ||

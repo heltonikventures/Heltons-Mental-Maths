@@ -18,7 +18,8 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.domain.settings
 
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
@@ -30,12 +31,12 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
 
 data class SettingsState(
     val gameMode: GameMode = GameMode.PROBLEMS,
-    val limit: Float = 2f,
+    val limit: Int = 2,
 
-    val additionRange: Pair<Float, Float> = 2f to 4f,
-    val subtractionRange: Pair<Float, Float> = 2f to 4f,
-    val multiplicationRange: Pair<Float, Float> = 2f to 4f,
-    val divisionRange: Pair<Float, Float> = 2f to 4f,
+    val additionRange: IntRange = 2..4,
+    val subtractionRange: IntRange = 2..4,
+    val multiplicationRange: IntRange = 2..4,
+    val divisionRange: IntRange = 2..4,
 
     val isAdditionEnabled: Boolean = false,
     val isSubtractionEnabled: Boolean = false,
@@ -50,18 +51,29 @@ data class SettingsState(
     val inputDirectionMode: InputDirectionMode = InputDirectionMode.LEFT_TO_RIGHT,
     val formMode: FormMode = FormMode.HORIZONTAL
 ) {
-    fun toNewGameRecord(seed: Long) = GameRecord(
-        gameMode = gameMode,
-        modeLimit = limit.toInt(),
-        additionRangeStart = if (isAdditionEnabled) additionRange.first.toInt() else 0,
-        additionRangeEnd = if (isAdditionEnabled) additionRange.second.toInt() else 0,
-        subtractionRangeStart = if (isSubtractionEnabled) subtractionRange.first.toInt() else 0,
-        subtractionRangeEnd = if (isSubtractionEnabled) subtractionRange.second.toInt() else 0,
-        multiplicationRangeStart = if (isMultiplicationEnabled) multiplicationRange.first.toInt() else 0,
-        multiplicationRangeEnd = if (isMultiplicationEnabled) multiplicationRange.second.toInt() else 0,
-        divisionRangeStart = if (isDivisionEnabled) divisionRange.first.toInt() else 0,
-        divisionRangeEnd = if (isDivisionEnabled) divisionRange.second.toInt() else 0,
-        activeScore = SettingsLinkUtil.NO_SCORE,
-        seed = seed
-    )
+    // null if no operation is enabled
+    fun toGameConfig(seed: Long): GameConfig? {
+        val operatorRanges = buildMap {
+            if (isAdditionEnabled) {
+                put(Operation.ADDITION, additionRange)
+            }
+            if (isSubtractionEnabled) {
+                put(Operation.SUBTRACTION, subtractionRange)
+            }
+            if (isMultiplicationEnabled) {
+                put(Operation.MULTIPLICATION, multiplicationRange)
+            }
+            if (isDivisionEnabled) {
+                put(Operation.DIVISION, divisionRange)
+            }
+        }
+        if (operatorRanges.isEmpty()) return null
+
+        return GameConfig(
+            gameMode = gameMode,
+            modeLimit = limit,
+            operatorRanges = operatorRanges,
+            seed = seed
+        )
+    }
 }

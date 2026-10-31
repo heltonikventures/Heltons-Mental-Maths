@@ -65,7 +65,9 @@ import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGamePopUpInfo
+import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.SurvivalCompletedPopUp
@@ -108,7 +110,7 @@ fun ResultScreen(
     // variables for PopUps
     val popUp = resultViewModel.popUps.collectAsState().value.firstOrNull()
     val seed by resultViewModel.seedFromLink.collectAsState()
-    val linkScore by resultViewModel.scoreFromLink.collectAsState()
+    val linkScore = resultViewModel.scoreFromLink.collectAsState().value
     val currentScore = resultViewModel.lastGameRecord.collectAsState().value.activeScore
 
     fun captureSettingsCardBitmap(): Bitmap? {
@@ -159,7 +161,9 @@ fun ResultScreen(
     }
 
     fun createLink(): String {
-        return SettingsLinkUtil.createLink(resultGameRecord)
+        return SettingsLinkUtil.createLink(
+            LinkGame(resultGameRecord.toGameConfig(), challengerScore = resultGameRecord.activeScore)
+        )
     }
 
     fun navigateBack() {
@@ -254,10 +258,11 @@ fun ResultScreen(
 
     var screenOpenFeedbackChecked by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        if (screenOpenFeedbackChecked) return@LaunchedEffect
-        screenOpenFeedbackChecked = true
-        if (!showLoadedGameRecord && popUp == null) {
-            resultViewModel.playResultFeedback()
+        if (!screenOpenFeedbackChecked) {
+            screenOpenFeedbackChecked = true
+            if (!showLoadedGameRecord && popUp == null) {
+                resultViewModel.playResultFeedback()
+            }
         }
     }
 
@@ -282,7 +287,7 @@ fun ResultScreen(
         }
         ResultViewModel.PopUp.LinkGameResult -> {
             val gamePopUpInfo = getGamePopUpInfo(currentScore, linkScore, seed)
-            val shareMessage = if (linkScore < 0f) {
+            val shareMessage = if (linkScore == null) {
                 AppLocale.format(stringResource(R.string.result_share_message_waiting), formatScore(currentScore), seed)
             } else {
                 AppLocale.format(stringResource(R.string.result_share_message), formatScore(currentScore), formatScore(linkScore), seed)

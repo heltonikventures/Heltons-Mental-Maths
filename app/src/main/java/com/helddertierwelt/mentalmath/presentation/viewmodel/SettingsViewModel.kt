@@ -25,12 +25,13 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.data.repository.SettingsRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsGroup
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
@@ -112,37 +113,37 @@ class SettingsViewModel @Inject constructor(
         saveState()
     }
 
-    fun updateLimit(value: Float) {
+    fun updateLimit(value: Int) {
         playFeedback(FeedbackType.SLIDER)
         _settingsState.value = _settingsState.value.copy(limit = value)
         saveState()
     }
 
-    fun updatePlusRange(plusRange: ClosedFloatingPointRange<Float>) {
+    fun updatePlusRange(plusRange: IntRange) {
         playFeedback(FeedbackType.SLIDER)
         _settingsState.value =
-            _settingsState.value.copy(additionRange = plusRange.start to plusRange.endInclusive)
+            _settingsState.value.copy(additionRange = plusRange)
         saveState()
     }
 
-    fun updateMinusRange(minusRange: ClosedFloatingPointRange<Float>) {
+    fun updateMinusRange(minusRange: IntRange) {
         playFeedback(FeedbackType.SLIDER)
         _settingsState.value =
-            _settingsState.value.copy(subtractionRange = minusRange.start to minusRange.endInclusive)
+            _settingsState.value.copy(subtractionRange = minusRange)
         saveState()
     }
 
-    fun updateMultiplyRange(multiplyRange: ClosedFloatingPointRange<Float>) {
+    fun updateMultiplyRange(multiplyRange: IntRange) {
         playFeedback(FeedbackType.SLIDER)
         _settingsState.value =
-            _settingsState.value.copy(multiplicationRange = multiplyRange.start to multiplyRange.endInclusive)
+            _settingsState.value.copy(multiplicationRange = multiplyRange)
         saveState()
     }
 
-    fun updateDivideRange(divideRange: ClosedFloatingPointRange<Float>) {
+    fun updateDivideRange(divideRange: IntRange) {
         playFeedback(FeedbackType.SLIDER)
         _settingsState.value =
-            _settingsState.value.copy(divisionRange = divideRange.start to divideRange.endInclusive)
+            _settingsState.value.copy(divisionRange = divideRange)
         saveState()
     }
 
@@ -312,51 +313,33 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun checkForGamesWithScore() {
-        val game = settingsState.value.toNewGameRecord(seed = 0)
+        // the seed is not part of the query
+        val config = settingsState.value.toGameConfig(seed = 0L)
 
         viewModelScope.launch(Dispatchers.IO) {
-            val hasGamesWithScore = gameRecordRepository.hasGamesWithScore(
-                game.gameMode,
-                game.modeLimit,
-                game.additionRangeStart,
-                game.additionRangeEnd,
-                game.subtractionRangeStart,
-                game.subtractionRangeEnd,
-                game.multiplicationRangeStart,
-                game.multiplicationRangeEnd,
-                game.divisionRangeStart,
-                game.divisionRangeEnd
-            )
-            _hasGamesWithScore.value = hasGamesWithScore
+            _hasGamesWithScore.value = config != null && gameRecordRepository.hasGamesWithScore(config)
         }
     }
 
     fun loadBestGameScores() {
-        val game = settingsState.value.toNewGameRecord(seed = 0)
+        val config = settingsState.value.toGameConfig(seed = 0L)
 
         viewModelScope.launch(Dispatchers.IO) {
-            val resultBestGames = gameRecordRepository.findBestGameScores(
-                game.gameMode,
-                game.modeLimit,
-                game.additionRangeStart,
-                game.additionRangeEnd,
-                game.subtractionRangeStart,
-                game.subtractionRangeEnd,
-                game.multiplicationRangeStart,
-                game.multiplicationRangeEnd,
-                game.divisionRangeStart,
-                game.divisionRangeEnd
-            )
-            _bestGameScores.value = resultBestGames
+            if (config != null) {
+                _bestGameScores.value = gameRecordRepository.findBestGameScores(config)
+            } else {
+                _bestGameScores.value = emptyList()
+            }
         }
     }
 
-    suspend fun wasAlreadyPlayed(gameRecord: GameRecord): Boolean {
-        return gameRecordRepository.wasAlreadyPlayed(gameRecord)
+    suspend fun wasAlreadyPlayed(config: GameConfig): Boolean {
+        return gameRecordRepository.wasAlreadyPlayed(config)
     }
 
-    fun generateSeedLink(seed: Long): String {
-        return SettingsLinkUtil.createLink(settingsState.value.toNewGameRecord(seed))
+    fun generateSeedLink(seed: Long): String? {
+        val config = settingsState.value.toGameConfig(seed) ?: return null
+        return SettingsLinkUtil.createLink(LinkGame(config, challengerScore = null))
     }
 
     fun playFeedback(feedbackType: FeedbackType) {

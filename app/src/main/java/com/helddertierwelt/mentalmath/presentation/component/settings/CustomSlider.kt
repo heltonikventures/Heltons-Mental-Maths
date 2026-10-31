@@ -47,12 +47,13 @@ import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
+import kotlin.math.roundToInt
 
 @Composable
 fun CustomSlider(
-    valueRange: ClosedFloatingPointRange<Float>,
-    value: Float,
-    onValueChange: (Float) -> Unit,
+    valueRange: IntRange,
+    value: Int,
+    onValueChange: (Int) -> Unit,
     onValueChangeFinished: () -> Unit,
     gameMode: GameMode,
     activeTrackColor: Color,
@@ -61,6 +62,9 @@ fun CustomSlider(
     val interactionSource = remember { MutableInteractionSource() }
     val isDragging by interactionSource.collectIsDraggedAsState()
     var sliderWidth by remember { mutableIntStateOf(0) }
+
+    // the material slider only works with floats
+    val floatValueRange = valueRange.first.toFloat()..valueRange.last.toFloat()
 
     Box(
         modifier = Modifier
@@ -73,7 +77,7 @@ fun CustomSlider(
 
         fun thumbOffset(thumbValue: Float): Int {
             val positionFraction =
-                (thumbValue - valueRange.start) / (valueRange.endInclusive - valueRange.start)
+                (thumbValue - floatValueRange.start) / (floatValueRange.endInclusive - floatValueRange.start)
             val shorterSliderWidth = sliderWidth / 1.05
             return (shorterSliderWidth * positionFraction - shorterSliderWidth / 2).toInt()
         }
@@ -82,7 +86,7 @@ fun CustomSlider(
             modifier = Modifier
                 .offset {
                     IntOffset(
-                        x = thumbOffset(value),
+                        x = thumbOffset(value.toFloat()),
                         y = (-dimens.components.sliderHeight.roundToPx() / 1.25f).toInt()
                     )
                 }
@@ -92,9 +96,9 @@ fun CustomSlider(
                 )
                 .padding(horizontal = 6.dp),
             text = when (gameMode) {
-                GameMode.TIMED -> "${value.toInt()}${stringResource(R.string.minute)}"
-                GameMode.PROBLEMS -> "${value.toInt() * 10}"
-                GameMode.SURVIVAL -> "${value.toInt() * 20}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
+                GameMode.TIMED -> "${value}${stringResource(R.string.minute)}"
+                GameMode.PROBLEMS -> "${value * 10}"
+                GameMode.SURVIVAL -> "${value * 20}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
             },
             color = MaterialTheme.colorScheme.surface,
             fontSize = dimens.fonts.caption
@@ -109,10 +113,10 @@ fun CustomSlider(
         )
 
         Slider(
-            onValueChange = onValueChange,
-            value = value,
-            valueRange = valueRange,
-            steps = valueRange.endInclusive.toInt() - valueRange.start.toInt() - 1,
+            onValueChange = { onValueChange(it.roundToInt()) },
+            value = value.toFloat(),
+            valueRange = floatValueRange,
+            steps = valueRange.last - valueRange.first - 1,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(dimens.components.sliderHeight),

@@ -19,9 +19,9 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,7 +32,7 @@ class MainActivityViewModel @Inject constructor(
     private val feedbackController: FeedbackController,
     ) : ViewModel() {
     sealed interface PopUp {
-        data class DeepLink(val gameRecord: GameRecord) : PopUp
+        data class DeepLink(val linkGame: LinkGame) : PopUp
         data object AlreadyPlayed : PopUp
     }
 

@@ -26,15 +26,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.MathProblem
+import com.helddertierwelt.mentalmath.data.entity.toGameRecord
 import com.helddertierwelt.mentalmath.data.module.ApplicationScope
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.game.GameState
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -91,127 +94,6 @@ class GameViewModel @Inject constructor(
     private val _disableEnterButton = MutableStateFlow(false)
     val disableEnterButton = _disableEnterButton.asStateFlow()
 
-    // Settings ---------------------------------------------------------------------------------------
-
-    fun setSettings(settingsState: SettingsState) : Boolean {
-        val enabledOperators = buildMap {
-            if (settingsState.isAdditionEnabled) {
-                put(Operation.ADDITION, settingsState.additionRange)
-            }
-            if (settingsState.isSubtractionEnabled) {
-                put(Operation.SUBTRACTION, settingsState.subtractionRange)
-            }
-            if (settingsState.isMultiplicationEnabled) {
-                put(Operation.MULTIPLICATION, settingsState.multiplicationRange)
-            }
-            if (settingsState.isDivisionEnabled) {
-                put(Operation.DIVISION, settingsState.divisionRange)
-            }
-        }
-        if (enabledOperators.isEmpty()) return false
-
-        saveState(
-            _gameState.value.copy(
-                enabledOperators = enabledOperators,
-                gameMode = settingsState.gameMode,
-                modeLimit = settingsState.limit.toInt(),
-                inputDirectionMode = settingsState.inputDirectionMode,
-                formMode = settingsState.formMode
-            )
-        )
-        return true
-    }
-
-    fun setRandomSettings(settingsState: SettingsState) {
-
-        // random mode and limit
-        val gameMode = GameMode.entries.toTypedArray().random()
-        val limit = (1..5).random().toFloat()
-
-        // random difficultyRanges
-        val pairs = (1..9).flatMap { a ->
-            (a..9).map { b -> a.toFloat() to b.toFloat() }
-        }
-
-        val additionRange = pairs.random()
-        val subtractionRange = pairs.random()
-        val multiplicationRange = pairs.random()
-        val divisionRange = pairs.random()
-
-        // random selection of operations
-        val operationSelection = (1..15).random()
-
-        val isAdditionEnabled = ((operationSelection shr 0) and 1) == 1
-        val isSubtractionEnabled = ((operationSelection shr 1) and 1) == 1
-        val isMultiplicationEnabled = ((operationSelection shr 2) and 1) == 1
-        val isDivisionEnabled = ((operationSelection shr 3) and 1) == 1
-
-        val enabledOperators = buildMap {
-            if (isAdditionEnabled) {
-                put(Operation.ADDITION, additionRange)
-            }
-            if (isSubtractionEnabled) {
-                put(Operation.SUBTRACTION, subtractionRange)
-            }
-            if (isMultiplicationEnabled) {
-                put(Operation.MULTIPLICATION, multiplicationRange)
-            }
-            if (isDivisionEnabled) {
-                put(Operation.DIVISION, divisionRange)
-            }
-        }
-
-        saveState(
-            _gameState.value.copy(
-                enabledOperators = enabledOperators,
-                gameMode = gameMode,
-                modeLimit = limit.toInt(),
-                inputDirectionMode = settingsState.inputDirectionMode,
-                formMode = settingsState.formMode
-            )
-        )
-    }
-
-    fun setSettingsFromLink(gameRecord: GameRecord, settingsState: SettingsState) {
-        val additionRange = gameRecord.additionRangeStart.toFloat() to gameRecord.additionRangeEnd.toFloat()
-        val subtractionRange = gameRecord.subtractionRangeStart.toFloat() to gameRecord.subtractionRangeEnd.toFloat()
-        val multiplicationRange = gameRecord.multiplicationRangeStart.toFloat() to gameRecord.multiplicationRangeEnd.toFloat()
-        val divisionRange = gameRecord.divisionRangeStart.toFloat() to gameRecord.divisionRangeEnd.toFloat()
-
-        val enabledOperators = buildMap {
-            if (additionRange.first != 0f && additionRange.second != 0f) {
-                put(Operation.ADDITION, additionRange)
-            }
-            if (subtractionRange.first != 0f && subtractionRange.second != 0f) {
-                put(Operation.SUBTRACTION, subtractionRange)
-            }
-            if (multiplicationRange.first != 0f && multiplicationRange.second != 0f) {
-                put(Operation.MULTIPLICATION, multiplicationRange)
-            }
-            if (divisionRange.first != 0f && divisionRange.second != 0f) {
-                put(Operation.DIVISION, divisionRange)
-            }
-        }
-        if (enabledOperators.isEmpty()) return
-        saveState(
-            _gameState.value.copy(
-                enabledOperators = enabledOperators,
-                gameMode = gameRecord.gameMode,
-                modeLimit = gameRecord.modeLimit,
-                inputDirectionMode = settingsState.inputDirectionMode,
-                formMode = settingsState.formMode
-            )
-        )
-    }
-
-    fun setIsLinkGame(isLinkGame: Boolean) {
-        saveState(
-            _gameState.value.copy(
-                isLinkGame = isLinkGame
-            )
-        )
-    }
-    
     // Input ---------------------------------------------------------------------------------------
 
     fun addLastDigit(number: Int) {
@@ -276,17 +158,23 @@ class GameViewModel @Inject constructor(
 
     // Game ---------------------------------------------------------------------------------------
 
-    fun startGame(seed: Long) {
-        _disableEnterButton.value = false
-        random = Random(seed)
-        nextProblem()
-        setStartTimestamps()
+    fun startGame(config: GameConfig, settingsState: SettingsState, isLinkGame: Boolean = false) {
         saveState(
-            _gameState.value.copy(
-                isGameStarted = true,
-                seed = seed
+            GameState(
+                gameMode = config.gameMode,
+                modeLimit = config.modeLimit,
+                enabledOperators = config.operatorRanges,
+                seed = config.seed,
+                isLinkGame = isLinkGame,
+                inputDirectionMode = settingsState.inputDirectionMode,
+                formMode = settingsState.formMode
             )
         )
+        _disableEnterButton.value = false
+        random = Random(config.seed)
+        nextProblem()
+        setStartTimestamps()
+        saveState(_gameState.value.copy(isGameStarted = true))
         saveStartedGameRecord()
         startTimer()
     }
@@ -329,12 +217,8 @@ class GameViewModel @Inject constructor(
         saveState(_gameState.value.copy(isGameStarted = false))
     }
 
-    fun resetGameState() {
-        saveState(GameState())
-    }
-
     fun resetGameData() {
-        resetGameState()
+        saveState(GameState())
         applicationScope.launch {
             gameRecordRepository.reset()
         }
@@ -476,7 +360,7 @@ class GameViewModel @Inject constructor(
             val enabledOperators = _gameState.value.enabledOperators
             val operationSetting = enabledOperators.entries.elementAt(random.nextInt(enabledOperators.size))
             val operation = operationSetting.key
-            val difficulty = random.nextInt(operationSetting.value.first.toInt(), operationSetting.value.second.toInt() + 1)
+            val difficulty = random.nextInt(operationSetting.value.first, operationSetting.value.last + 1)
             val lastOperands =
                 max(_gameState.value.operand1, _gameState.value.operand2) to min(_gameState.value.operand1, _gameState.value.operand2)
 
@@ -724,25 +608,14 @@ class GameViewModel @Inject constructor(
     }
 
     private fun createGameRecord(state: GameState, activeScore: Float = 0f, totalScore: Float = 0f): GameRecord {
-        return GameRecord(
-            gameMode = state.gameMode,
-            modeLimit = state.modeLimit,
-            additionRangeStart = state.enabledOperators[Operation.ADDITION]?.first?.toInt() ?: 0,
-            additionRangeEnd = state.enabledOperators[Operation.ADDITION]?.second?.toInt() ?: 0,
-            subtractionRangeStart = state.enabledOperators[Operation.SUBTRACTION]?.first?.toInt() ?: 0,
-            subtractionRangeEnd = state.enabledOperators[Operation.SUBTRACTION]?.second?.toInt() ?: 0,
-            multiplicationRangeStart = state.enabledOperators[Operation.MULTIPLICATION]?.first?.toInt() ?: 0,
-            multiplicationRangeEnd = state.enabledOperators[Operation.MULTIPLICATION]?.second?.toInt() ?: 0,
-            divisionRangeStart = state.enabledOperators[Operation.DIVISION]?.first?.toInt() ?: 0,
-            divisionRangeEnd = state.enabledOperators[Operation.DIVISION]?.second?.toInt() ?: 0,
+        return state.toGameConfig().toGameRecord().copy(
             totalAnswers = state.totalAnswers,
             correctAnswers = state.correctAnswers,
             totalTime = state.totalTime,
             activeTime = state.activeTime,
             activeScore = activeScore,
             totalScore = totalScore,
-            solvedProblems = state.solvedProblems,
-            seed = state.seed
+            solvedProblems = state.solvedProblems
         )
     }
 

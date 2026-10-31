@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.data.entity.rangeOf
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -120,12 +122,7 @@ fun SummaryCard(
                     limit = statisticsGameRecord.modeLimit
                 )
 
-                val additionRange = statisticsGameRecord.additionRangeStart to statisticsGameRecord.additionRangeEnd
-                val additionRangeString = when {
-                    additionRange.first <= 0 || additionRange.second <= 0 -> "-"
-                    additionRange.first == additionRange.second -> additionRange.first.toString()
-                    else -> "${additionRange.first}-${additionRange.second}"
-                }
+                val additionRangeString = formatRange(statisticsGameRecord.rangeOf(Operation.ADDITION))
                 IconTextColumn(
                     statsText = additionRangeString,
                     iconId = R.drawable.addition_24dp,
@@ -133,13 +130,7 @@ fun SummaryCard(
                     tooltipText = stringResource(R.string.difficulty_addition)
                 )
 
-                val subtractionRange =
-                    statisticsGameRecord.subtractionRangeStart to statisticsGameRecord.subtractionRangeEnd
-                val subtractionRangeString = when {
-                    subtractionRange.first <= 0 || subtractionRange.second <= 0 -> "-"
-                    subtractionRange.first == subtractionRange.second -> subtractionRange.first.toString()
-                    else -> "${subtractionRange.first}-${subtractionRange.second}"
-                }
+                val subtractionRangeString = formatRange(statisticsGameRecord.rangeOf(Operation.SUBTRACTION))
                 IconTextColumn(
                     statsText = subtractionRangeString,
                     iconId = R.drawable.subtraction_24dp,
@@ -147,13 +138,7 @@ fun SummaryCard(
                     tooltipText = stringResource(R.string.difficulty_subtraction)
                 )
 
-                val multiplicationRange =
-                    statisticsGameRecord.multiplicationRangeStart to statisticsGameRecord.multiplicationRangeEnd
-                val multiplicationRangeString = when {
-                    multiplicationRange.first <= 0 || multiplicationRange.second <= 0 -> "-"
-                    multiplicationRange.first == multiplicationRange.second -> multiplicationRange.first.toString()
-                    else -> "${multiplicationRange.first}-${multiplicationRange.second}"
-                }
+                val multiplicationRangeString = formatRange(statisticsGameRecord.rangeOf(Operation.MULTIPLICATION))
                 IconTextColumn(
                     statsText = multiplicationRangeString,
                     iconId = R.drawable.multiplication_24dp,
@@ -161,12 +146,7 @@ fun SummaryCard(
                     tooltipText = stringResource(R.string.difficulty_multiplication)
                 )
 
-                val divisionRange = statisticsGameRecord.divisionRangeStart to statisticsGameRecord.divisionRangeEnd
-                val divisionRangeString = when {
-                    divisionRange.first <= 0 || divisionRange.second <= 0 -> "-"
-                    divisionRange.first == divisionRange.second -> divisionRange.first.toString()
-                    else -> "${divisionRange.first}-${divisionRange.second}"
-                }
+                val divisionRangeString = formatRange(statisticsGameRecord.rangeOf(Operation.DIVISION))
                 IconTextColumn(
                     statsText = divisionRangeString,
                     iconId = R.drawable.division_24dp,
@@ -278,6 +258,15 @@ fun formatTimeWithDecimalSeconds(
                 append(AppLocale.format("%.1f$secondUnit", secondsWithDecimal))
             }
         }
+    }
+}
+
+// "-" if the operation is disabled
+fun formatRange(range: IntRange?): String {
+    return when {
+        range == null -> "-"
+        range.first == range.last -> range.first.toString()
+        else -> "${range.first}-${range.last}"
     }
 }
 

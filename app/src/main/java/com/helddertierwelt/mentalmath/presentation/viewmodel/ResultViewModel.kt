@@ -22,9 +22,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
+import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -52,7 +54,7 @@ class ResultViewModel @Inject constructor(
     private val _popUps = MutableStateFlow<List<PopUp>>(emptyList())
     val popUps = _popUps.asStateFlow()
 
-    private val _scoreFromLink = MutableStateFlow(0.00f)
+    private val _scoreFromLink = MutableStateFlow<Float?>(null)
     val scoreFromLink = _scoreFromLink.asStateFlow()
 
     private val _navigatedFromHistory = MutableStateFlow(false)
@@ -79,7 +81,7 @@ class ResultViewModel @Inject constructor(
         _popUps.value -= popUp
     }
 
-    fun setScoreFromLink(value: Float) {
+    fun setScoreFromLink(value: Float?) {
         _scoreFromLink.value = value
     }
 
@@ -105,32 +107,20 @@ class ResultViewModel @Inject constructor(
         setNavigatedFromHistory(false)
         closeAllPopUps()
         setShowLoadedGameRecord(false)
-        setScoreFromLink(0.00f)
+        setScoreFromLink(null)
         setSeedFromLink(0L)
     }
 
-    fun prepareGameFromLink(gameRecord: GameRecord) {
+    fun prepareGameFromLink(linkGame: LinkGame) {
         setNavigatedFromHistory(false)
-        setScoreFromLink(gameRecord.activeScore)
-        setSeedFromLink(gameRecord.seed)
+        setScoreFromLink(linkGame.challengerScore)
+        setSeedFromLink(linkGame.config.seed)
     }
 
     fun loadBestGameScores() {
         val gameRecord = if (_showLoadedGameRecord.value) loadedGameRecord.value else lastGameRecord.value
         viewModelScope.launch(Dispatchers.IO) {
-            val resultBestGameScores = gameRecordRepository.findBestGameScores(
-                gameRecord.gameMode,
-                gameRecord.modeLimit,
-                gameRecord.additionRangeStart,
-                gameRecord.additionRangeEnd,
-                gameRecord.subtractionRangeStart,
-                gameRecord.subtractionRangeEnd,
-                gameRecord.multiplicationRangeStart,
-                gameRecord.multiplicationRangeEnd,
-                gameRecord.divisionRangeStart,
-                gameRecord.divisionRangeEnd
-            )
-            _bestGameScores.value = resultBestGameScores
+            _bestGameScores.value = gameRecordRepository.findBestGameScores(gameRecord.toGameConfig())
         }
     }
 

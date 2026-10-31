@@ -100,12 +100,12 @@ enum class GameResultType(
     @Composable
     fun getRandomDescription(
         currentScore: Float,
-        linkScore: Float,
+        linkScore: Float?,
         seed: Long
     ): String {
 
         val template = stringResource(descriptions.random())
-        return if (linkScore < 0f) {
+        return if (linkScore == null) {
             AppLocale.format(template, formatScore(currentScore), seed)
         } else {
             AppLocale.format(template, formatScore(currentScore), formatScore(linkScore), seed)

@@ -20,41 +20,47 @@ package com.helddertierwelt.mentalmath.domain.settings
 
 import android.util.Base64
 import android.util.Log
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import java.math.BigInteger
 import java.util.Locale
 
 object SettingsLinkUtil {
 
-    const val NO_SCORE = -1f
     private const val LINK_PREFIX = "https://mental-math.codeberg.page/app?s="
 
-    fun createLink(record: GameRecord): String {
-        return LINK_PREFIX + serialize(record)
+    private val LINK_OPERATION_ORDER = listOf(
+        Operation.ADDITION,
+        Operation.SUBTRACTION,
+        Operation.MULTIPLICATION,
+        Operation.DIVISION
+    )
+
+    fun createLink(linkGame: LinkGame): String {
+        return LINK_PREFIX + serialize(linkGame)
     }
 
-    fun serialize(record: GameRecord): String {
+    fun serialize(linkGame: LinkGame): String {
+        val config = linkGame.config
         val settingsStringByteArray = buildList {
             add(
-                when (record.gameMode) {
+                when (config.gameMode) {
                     GameMode.TIMED -> "0"
                     GameMode.PROBLEMS -> "1"
                     GameMode.SURVIVAL -> "2"
                 }
             )
-            add(record.modeLimit.toString())
-            add(record.additionRangeStart.toString())
-            add(record.additionRangeEnd.toString())
-            add(record.subtractionRangeStart.toString())
-            add(record.subtractionRangeEnd.toString())
-            add(record.multiplicationRangeStart.toString())
-            add(record.multiplicationRangeEnd.toString())
-            add(record.divisionRangeStart.toString())
-            add(record.divisionRangeEnd.toString())
-            add("%019d".format(Locale.ENGLISH, record.seed))
-            if (record.activeScore >= 0f) {
-                add("%06d".format(Locale.ENGLISH, (record.activeScore * 100).toInt()))
+            add(config.modeLimit.toString())
+            // a disabled operation is written as 0 to 0
+            LINK_OPERATION_ORDER.forEach { operation ->
+                val range = config.operatorRanges[operation]
+                add((range?.first ?: 0).toString())
+                add((range?.last ?: 0).toString())
+            }
+            add("%019d".format(Locale.ENGLISH, config.seed))
+            if (linkGame.challengerScore != null) {
+                add("%06d".format(Locale.ENGLISH, (linkGame.challengerScore * 100).toInt()))
             }
         }.joinToString("").toBigInteger().toByteArray()
 
@@ -62,7 +68,7 @@ object SettingsLinkUtil {
         return encoded
     }
 
-    fun deserialize(encoded: String): GameRecord {
+    fun deserialize(encoded: String): LinkGame {
         val byteArray = Base64.decode(encoded, Base64.URL_SAFE or Base64.NO_WRAP)
         val rawString = BigInteger(byteArray).toString()
         val bigIntString = when (rawString.length) {
@@ -73,8 +79,18 @@ object SettingsLinkUtil {
 
         val hasScore = bigIntString.length == 35
 
-        return GameRecord(
-            id = 0,
+        // the ranges start at index 2, two digits per operation, a disabled operation is 0 to 0
+        val operatorRanges = buildMap {
+            LINK_OPERATION_ORDER.forEachIndexed { index, operation ->
+                val start = bigIntString[2 + index * 2].digitToInt()
+                val end = bigIntString[3 + index * 2].digitToInt()
+                if (start != 0 && end != 0) {
+                    put(operation, start..end)
+                }
+            }
+        }
+
+        val config = GameConfig(
             gameMode = when (bigIntString[0]) {
                 '0' -> GameMode.TIMED
                 '1' -> GameMode.PROBLEMS
@@ -82,22 +98,13 @@ object SettingsLinkUtil {
                 else -> GameMode.PROBLEMS
             },
             modeLimit = bigIntString[1].digitToInt(),
-            additionRangeStart = bigIntString[2].digitToInt(),
-            additionRangeEnd = bigIntString[3].digitToInt(),
-            subtractionRangeStart = bigIntString[4].digitToInt(),
-            subtractionRangeEnd = bigIntString[5].digitToInt(),
-            multiplicationRangeStart = bigIntString[6].digitToInt(),
-            multiplicationRangeEnd = bigIntString[7].digitToInt(),
-            divisionRangeStart = bigIntString[8].digitToInt(),
-            divisionRangeEnd = bigIntString[9].digitToInt(),
-            totalAnswers = 0,
-            correctAnswers = 0,
-            activeTime = 0L,
-            totalTime = 0L,
-            activeScore = if (hasScore) bigIntString.substring(29, 35).toInt() / 100f else NO_SCORE,
-            seed = bigIntString.substring(10, 29).toLong(),
-            totalScore = 0f,
-            solvedProblems = emptyList()
+            operatorRanges = operatorRanges,
+            seed = bigIntString.substring(10, 29).toLong()
+        )
+
+        return LinkGame(
+            config = config,
+            challengerScore = if (hasScore) bigIntString.substring(29, 35).toInt() / 100f else null
         )
     }
 

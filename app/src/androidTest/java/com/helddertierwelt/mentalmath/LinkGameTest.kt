@@ -30,8 +30,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.game.GameState
+import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.viewmodel.GameViewModel
@@ -50,13 +52,14 @@ class LinkGameTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
-    private val sharedGame = GameRecord(
-        gameMode = GameMode.PROBLEMS,
-        modeLimit = 1,
-        additionRangeStart = 1,
-        additionRangeEnd = 2,
-        seed = Random.nextLong(from = 0, until = Long.MAX_VALUE),
-        activeScore = 10f
+    private val sharedGame = LinkGame(
+        config = GameConfig(
+            gameMode = GameMode.PROBLEMS,
+            modeLimit = 1,
+            operatorRanges = mapOf(Operation.ADDITION to 1..2),
+            seed = Random.nextLong(from = 0, until = Long.MAX_VALUE)
+        ),
+        challengerScore = 10f
     )
 
     @Test
@@ -72,7 +75,7 @@ class LinkGameTest {
             confirmLinkPopUp()
 
             assertTrue(app.gameState().isGameStarted)
-            assertEquals(sharedGame.seed, app.gameState().seed)
+            assertEquals(sharedGame.config.seed, app.gameState().seed)
         }
     }
 
@@ -95,7 +98,7 @@ class LinkGameTest {
         }
     }
 
-    private fun openLink(game: GameRecord): ActivityScenario<MainActivity> {
+    private fun openLink(game: LinkGame): ActivityScenario<MainActivity> {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SettingsLinkUtil.createLink(game)))
             .setClass(context, MainActivity::class.java)
         return ActivityScenario.launch(intent)

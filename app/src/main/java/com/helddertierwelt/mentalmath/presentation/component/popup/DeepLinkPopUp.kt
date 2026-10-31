@@ -26,7 +26,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.red
 
 @Composable
 fun DeepLinkPopUp(
-    linkScore: Float,
+    linkScore: Float?,
     onDismissRequest: () -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit
@@ -36,7 +36,7 @@ fun DeepLinkPopUp(
         onConfirm = onConfirm,
         onCancel = onCancel,
         title = stringResource(R.string.app_link_game_popup_title),
-        description = if (linkScore < 0f) {
+        description = if (linkScore == null) {
             stringResource(R.string.app_link_popup_description_new_game)
         } else {
             stringResource(R.string.app_link_popup_description_challenge)

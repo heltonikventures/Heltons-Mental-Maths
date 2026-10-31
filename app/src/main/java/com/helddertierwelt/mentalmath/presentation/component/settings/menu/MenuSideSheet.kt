@@ -93,7 +93,8 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
-import java.security.SecureRandom
+import com.helddertierwelt.mentalmath.domain.game.newSeed
+import com.helddertierwelt.mentalmath.domain.game.randomGameConfig
 
 @Composable
 fun MenuSideSheet(
@@ -242,14 +243,13 @@ fun MenuSideSheet(
                                 Intent.createChooser(
                                     Intent(Intent.ACTION_SEND).apply {
                                         type = "text/plain"
-                                        var seed: Long
-                                        do {
-                                            seed = SecureRandom().nextLong()
-                                        } while (seed < 0)
+                                        val seed = newSeed()
                                         val seedLink = settingsViewModel.generateSeedLink(seed)
-                                        val shareText = AppLocale.format(shareNewGameMessage, seed, seedLink)
-                                        Log.d("SettingsScreen", "Sharing seed game: $shareText")
-                                        putExtra(Intent.EXTRA_TEXT, shareText)
+                                        if (seedLink != null) {
+                                            val shareText = AppLocale.format(shareNewGameMessage, seed, seedLink)
+                                            Log.d("SettingsScreen", "Sharing seed game: $shareText")
+                                            putExtra(Intent.EXTRA_TEXT, shareText)
+                                        }
                                     },
                                     "Share Game"
                                 )
@@ -262,18 +262,12 @@ fun MenuSideSheet(
                         fun startRandomGame() {
                             settingsViewModel.setIsRandomGameButtonClicked(true)
                             resultViewModel.closeAllPopUps()
-                            gameViewModel.resetGameState()
-                            gameViewModel.setRandomSettings(settingsViewModel.settingsState.value)
                             settingsViewModel.playFeedback(FeedbackType.START)
                             navController.navigate("game") {
                                 popUpTo(0) { inclusive = true }
                                 launchSingleTop = true
                             }
-                            var seed: Long
-                            do {
-                                seed = SecureRandom().nextLong()
-                            } while (seed < 0)
-                            gameViewModel.startGame(seed)
+                            gameViewModel.startGame(randomGameConfig(), settingsViewModel.settingsState.value)
                         }
                         ActionRow(
                             iconResId = R.drawable.casino_24dp,

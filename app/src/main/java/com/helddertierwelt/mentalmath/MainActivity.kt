@@ -105,22 +105,23 @@ class MainActivity : ComponentActivity() {
                 when (val popUp = mainActivityViewModel.popUp.collectAsState().value) {
                     // App link pop up
                     is MainActivityViewModel.PopUp.DeepLink -> {
-                        val gameRecordFromAppLink = popUp.gameRecord
+                        val linkGame = popUp.linkGame
                         DeepLinkPopUp(
-                            linkScore = gameRecordFromAppLink.activeScore,
+                            linkScore = linkGame.challengerScore,
                             onDismissRequest = { mainActivityViewModel.closePopUp() },
                             onConfirm = {
-                                gameViewModel.resetGameState()
-                                gameViewModel.setIsLinkGame(true)
-                                gameViewModel.setSettingsFromLink(gameRecordFromAppLink, settingsViewModel.settingsState.value)
                                 resultViewModel.closeAllPopUps()
-                                resultViewModel.prepareGameFromLink(gameRecordFromAppLink)
+                                resultViewModel.prepareGameFromLink(linkGame)
                                 mainActivityViewModel.playFeedback(FeedbackType.START)
                                 navController.navigate("game") {
                                     popUpTo(0) { inclusive = true }
                                     launchSingleTop = true
                                 }
-                                gameViewModel.startGame(gameRecordFromAppLink.seed)
+                                gameViewModel.startGame(
+                                    linkGame.config,
+                                    settingsViewModel.settingsState.value,
+                                    isLinkGame = true
+                                )
                                 mainActivityViewModel.closePopUp()
                             },
                             onCancel = {
@@ -158,12 +159,12 @@ class MainActivity : ComponentActivity() {
         val data = intent?.data
         val encodedSettingsString = data?.getQueryParameter("s")
         if (encodedSettingsString != null && isValidQueryParameter(encodedSettingsString)) {
-            val linkGameRecord = deserialize(encodedSettingsString)
+            val linkGame = deserialize(encodedSettingsString)
 
-            if (settingsViewModel.wasAlreadyPlayed(linkGameRecord)) {
+            if (settingsViewModel.wasAlreadyPlayed(linkGame.config)) {
                 mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.AlreadyPlayed)
             } else {
-                mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DeepLink(linkGameRecord))
+                mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DeepLink(linkGame))
             }
 
         } else {

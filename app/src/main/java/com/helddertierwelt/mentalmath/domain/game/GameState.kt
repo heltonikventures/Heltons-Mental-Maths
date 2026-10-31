@@ -18,13 +18,31 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.domain.game
 
+import android.os.Parcel
 import android.os.Parcelable
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
+import kotlinx.parcelize.Parceler
 import kotlinx.parcelize.Parcelize
+import kotlinx.parcelize.TypeParceler
+
+// IntRange is not Parcelable, so it is written as its first and last value
+object IntRangeParceler : Parceler<IntRange> {
+    override fun create(parcel: Parcel): IntRange {
+        val first = parcel.readInt()
+        val last = parcel.readInt()
+        return first..last
+    }
+
+    override fun IntRange.write(parcel: Parcel, flags: Int) {
+        parcel.writeInt(first)
+        parcel.writeInt(last)
+    }
+}
 
 @Parcelize
+@TypeParceler<IntRange, IntRangeParceler>()
 data class GameState(
 
     val gameRecordId: Int = 0,
@@ -35,7 +53,7 @@ data class GameState(
     val operator: Operation = Operation.ADDITION,
     val input: String = "",
     val solvedProblems: List<SolvedProblem> = emptyList(),
-    val enabledOperators: Map<Operation, Pair<Float, Float>> = emptyMap(),
+    val enabledOperators: Map<Operation, IntRange> = emptyMap(),
     val problemStatus: ProblemStatus = ProblemStatus.SKIPPED,
 
     val correctAnswers: Int = 0,

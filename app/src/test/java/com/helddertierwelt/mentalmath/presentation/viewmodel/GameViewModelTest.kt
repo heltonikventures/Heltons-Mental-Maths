@@ -27,6 +27,7 @@ import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
 import com.helddertierwelt.mentalmath.domain.game.GameState
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.fake.FakeGameRecordDao
@@ -398,19 +399,16 @@ class GameViewModelTest {
     private fun startGame(gameMode: GameMode, limit: Int = 1, seed: Long = 42) {
         val settings = SettingsState(
             gameMode = gameMode,
-            limit = limit.toFloat(),
+            limit = limit,
             isAdditionEnabled = true,
-            additionRange = 1f to 1f
+            additionRange = 1..1
         )
-        viewModel.setSettings(settings)
-        viewModel.startGame(seed)
+        viewModel.startGame(requireNotNull(settings.toGameConfig(seed)), settings)
         waitForNextProblem()
     }
 
     private fun startLinkGame(sharedGame: GameRecord) {
-        viewModel.setIsLinkGame(true)
-        viewModel.setSettingsFromLink(sharedGame, SettingsState())
-        viewModel.startGame(sharedGame.seed)
+        viewModel.startGame(sharedGame.toGameConfig(), SettingsState(), isLinkGame = true)
         waitForNextProblem()
     }
 

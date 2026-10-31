@@ -37,7 +37,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
+import com.helddertierwelt.mentalmath.data.entity.rangeOf
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatRange
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
@@ -66,14 +69,6 @@ fun HistoryEntriesCard(
                 GameRecord::activeScore
             )
         }.let { if (ascending) it else it.asReversed() }
-    }
-
-    fun formatRange(rangeStart: Int, rangeEnd: Int): String {
-        return when {
-            rangeStart <= 0 || rangeEnd <= 0 -> "-"
-            rangeStart == rangeEnd -> "$rangeStart"
-            else -> "$rangeStart-$rangeEnd"
-        }
     }
 
     val gameRecordsForHistory = when (currentSortMode) {
@@ -113,10 +108,10 @@ fun HistoryEntriesCard(
                         GameMode.SURVIVAL -> "${game.modeLimit*20}${stringResource(R.string.second)}"
                     }
                     val rangeStrings = listOf(
-                        formatRange(game.additionRangeStart, game.additionRangeEnd),
-                        formatRange(game.subtractionRangeStart, game.subtractionRangeEnd),
-                        formatRange(game.multiplicationRangeStart, game.multiplicationRangeEnd),
-                        formatRange(game.divisionRangeStart, game.divisionRangeEnd)
+                        formatRange(game.rangeOf(Operation.ADDITION)),
+                        formatRange(game.rangeOf(Operation.SUBTRACTION)),
+                        formatRange(game.rangeOf(Operation.MULTIPLICATION)),
+                        formatRange(game.rangeOf(Operation.DIVISION))
                     )
                     val scoreString = formatScore(game.activeScore)
                     val allStrings = listOf(limit) + rangeStrings + scoreString

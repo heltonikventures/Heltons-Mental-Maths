@@ -26,11 +26,11 @@ object GameResultInfoGenerator {
     @Composable
     fun getGamePopUpInfo(
         currentScore: Float,
-        linkScore: Float,
+        linkScore: Float?,
         seed: Long
     ): GameResultInfo {
         val type = when {
-            linkScore < 0f -> GameResultType.WAITING
+            linkScore == null -> GameResultType.WAITING
             linkScore == 0f && currentScore > 0f -> GameResultType.EASY_WIN
             linkScore == 0f && currentScore <= 0f -> GameResultType.ANYONE_HERE
             currentScore / linkScore > 1.1f -> GameResultType.WIN

@@ -21,6 +21,10 @@ package com.helddertierwelt.mentalmath.data.repository
 import com.helddertierwelt.mentalmath.data.dao.GameRecordDao
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
+import com.helddertierwelt.mentalmath.data.entity.storedRangeEnd
+import com.helddertierwelt.mentalmath.data.entity.storedRangeStart
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -95,71 +99,50 @@ class GameRecordRepository @Inject constructor(
         return newId
     }
 
-    suspend fun findBestGameScores(
-        gameMode: GameMode,
-        modeLimit: Int,
-        additionRangeStart: Int,
-        additionRangeEnd: Int,
-        subtractionRangeStart: Int,
-        subtractionRangeEnd: Int,
-        multiplicationRangeStart: Int,
-        multiplicationRangeEnd: Int,
-        divisionRangeStart: Int,
-        divisionRangeEnd: Int
-    ): List<GameScore> {
+    suspend fun findBestGameScores(config: GameConfig): List<GameScore> {
         return gameRecordDao.findBestGameScores(
-            gameMode,
-            modeLimit,
-            additionRangeStart,
-            additionRangeEnd,
-            subtractionRangeStart,
-            subtractionRangeEnd,
-            multiplicationRangeStart,
-            multiplicationRangeEnd,
-            divisionRangeStart,
-            divisionRangeEnd
+            config.gameMode,
+            config.modeLimit,
+            config.storedRangeStart(Operation.ADDITION),
+            config.storedRangeEnd(Operation.ADDITION),
+            config.storedRangeStart(Operation.SUBTRACTION),
+            config.storedRangeEnd(Operation.SUBTRACTION),
+            config.storedRangeStart(Operation.MULTIPLICATION),
+            config.storedRangeEnd(Operation.MULTIPLICATION),
+            config.storedRangeStart(Operation.DIVISION),
+            config.storedRangeEnd(Operation.DIVISION)
         )
     }
 
-    suspend fun hasGamesWithScore(
-        gameMode: GameMode,
-        modeLimit: Int,
-        additionRangeStart: Int,
-        additionRangeEnd: Int,
-        subtractionRangeStart: Int,
-        subtractionRangeEnd: Int,
-        multiplicationRangeStart: Int,
-        multiplicationRangeEnd: Int,
-        divisionRangeStart: Int,
-        divisionRangeEnd: Int
-    ): Boolean {
+    // the seed of the config is ignored
+    suspend fun hasGamesWithScore(config: GameConfig): Boolean {
         return gameRecordDao.hasGamesWithScore(
-            gameMode,
-            modeLimit,
-            additionRangeStart,
-            additionRangeEnd,
-            subtractionRangeStart,
-            subtractionRangeEnd,
-            multiplicationRangeStart,
-            multiplicationRangeEnd,
-            divisionRangeStart,
-            divisionRangeEnd
+            config.gameMode,
+            config.modeLimit,
+            config.storedRangeStart(Operation.ADDITION),
+            config.storedRangeEnd(Operation.ADDITION),
+            config.storedRangeStart(Operation.SUBTRACTION),
+            config.storedRangeEnd(Operation.SUBTRACTION),
+            config.storedRangeStart(Operation.MULTIPLICATION),
+            config.storedRangeEnd(Operation.MULTIPLICATION),
+            config.storedRangeStart(Operation.DIVISION),
+            config.storedRangeEnd(Operation.DIVISION)
         )
     }
 
-    suspend fun wasAlreadyPlayed(gameRecord: GameRecord): Boolean {
+    suspend fun wasAlreadyPlayed(config: GameConfig): Boolean {
         return gameRecordDao.wasAlreadyPlayed(
-            gameRecord.gameMode,
-            gameRecord.modeLimit,
-            gameRecord.additionRangeStart,
-            gameRecord.additionRangeEnd,
-            gameRecord.subtractionRangeStart,
-            gameRecord.subtractionRangeEnd,
-            gameRecord.multiplicationRangeStart,
-            gameRecord.multiplicationRangeEnd,
-            gameRecord.divisionRangeStart,
-            gameRecord.divisionRangeEnd,
-            gameRecord.seed
+            config.gameMode,
+            config.modeLimit,
+            config.storedRangeStart(Operation.ADDITION),
+            config.storedRangeEnd(Operation.ADDITION),
+            config.storedRangeStart(Operation.SUBTRACTION),
+            config.storedRangeEnd(Operation.SUBTRACTION),
+            config.storedRangeStart(Operation.MULTIPLICATION),
+            config.storedRangeEnd(Operation.MULTIPLICATION),
+            config.storedRangeStart(Operation.DIVISION),
+            config.storedRangeEnd(Operation.DIVISION),
+            config.seed
         )
     }
 

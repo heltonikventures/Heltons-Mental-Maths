@@ -19,8 +19,9 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
-import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.NO_SCORE
+import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.createLink
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.isValidQueryParameter
@@ -29,6 +30,7 @@ import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,20 +38,22 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SettingsLinkUtilTest {
 
-    private val sharedGame = GameRecord(
-        gameMode = GameMode.SURVIVAL,
-        modeLimit = 3,
-        additionRangeStart = 2,
-        additionRangeEnd = 7,
-        subtractionRangeStart = 1,
-        subtractionRangeEnd = 8,
-        multiplicationRangeStart = 3,
-        multiplicationRangeEnd = 6,
-        divisionRangeStart = 4,
-        divisionRangeEnd = 9,
-        seed = 1234567890123456789L,
-        activeScore = 12.34f
+    private val sharedGame = LinkGame(
+        config = GameConfig(
+            gameMode = GameMode.SURVIVAL,
+            modeLimit = 3,
+            operatorRanges = mapOf(
+                Operation.ADDITION to 2..7,
+                Operation.SUBTRACTION to 1..8,
+                Operation.MULTIPLICATION to 3..6,
+                Operation.DIVISION to 4..9
+            ),
+            seed = 1234567890123456789L
+        ),
+        challengerScore = 12.34f
     )
+
+    private fun LinkGame.withConfig(change: GameConfig.() -> GameConfig) = copy(config = config.change())
 
     @Test
     fun sharedGameIsRestoredFromItsLink() {
@@ -62,7 +66,7 @@ class SettingsLinkUtilTest {
     @Test
     fun everyGameModeSurvivesTheLink() {
         GameMode.entries.forEach { gameMode ->
-            val game = sharedGame.copy(gameMode = gameMode)
+            val game = sharedGame.withConfig { copy(gameMode = gameMode) }
 
             assertEquals(game, deserialize(serialize(game)))
         }
@@ -77,23 +81,23 @@ class SettingsLinkUtilTest {
     fun linkWithoutScoreIsReadAsNewGame() {
         val newGame = deserialize("I-4_l-blkgFwAAAq")
 
-        assertEquals(GameMode.PROBLEMS, newGame.gameMode)
-        assertEquals(1, newGame.modeLimit)
-        assertEquals(1, newGame.additionRangeStart)
-        assertEquals(2, newGame.additionRangeEnd)
-        assertEquals(42L, newGame.seed)
-        assertEquals(NO_SCORE, newGame.activeScore)
+        assertEquals(GameMode.PROBLEMS, newGame.config.gameMode)
+        assertEquals(1, newGame.config.modeLimit)
+        assertEquals(mapOf(Operation.ADDITION to 1..2), newGame.config.operatorRanges)
+        assertEquals(42L, newGame.config.seed)
+        assertNull(newGame.challengerScore)
     }
 
     @Test
     fun newGameLinkIsWrittenWithoutScore() {
-        val newGame = GameRecord(
-            gameMode = GameMode.PROBLEMS,
-            modeLimit = 1,
-            additionRangeStart = 1,
-            additionRangeEnd = 2,
-            seed = 42L,
-            activeScore = NO_SCORE
+        val newGame = LinkGame(
+            config = GameConfig(
+                gameMode = GameMode.PROBLEMS,
+                modeLimit = 1,
+                operatorRanges = mapOf(Operation.ADDITION to 1..2),
+                seed = 42L
+            ),
+            challengerScore = null
         )
 
         assertEquals("I-4_l-blkgFwAAAq", serialize(newGame))
@@ -103,14 +107,15 @@ class SettingsLinkUtilTest {
     fun newGameLinkIsCreatedFromSettings() {
         val settings = SettingsState(
             gameMode = GameMode.PROBLEMS,
-            limit = 1f,
+            limit = 1,
             isAdditionEnabled = true,
-            additionRange = 1f to 2f,
+            additionRange = 1..2,
             isSubtractionEnabled = false,
-            subtractionRange = 5f to 9f
+            subtractionRange = 5..9
         )
 
-        val link = createLink(settings.toNewGameRecord(seed = 42L))
+        val config = requireNotNull(settings.toGameConfig(seed = 42L))
+        val link = createLink(LinkGame(config, challengerScore = null))
 
         assertEquals("https://mental-math.codeberg.page/app?s=I-4_l-blkgFwAAAq", link)
     }
@@ -120,16 +125,9 @@ class SettingsLinkUtilTest {
         val invalidLinks = listOf(
             "",
             "not-a-link",
-            serialize(sharedGame.copy(modeLimit = 7)),
-            serialize(sharedGame.copy(additionRangeStart = 8, additionRangeEnd = 2)),
-            serialize(
-                sharedGame.copy(
-                    additionRangeStart = 0,
-                    subtractionRangeStart = 0,
-                    multiplicationRangeStart = 0,
-                    divisionRangeStart = 0
-                )
-            )
+            serialize(sharedGame.withConfig { copy(modeLimit = 7) }),
+            serialize(sharedGame.withConfig { copy(operatorRanges = operatorRanges + (Operation.ADDITION to 8..2)) }),
+            serialize(sharedGame.withConfig { copy(operatorRanges = emptyMap()) })
         )
 
         invalidLinks.forEach { link ->

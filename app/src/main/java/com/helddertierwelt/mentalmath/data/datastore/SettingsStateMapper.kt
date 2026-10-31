@@ -48,6 +48,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
+import kotlin.math.roundToInt
 
 fun SettingsState.toProto(): SettingsStateProto {
     return SettingsStateProto.newBuilder()
@@ -58,15 +59,16 @@ fun SettingsState.toProto(): SettingsStateProto {
                 GameMode.SURVIVAL -> SURVIVAL
             }
         )
-        .setLimit(limit)
-        .setPlusMin(additionRange.first)
-        .setPlusMax(additionRange.second)
-        .setMinusMin(subtractionRange.first)
-        .setMinusMax(subtractionRange.second)
-        .setMultiplyMin(multiplicationRange.first)
-        .setMultiplyMax(multiplicationRange.second)
-        .setDivideMin(divisionRange.first)
-        .setDivideMax(divisionRange.second)
+        // the proto stores floats, changing the field type would reset the saved settings of every user
+        .setLimit(limit.toFloat())
+        .setPlusMin(additionRange.first.toFloat())
+        .setPlusMax(additionRange.last.toFloat())
+        .setMinusMin(subtractionRange.first.toFloat())
+        .setMinusMax(subtractionRange.last.toFloat())
+        .setMultiplyMin(multiplicationRange.first.toFloat())
+        .setMultiplyMax(multiplicationRange.last.toFloat())
+        .setDivideMin(divisionRange.first.toFloat())
+        .setDivideMax(divisionRange.last.toFloat())
         .setIsPlusEnabled(isAdditionEnabled)
         .setIsMinusEnabled(isSubtractionEnabled)
         .setIsMultiplyEnabled(isMultiplicationEnabled)
@@ -127,11 +129,11 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
             SURVIVAL -> GameMode.SURVIVAL
             SettingsStateProto.GameMode.UNRECOGNIZED -> GameMode.PROBLEMS
         },
-        limit = limit,
-        additionRange = plusMin to plusMax,
-        subtractionRange = minusMin to minusMax,
-        multiplicationRange = multiplyMin to multiplyMax,
-        divisionRange = divideMin to divideMax,
+        limit = limit.roundToInt(),
+        additionRange = plusMin.roundToInt()..plusMax.roundToInt(),
+        subtractionRange = minusMin.roundToInt()..minusMax.roundToInt(),
+        multiplicationRange = multiplyMin.roundToInt()..multiplyMax.roundToInt(),
+        divisionRange = divideMin.roundToInt()..divideMax.roundToInt(),
         isAdditionEnabled = isPlusEnabled,
         isSubtractionEnabled = isMinusEnabled,
         isMultiplicationEnabled = isMultiplyEnabled,
