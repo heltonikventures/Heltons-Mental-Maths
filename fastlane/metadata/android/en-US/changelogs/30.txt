@@ -1,0 +1,6 @@
+- Introduced the new Training Mode: train as long as you want, with 0 to 3 or unlimited retries per problem
+- Training Mode shows the solution when your retries are used up or when you skip a problem
+- Linked games can no longer be replayed after closing the app
+- Games now continue with the same problems after the app process was killed in the background (rare but possible)
+- Made pressed buttons more visible in light mode
+- Major refactoring of the internal game logic
