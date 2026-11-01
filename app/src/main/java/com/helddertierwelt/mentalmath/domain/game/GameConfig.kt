@@ -37,7 +37,7 @@ fun newSeed(): Long {
 }
 
 fun randomGameConfig(seed: Long = newSeed()): GameConfig {
-    val gameMode = GameMode.entries.random()
+    val gameMode = listOf(GameMode.PROBLEMS, GameMode.TIMED, GameMode.SURVIVAL).random()
     val limit = (1..5).random()
     val ranges = (1..9).flatMap { a ->
         (a..9).map { b -> a..b }

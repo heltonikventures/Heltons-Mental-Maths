@@ -55,10 +55,16 @@ fun CountdownDisplay(
 
 fun formatTime(milliseconds: Long): String {
     val seconds = ceil(milliseconds / 1000.0).toLong()
+    val hours = seconds / 3600
     val minutes = (seconds % 3600) / 60
     val remainingSeconds = seconds % 60
     return buildString {
-        if (minutes > 0) {
+        if (hours > 0) {
+            append("$hours:")
+            append(minutes.toString().padStart(2, '0'))
+            append(":")
+            append(remainingSeconds.toString().padStart(2, '0'))
+        } else if (minutes > 0) {
             append("$minutes:")
             append(remainingSeconds.toString().padStart(2, '0'))
         } else {

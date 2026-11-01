@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="retry_one">1 reintento</string>
+    <string name="retry_other">%s reintentos</string>
+    <string name="retries">Reintentos por problema</string>
+    <string name="avg_time_per_problem">Tiempo por problema</string>
+    <string name="status_incorrect_attempt">Incorrecto (Intento %d)</string>
+    <string name="training_completed_popup_title">Hora de un descanso</string>
+    <string name="training_completed_popup_description">¡%d problemas terminados! ¡Ahora te mereces un descanso!</string>
 </resources>

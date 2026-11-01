@@ -43,6 +43,13 @@ class SettingsStateMapperTest {
     }
 
     @Test
+    fun `training mode survives saving and loading`() {
+        val settings = SettingsState(gameMode = GameMode.TRAINING)
+
+        assertEquals(settings, settings.toProto().toSettingsState())
+    }
+
+    @Test
     fun `settings saved as floats by older app versions are read as ints`() {
         val savedByOlderVersion = SettingsState().toProto().toBuilder()
             .setLimit(3f)

@@ -5,6 +5,8 @@
     <string name="mode_instruction">Odaberite način rada i ograničenje</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="retry_one">1 dodatni pokušaj</string>
+    <string name="retry_other">Dodatni pokušaji: %s</string>
     <string name="operator_instruction">Odaberite računske operacije i težinu</string>
     <string name="start">Započni</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Broj zadataka</string>
     <string name="time_limit">Vremensko ograničenje</string>
     <string name="survival_initial_time">Početno vrijeme po zadatku</string>
+    <string name="retries">Dodatni pokušaji po zadatku</string>
     <string name="difficulty_addition">Težina zbrajanja</string>
     <string name="difficulty_subtraction">Težina oduzimanja</string>
     <string name="difficulty_multiplication">Težina množenja</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Netočni odgovori</string>
     <string name="accuracy">Točnost</string>
     <string name="avg_time_per_correct_answer">Vrijeme po točnom odgovoru</string>
+    <string name="avg_time_per_problem">Vrijeme po zadatku</string>
     <string name="score">Bodovi</string>
     <string name="problem">Zadatak</string>
     <string name="status">Status</string>
     <string name="status_correct">Točno</string>
     <string name="status_incorrect">Netočno</string>
+    <string name="status_incorrect_attempt">Netočno (Pokušaj %d)</string>
     <string name="status_skipped">Preskočeno</string>
     <string name="status_timeout">Vrijeme isteklo</string>
     <string name="no_problems">Nema riješenih zadataka</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Već ste igrali igru s istim postavkama i sjemenom.\n\nPokušajte s drugom poveznicom ili započnite novu igru.</string>
     <string name="survival_completed_popup_title">Kralj preživljavanja</string>
     <string name="survival_completed_popup_description">Uspješno si riješio svih 100 zadataka!</string>
+    <string name="training_completed_popup_title">Vrijeme je za pauzu</string>
+    <string name="training_completed_popup_description">%d zadataka gotovo! Vrijeme je za zasluženu pauzu!</string>
     <string name="cancel">Odustani</string>
     <string name="ok">U redu</string>
     <!-- Result pop-up messages -->

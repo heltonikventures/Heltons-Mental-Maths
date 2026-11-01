@@ -27,6 +27,8 @@ import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
 import com.helddertierwelt.mentalmath.domain.game.GameState
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
+import com.helddertierwelt.mentalmath.domain.game.countProblems
 import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -389,6 +391,251 @@ class GameViewModelTest {
         assertEquals(emptyList<SolvedProblem>(), record.solvedProblems)
     }
 
+    @Test
+    fun `training keeps the problem after a wrong answer while retries are left`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 2)
+        val problem = currentProblem()
+
+        answerWrong()
+
+        assertEquals(problem, currentProblem())
+        assertEquals("", state.input)
+        assertEquals(1, state.attemptsOnCurrentProblem)
+        assertEquals(0, state.completedProblems)
+        assertEquals(1, state.solvedProblems.size)
+        assertFalse(state.isShowingSolution)
+    }
+
+    @Test
+    fun `training continues with a new problem after a correct answer`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 2)
+        val problem = currentProblem()
+
+        answerWrong()
+        answerCorrectly()
+
+        assertNotEquals(problem, currentProblem())
+        assertEquals(0, state.attemptsOnCurrentProblem)
+        assertEquals(1, state.completedProblems)
+        assertEquals(2, state.solvedProblems.size)
+    }
+
+    @Test
+    fun `training shows the solution when the retries are used up`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 2)
+
+        answerWrong()
+        val lastInput = state.operand1 + state.operand2 + 1
+        answerWrong()
+
+        assertTrue(state.isShowingSolution)
+        assertEquals(lastInput.toString(), state.input)
+        assertEquals(ProblemStatus.INCORRECT, state.problemStatus)
+        assertEquals(1, state.completedProblems)
+    }
+
+    @Test
+    fun `training without retries shows the solution after every wrong answer`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+
+        answerWrong()
+
+        assertTrue(state.isShowingSolution)
+    }
+
+    @Test
+    fun `training with unlimited retries never shows the solution after a wrong answer`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 5)
+        val problem = currentProblem()
+
+        repeat(20) { answerWrong() }
+
+        assertFalse(state.isShowingSolution)
+        assertEquals(problem, currentProblem())
+        assertEquals(20, state.solvedProblems.size)
+        assertEquals(0, state.completedProblems)
+    }
+
+    @Test
+    fun `training shows the solution after a skip`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 5)
+
+        answerWrong()
+        skipProblem()
+
+        assertTrue(state.isShowingSolution)
+        assertEquals(1, state.completedProblems)
+    }
+
+    @Test
+    fun `enter during the solution shows a new problem without recording an answer`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+        val problem = currentProblem()
+        answerWrong()
+
+        skipProblem()
+
+        assertFalse(state.isShowingSolution)
+        assertNotEquals(problem, currentProblem())
+        assertEquals("", state.input)
+        assertEquals(1, state.solvedProblems.size)
+        assertEquals(1, state.completedProblems)
+    }
+
+    @Test
+    fun `input is ignored during the solution`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+        answerWrong()
+        val input = state.input
+
+        viewModel.addLastDigit(5)
+        viewModel.addFirstDigit(5)
+        viewModel.removeLastDigit()
+        viewModel.removeFirstDigit()
+
+        assertEquals(input, state.input)
+    }
+
+    @Test
+    fun `enter is locked shortly after the solution appears`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+
+        viewModel.submitAnswer()
+        assertTrue(viewModel.disableEnterButton.value)
+
+        waitForNextProblem()
+        assertFalse(viewModel.disableEnterButton.value)
+    }
+
+    @Test
+    fun `time stands still during the solution even after leaving the app`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+        answerWrong()
+        val activeTime = state.activeTime
+
+        advanceTime(10.seconds)
+        leaveApp()
+        advanceTime(5.seconds)
+        returnToApp()
+        advanceTime(5.seconds)
+        assertEquals(activeTime, state.activeTime)
+
+        skipProblem()
+        advanceTime(3.seconds)
+        assertTrue(state.activeTime in (activeTime + 3_000)..(activeTime + 3_500))
+    }
+
+    @Test
+    fun `the solution survives the app being killed`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+        answerWrong()
+        val activeTime = state.activeTime
+
+        leaveApp()
+        restoreAfterAppWasKilled()
+        returnToApp()
+        advanceTime(5.seconds)
+
+        assertTrue(state.isShowingSolution)
+        assertEquals(activeTime, state.activeTime)
+
+        skipProblem()
+        assertFalse(state.isShowingSolution)
+    }
+
+    @Test
+    fun `training ends after the maximum number of completed problems`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 5)
+
+        repeat(TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
+        assertTrue(state.isGameStarted)
+
+        answerCorrectly()
+        assertFalse(state.isGameStarted)
+    }
+
+    @Test
+    fun `retries do not count towards the end of the training`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 5)
+
+        repeat(TRAINING_MAX_PROBLEMS + 1) { answerWrong() }
+
+        assertTrue(state.isGameStarted)
+    }
+
+    @Test
+    fun `training ends without a solution when the last problem is answered wrong`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 1)
+
+        repeat(TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
+        answerWrong()
+
+        assertFalse(state.isGameStarted)
+        assertFalse(state.isShowingSolution)
+    }
+
+    @Test
+    fun `ended training is saved with answers but without score`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 3)
+        answerCorrectly()
+        answerWrong()
+
+        viewModel.endGame()
+        scheduler.runCurrent()
+
+        val record = gameRecordDao.records.single()
+        assertEquals(2, record.totalAnswers)
+        assertEquals(1, record.correctAnswers)
+        assertEquals(0f, record.activeScore)
+        assertEquals(state.solvedProblems, record.solvedProblems)
+    }
+
+    @Test
+    fun `cancelled training keeps its record without answers`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 3)
+        answerCorrectly()
+
+        viewModel.cancelGame()
+        scheduler.runCurrent()
+
+        assertEquals(0, gameRecordDao.records.single().totalAnswers)
+    }
+
+    @Test
+    fun `completed problems match the problems counted from the answers`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 3)
+
+        answerWrong()
+        answerCorrectly()
+        answerWrong()
+        answerWrong()
+        answerWrong()
+        skipProblem()
+        answerCorrectly()
+        answerWrong()
+        skipProblem()
+        skipProblem()
+        answerWrong()
+
+        assertEquals(4, state.completedProblems)
+        assertEquals(state.completedProblems, countProblems(state.solvedProblems, state.modeLimit))
+    }
+
+    @Test
+    fun `retries do not change the order of the problems`() = runGameTest {
+        startGame(GameMode.TRAINING, limit = 5, seed = 7)
+        repeat(10) { answerCorrectly() }
+        val withoutRetries = state.solvedProblems
+
+        startGame(GameMode.TRAINING, limit = 5, seed = 7)
+        repeat(10) {
+            answerWrong()
+            answerCorrectly()
+        }
+
+        assertEquals(withoutRetries, state.solvedProblems.filter { it.status == ProblemStatus.CORRECT })
+    }
+
     private fun runGameTest(testBody: () -> Unit) = runTest {
         testBody()
         // the game timer loops endlessly, runTest would wait for it forever
@@ -470,4 +717,6 @@ class GameViewModelTest {
     }
 
     private fun SolvedProblem.sortedOperands() = listOf(operand1, operand2).sorted()
+
+    private fun currentProblem() = listOf(state.operand1, state.operand2).sorted()
 }

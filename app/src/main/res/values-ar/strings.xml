@@ -5,6 +5,8 @@
     <string name="mode_instruction">حدد الوضع والحد</string>
     <string name="second">ث</string>
     <string name="minute">د</string>
+    <string name="retry_one">محاولة إضافية واحدة</string>
+    <string name="retry_other">المحاولات الإضافية: %s</string>
     <string name="operator_instruction">اختر العمليات ومستوى الصعوبة</string>
     <string name="start">بدء</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">حد المسائل</string>
     <string name="time_limit">الحد الزمني</string>
     <string name="survival_initial_time">الوقت الأولي لكل مسألة</string>
+    <string name="retries">المحاولات الإضافية لكل مسألة</string>
     <string name="difficulty_addition">صعوبة الجمع</string>
     <string name="difficulty_subtraction">صعوبة الطرح</string>
     <string name="difficulty_multiplication">صعوبة الضرب</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">الإجابات غير الصحيحة</string>
     <string name="accuracy">الدقة</string>
     <string name="avg_time_per_correct_answer">الوقت المُستغرَق لكل إجابة صحيحة</string>
+    <string name="avg_time_per_problem">الوقت لكل مسألة</string>
     <string name="score">العلامة</string>
     <string name="problem">مسألة</string>
     <string name="status">الحالة</string>
     <string name="status_correct">صائبة</string>
     <string name="status_incorrect">خاطئة</string>
+    <string name="status_incorrect_attempt">خاطئة (المحاولة %d)</string>
     <string name="status_skipped">متخطاة</string>
     <string name="status_timeout">انتهى الوقت</string>
     <string name="no_problems">لم تُحَلّ أية مسائل</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">لقد لعبت بالفعل لعبةً بنفس الإعدادات ونفس البذرة.\n\nيرجى تجربة رابط مختلف أو بدء لعبة جديدة.</string>
     <string name="survival_completed_popup_title">ملك البقاء</string>
     <string name="survival_completed_popup_description">لقد أنجزت جميع المهام المئة!</string>
+    <string name="training_completed_popup_title">حان وقت الاستراحة</string>
+    <string name="training_completed_popup_description">أنجزت %d مسألة! الآن تستحق استراحة!</string>
     <string name="cancel">إلغاء</string>
     <string name="ok">حسنًا</string>
     <!-- Result pop-up messages -->

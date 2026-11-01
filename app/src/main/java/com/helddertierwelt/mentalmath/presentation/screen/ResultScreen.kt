@@ -71,7 +71,9 @@ import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.SurvivalCompletedPopUp
+import com.helddertierwelt.mentalmath.presentation.component.popup.TrainingCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.result.DoneButton
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.result.ResultTopBar
 import com.helddertierwelt.mentalmath.presentation.component.result.problems.ProblemsCard
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.SummaryCard
@@ -185,6 +187,7 @@ fun ResultScreen(
         topBar = {
             ResultTopBar(
                 R.string.result,
+                showShare = resultGameRecord.gameMode != GameMode.TRAINING,
                 onShareClick = {
                     resultViewModel.playFeedback(FeedbackType.TAP)
                     coroutineScope.launch {
@@ -240,7 +243,11 @@ fun ResultScreen(
                             }
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        ProblemsCard(solvedProblems = resultGameRecord.solvedProblems)
+                        ProblemsCard(
+                            solvedProblems = resultGameRecord.solvedProblems,
+                            gameMode = resultGameRecord.gameMode,
+                            modeLimit = resultGameRecord.modeLimit
+                        )
                     }
                     Spacer(modifier = Modifier.height(24.dp))
                     DoneButton(
@@ -278,6 +285,16 @@ fun ResultScreen(
         ResultViewModel.PopUp.SurvivalCompleted -> {
             LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
             SurvivalCompletedPopUp(
+                onDismissRequest = { resultViewModel.closePopUp(popUp) },
+                onConfirm = {
+                    resultViewModel.playFeedback(FeedbackType.TAP)
+                    resultViewModel.closePopUp(popUp)
+                }
+            )
+        }
+        ResultViewModel.PopUp.TrainingCompleted -> {
+            LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
+            TrainingCompletedPopUp(
                 onDismissRequest = { resultViewModel.closePopUp(popUp) },
                 onConfirm = {
                     resultViewModel.playFeedback(FeedbackType.TAP)

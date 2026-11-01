@@ -3,6 +3,8 @@
     <!-- Settings Screen -->
     <string name="app_name">Mental Math</string>
     <string name="mode_instruction">Zvolte režim a limit</string>
+    <string name="retry_one">1 další pokus</string>
+    <string name="retry_other">Další pokusy: %s</string>
     <string name="operator_instruction">Zvolte operace a složitost</string>
     <string name="start">Začít</string>
     <!-- Settings Screen: Menu -->
@@ -51,8 +53,13 @@
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Limit úkolů</string>
     <string name="time_limit">Časový limit</string>
+    <string name="retries">Další pokusy na úkol</string>
     <string name="difficulty_addition">Sčítání Obtížnosti</string>
     <string name="difficulty_subtraction">Odečítání obtížnosti</string>
     <string name="difficulty_multiplication">Násobení obtížnosti</string>
     <string name="difficulty_division">Dělení obtížnosti</string>
+    <string name="avg_time_per_problem">Čas na úkol</string>
+    <string name="status_incorrect_attempt">Špatně (Pokus %d)</string>
+    <string name="training_completed_popup_title">Čas na přestávku</string>
+    <string name="training_completed_popup_description">%d úkolů hotovo! Teď si zasloužíš přestávku!</string>
 </resources>

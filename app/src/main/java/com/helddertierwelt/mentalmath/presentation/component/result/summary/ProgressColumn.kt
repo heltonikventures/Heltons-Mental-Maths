@@ -56,6 +56,7 @@ fun ProgressColumn(
         GameMode.TIMED -> stringResource(R.string.time_spent)
         GameMode.PROBLEMS -> stringResource(R.string.problems_completed)
         GameMode.SURVIVAL -> stringResource(R.string.problems_completed)
+        GameMode.TRAINING -> stringResource(R.string.time_spent)
     }
     val tooltipState = rememberTooltipState()
     Column(
@@ -82,6 +83,7 @@ fun ProgressColumn(
                     GameMode.TIMED -> painterResource(R.drawable.tag_24dp)
                     GameMode.PROBLEMS -> painterResource(R.drawable.timer_24dp)
                     GameMode.SURVIVAL -> painterResource(R.drawable.tag_24dp)
+                    GameMode.TRAINING -> painterResource(R.drawable.timer_24dp)
                 },
                 contentDescription = tooltipText,
                 modifier = Modifier.size(dimens.icons.summaryStat),
@@ -94,6 +96,7 @@ fun ProgressColumn(
                 GameMode.TIMED -> "$totalAnswers"
                 GameMode.PROBLEMS -> formatTimeWithDecimalSeconds(activeTime, stringResource(R.string.second))
                 GameMode.SURVIVAL -> "$totalAnswers"
+                GameMode.TRAINING -> formatTimeWithDecimalSeconds(activeTime, stringResource(R.string.second))
             },
             fontSize = dimens.fonts.resultText,
             color = MaterialTheme.colorScheme.onPrimary

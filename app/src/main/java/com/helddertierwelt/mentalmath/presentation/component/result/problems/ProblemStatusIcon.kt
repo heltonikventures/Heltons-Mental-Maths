@@ -18,6 +18,8 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.component.result.problems
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,6 +32,7 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
@@ -40,6 +43,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
+import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.green
 import com.helddertierwelt.mentalmath.presentation.theme.red
@@ -50,6 +54,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.yellow
 @Composable
 fun ProblemStatusIcon(
     status: ProblemStatus,
+    attempt: Int? = null,
 ) {
     val dimens = MentalMathTheme.dimens
     val tooltipState = rememberTooltipState()
@@ -65,7 +70,11 @@ fun ProblemStatusIcon(
         ProblemStatus.INCORRECT -> StatusIcon(
             icon = R.drawable.cancel_24dp,
             contentDescription = "incorrect",
-            tooltip = stringResource(R.string.status_incorrect),
+            tooltip = if (attempt != null) {
+                AppLocale.format(stringResource(R.string.status_incorrect_attempt), attempt)
+            } else {
+                stringResource(R.string.status_incorrect)
+            },
             tint = red
         )
 
@@ -100,25 +109,40 @@ fun ProblemStatusIcon(
             }
         }
     ) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier = Modifier
-                .size(dimens.icons.problemStatus)
-                .then(
-                    if (status == ProblemStatus.SKIPPED) {
-                        Modifier.scale(
-                            scaleX = if (
-                                LocalLayoutDirection.current == LayoutDirection.Rtl
-                            ) -1f else 1f,
-                            scaleY = 1f
-                        )
-                    } else {
-                        Modifier
-                    }
+        Box {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = contentDescription,
+                tint = tint,
+                modifier = Modifier
+                    .size(dimens.icons.problemStatus)
+                    .then(
+                        if (status == ProblemStatus.SKIPPED) {
+                            Modifier.scale(
+                                scaleX = if (
+                                    LocalLayoutDirection.current == LayoutDirection.Rtl
+                                ) -1f else 1f,
+                                scaleY = 1f
+                            )
+                        } else {
+                            Modifier
+                        }
+                    )
+            )
+            if (status == ProblemStatus.INCORRECT && attempt != null) {
+                // drawn outside of the icon, so all status icons stay in one line
+                Text(
+                    text = if (attempt > 99) "99+" else attempt.toString(),
+                    fontSize = dimens.fonts.caption,
+                    lineHeight = dimens.fonts.caption,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    softWrap = false,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 6.dp, y = 4.dp)
                 )
-        )
+            }
+        }
     }
 }
 

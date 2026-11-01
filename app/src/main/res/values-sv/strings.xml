@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="retry_one">1 nytt försök</string>
+    <string name="retry_other">%s nya försök</string>
+    <string name="retries">Nya försök per uppgift</string>
+    <string name="avg_time_per_problem">Tid per uppgift</string>
+    <string name="status_incorrect_attempt">Fel (Försök %d)</string>
+    <string name="training_completed_popup_title">Dags för en paus</string>
+    <string name="training_completed_popup_description">%d uppgifter klara! Nu har du förtjänat en paus!</string>
 </resources>

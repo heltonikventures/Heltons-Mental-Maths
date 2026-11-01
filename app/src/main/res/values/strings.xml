@@ -53,6 +53,9 @@ Thank you for contributing!
     <string name="mode_instruction">Select mode and limit</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <!-- Used for 0, 2, 3 and ∞ retries. Use a neutral form like "Retries: %s" if your language has several plural forms. -->
+    <string name="retry_one">1 Retry</string>
+    <string name="retry_other">%s Retries</string>
     <string name="operator_instruction">Select operations and difficulty</string>
     <string name="start">Start</string>
 
@@ -108,6 +111,7 @@ Thank you for contributing!
     <string name="problem_limit">Problem Limit</string>
     <string name="time_limit">Time Limit</string>
     <string name="survival_initial_time">Initial time per problem</string>
+    <string name="retries">Retries per Problem</string>
     <string name="difficulty_addition">Addition Difficulty</string>
     <string name="difficulty_subtraction">Subtraction Difficulty</string>
     <string name="difficulty_multiplication">Multiplication Difficulty</string>
@@ -118,11 +122,13 @@ Thank you for contributing!
     <string name="incorrect_answers">Incorrect Answers</string>
     <string name="accuracy">Accuracy</string>
     <string name="avg_time_per_correct_answer">Time Spent Per Correct Answer</string>
+    <string name="avg_time_per_problem">Time Spent Per Problem</string>
     <string name="score">Score</string>
     <string name="problem">Problem</string>
     <string name="status">Status</string>
     <string name="status_correct">Correct</string>
     <string name="status_incorrect">Incorrect</string>
+    <string name="status_incorrect_attempt">Incorrect (Attempt %d)</string>
     <string name="status_skipped">Skipped</string>
     <string name="status_timeout">Timeout</string>
 
@@ -157,6 +163,9 @@ Thank you for contributing!
 
     <string name="survival_completed_popup_title">Survival King</string>
     <string name="survival_completed_popup_description">You conquered all 100 problems!</string>
+
+    <string name="training_completed_popup_title">Time for a break</string>
+    <string name="training_completed_popup_description">%d problems done! Now you’ve earned a break!</string>
 
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>

@@ -49,6 +49,7 @@ object SettingsLinkUtil {
                     GameMode.TIMED -> "0"
                     GameMode.PROBLEMS -> "1"
                     GameMode.SURVIVAL -> "2"
+                    GameMode.TRAINING -> "3"
                 }
             )
             add(config.modeLimit.toString())
@@ -95,6 +96,7 @@ object SettingsLinkUtil {
                 '0' -> GameMode.TIMED
                 '1' -> GameMode.PROBLEMS
                 '2' -> GameMode.SURVIVAL
+                '3' -> GameMode.TRAINING
                 else -> GameMode.PROBLEMS
             },
             modeLimit = bigIntString[1].digitToInt(),

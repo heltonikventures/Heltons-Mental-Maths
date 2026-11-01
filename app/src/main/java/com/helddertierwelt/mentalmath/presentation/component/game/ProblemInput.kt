@@ -37,10 +37,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
@@ -56,6 +61,7 @@ fun ProblemInput(
     operand2: Int,
     operator: String,
     input: String,
+    solution: Int?,
     problemStatus: ProblemStatus,
     inputDirectionMode: InputDirectionMode,
     formMode: FormMode,
@@ -165,9 +171,28 @@ fun ProblemInput(
                     ProblemStatus.SKIPPED -> onPrimary
                     ProblemStatus.TIMEOUT -> onPrimary
                 }
+                val answer = if (solution == null) {
+                    AnnotatedString(input)
+                } else {
+                    buildAnnotatedString {
+                        if (problemStatus == ProblemStatus.INCORRECT) {
+                            withStyle(SpanStyle(color = red, textDecoration = TextDecoration.LineThrough)) {
+                                append(input)
+                            }
+                            append(" ")
+                        }
+                        withStyle(SpanStyle(color = green)) {
+                            append(solution.toString())
+                        }
+                    }
+                }
+                // the answer line is made for 7 digits, an input with its solution can be longer
+                val fontScale = (7f / answer.length).coerceAtMost(1f)
                 Text(
-                    text = input,
-                    fontSize = dimens.fonts.problem,
+                    text = answer,
+                    fontSize = dimens.fonts.problem * fontScale,
+                    maxLines = 1,
+                    softWrap = false,
                     modifier = Modifier.align(Alignment.Center),
                     color = color
                 )

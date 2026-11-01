@@ -39,14 +39,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.calculateAttempts
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 
 @Composable
 fun ProblemsCard(
     solvedProblems: List<SolvedProblem>,
+    gameMode: GameMode,
+    modeLimit: Int,
 ) {
     val dimens = MentalMathTheme.dimens
+    val attempts = if (gameMode == GameMode.TRAINING) calculateAttempts(solvedProblems, modeLimit) else null
 
     Card(
         shape = RoundedCornerShape(dimens.components.cardCornerRadius),
@@ -93,7 +98,8 @@ fun ProblemsCard(
                     fontSize = dimens.fonts.resultText,
                 )
             }
-            solvedProblems.forEach { problem ->
+            solvedProblems.forEachIndexed { index, problem ->
+                val attemptInfo = attempts?.get(index)
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -103,11 +109,14 @@ fun ProblemsCard(
                 ) {
                     ProblemResult(
                         problem = problem,
+                        showCorrectResult = attemptInfo?.isLastAttempt ?: true,
                         modifier = Modifier.weight(1f)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     ProblemStatusIcon(
                         status = problem.status,
+                        // with 0 retries every problem has only one attempt
+                        attempt = if (modeLimit > 1) attemptInfo?.attempt else null,
                     )
                 }
             }

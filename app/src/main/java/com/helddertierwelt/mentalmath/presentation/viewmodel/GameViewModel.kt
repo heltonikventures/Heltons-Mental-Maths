@@ -37,6 +37,8 @@ import com.helddertierwelt.mentalmath.domain.game.GameState
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
+import com.helddertierwelt.mentalmath.domain.game.hasRetryLeft
 import com.helddertierwelt.mentalmath.domain.game.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
@@ -97,6 +99,7 @@ class GameViewModel @Inject constructor(
     // Input ---------------------------------------------------------------------------------------
 
     fun addLastDigit(number: Int) {
+        if (_gameState.value.isShowingSolution) return
         if (_gameState.value.input.length < 7) {
             if (_gameState.value.input == "0") {
                 clearInput()
@@ -106,18 +109,21 @@ class GameViewModel @Inject constructor(
     }
 
     fun addFirstDigit(number: Int) {
+        if (_gameState.value.isShowingSolution) return
         if (_gameState.value.input.length < 7) {
             saveState(_gameState.value.copy(input = number.toString() + _gameState.value.input))
         }
     }
 
     fun removeLastDigit() {
+        if (_gameState.value.isShowingSolution) return
         if (_gameState.value.input.isNotEmpty()) {
             saveState(_gameState.value.copy(input = _gameState.value.input.dropLast(1)))
         }
     }
 
     fun removeFirstDigit() {
+        if (_gameState.value.isShowingSolution) return
         if (_gameState.value.input.isNotEmpty()) {
             saveState(_gameState.value.copy(input = _gameState.value.input.drop(1)))
         }
@@ -196,10 +202,12 @@ class GameViewModel @Inject constructor(
 
             GameMode.SURVIVAL -> state.lives <= 0 || state.totalAnswers >= 100
 
+            GameMode.TRAINING -> state.completedProblems >= TRAINING_MAX_PROBLEMS
+
         }
     }
 
-    private fun endGame() {
+    fun endGame() {
         if (!_gameState.value.isGameStarted) return
 
         pauseTimer()
@@ -232,11 +240,18 @@ class GameViewModel @Inject constructor(
         val state = _gameState.value
         if (!state.isGameStarted) return
 
+        if (state.isShowingSolution) {
+            playFeedback(FeedbackType.TAP)
+            continueAfterSolution()
+            return
+        }
+
         val (status, userInput) = evaluateInput(state)
 
         when (state.gameMode) {
             GameMode.PROBLEMS, GameMode.TIMED -> submitStandard(status, userInput)
             GameMode.SURVIVAL -> submitSurvival(status, userInput)
+            GameMode.TRAINING -> submitTraining(status, userInput)
         }
     }
 
@@ -257,7 +272,54 @@ class GameViewModel @Inject constructor(
         }
     }
 
+    private fun submitTraining(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+
+        val state = _gameState.value
+        val attempt = state.attemptsOnCurrentProblem + 1
+
+        if (status == ProblemStatus.INCORRECT && hasRetryLeft(attempt, state.modeLimit)) {
+            saveState(state.copy(attemptsOnCurrentProblem = attempt))
+            viewModelScope.launch {
+                showProblem(state.operand1, state.operand2, state.operator)
+            }
+            return
+        }
+
+        saveState(state.copy(attemptsOnCurrentProblem = 0, completedProblems = state.completedProblems + 1))
+
+        when {
+            shouldEndGame() -> endGame()
+            status == ProblemStatus.CORRECT -> nextProblem()
+            else -> showSolution()
+        }
+    }
+
     private fun onSurvivalTimeout() = submitSurvival(ProblemStatus.TIMEOUT, "")
+
+    private fun showSolution() {
+        pauseTimer()
+        saveState(_gameState.value.copy(isShowingSolution = true))
+
+        viewModelScope.launch {
+            // a double tap must not skip the solution
+            delay(250.milliseconds)
+            _disableEnterButton.value = false
+        }
+    }
+
+    private fun continueAfterSolution() {
+        _disableEnterButton.value = true
+        saveState(
+            _gameState.value.copy(
+                isShowingSolution = false,
+                input = "",
+                problemStatus = ProblemStatus.SKIPPED
+            )
+        )
+        resumeTimer()
+        nextProblem()
+    }
 
     private fun evaluateInput(state: GameState): Pair<ProblemStatus, String> {
         val status = when (state.input.toIntOrNull()) {
@@ -504,7 +566,7 @@ class GameViewModel @Inject constructor(
                 updateSurvivalTimeLeft()
                 if (_gameState.value.survivalTimeLeft <= 0L) onSurvivalTimeout()
             }
-            GameMode.PROBLEMS -> Unit
+            GameMode.PROBLEMS, GameMode.TRAINING -> Unit
         }
     }
 
@@ -522,7 +584,8 @@ class GameViewModel @Inject constructor(
 
     private fun resumeTimer() {
         if (!_gameState.value.isGameStarted ||
-            _gameState.value.isTimerRunning
+            _gameState.value.isTimerRunning ||
+            _gameState.value.isShowingSolution
         ) return
 
         val state = _gameState.value
@@ -608,6 +671,8 @@ class GameViewModel @Inject constructor(
                 val timeRatio = seconds / (totalAnswers * timeLimit)
                 (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
             }
+
+            GameMode.TRAINING -> 0f
         }
     }
 

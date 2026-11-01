@@ -19,6 +19,14 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.data.datastore
 
 import com.helddertierwelt.mentalmath.SettingsStateProto
+import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.HORIZONTAL
+import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.VERTICAL
+import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.PROBLEMS
+import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.SURVIVAL
+import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.TIMED
+import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.TRAINING
+import com.helddertierwelt.mentalmath.SettingsStateProto.InputDirectionMode.LEFT_TO_RIGHT
+import com.helddertierwelt.mentalmath.SettingsStateProto.InputDirectionMode.RIGHT_TO_LEFT
 import com.helddertierwelt.mentalmath.SettingsStateProto.InputMode.NUMBER_PAD
 import com.helddertierwelt.mentalmath.SettingsStateProto.InputMode.PHONE_KEYPAD
 import com.helddertierwelt.mentalmath.SettingsStateProto.NotificationMode.DAILY
@@ -32,13 +40,6 @@ import com.helddertierwelt.mentalmath.SettingsStateProto.ThemeMode.LIGHT
 import com.helddertierwelt.mentalmath.SettingsStateProto.ThemeMode.SYSTEM
 import com.helddertierwelt.mentalmath.SettingsStateProto.VibrationMode.VIBRATION_OFF
 import com.helddertierwelt.mentalmath.SettingsStateProto.VibrationMode.VIBRATION_ON
-import com.helddertierwelt.mentalmath.SettingsStateProto.InputDirectionMode.LEFT_TO_RIGHT
-import com.helddertierwelt.mentalmath.SettingsStateProto.InputDirectionMode.RIGHT_TO_LEFT
-import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.HORIZONTAL
-import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.VERTICAL
-import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.PROBLEMS
-import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.TIMED
-import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.SURVIVAL
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -57,6 +58,7 @@ fun SettingsState.toProto(): SettingsStateProto {
                 GameMode.TIMED -> TIMED
                 GameMode.PROBLEMS -> PROBLEMS
                 GameMode.SURVIVAL -> SURVIVAL
+                GameMode.TRAINING -> TRAINING
             }
         )
         // the proto stores floats, changing the field type would reset the saved settings of every user
@@ -127,6 +129,7 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
             TIMED -> GameMode.TIMED
             PROBLEMS -> GameMode.PROBLEMS
             SURVIVAL -> GameMode.SURVIVAL
+            TRAINING -> GameMode.TRAINING
             SettingsStateProto.GameMode.UNRECOGNIZED -> GameMode.PROBLEMS
         },
         limit = limit.roundToInt(),

@@ -48,6 +48,7 @@ class ResultViewModel @Inject constructor(
 
     sealed interface PopUp {
         data object SurvivalCompleted : PopUp
+        data object TrainingCompleted : PopUp
         data object LinkGameResult : PopUp
     }
 

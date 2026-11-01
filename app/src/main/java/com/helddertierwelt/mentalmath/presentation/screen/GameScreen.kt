@@ -54,6 +54,7 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
@@ -116,6 +117,9 @@ fun GameScreen(
                             ResultViewModel.PopUp.SurvivalCompleted.takeIf {
                                 currentGameState.gameMode == GameMode.SURVIVAL && currentGameState.totalAnswers >= 100
                             },
+                            ResultViewModel.PopUp.TrainingCompleted.takeIf {
+                                currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= TRAINING_MAX_PROBLEMS
+                            },
                             ResultViewModel.PopUp.LinkGameResult.takeIf { currentGameState.isLinkGame }
                         )
                     )
@@ -135,10 +139,15 @@ fun GameScreen(
                 GameTopBar(
                     gameState = gameState,
                     onClose = {
-                        gameViewModel.cancelGame()
-                        navController.navigate("settings") {
-                            popUpTo(0) { inclusive = true }
-                            launchSingleTop = true
+                        if (gameState.gameMode == GameMode.TRAINING && gameState.totalAnswers > 0) {
+                            gameViewModel.playFeedback(FeedbackType.TAP)
+                            gameViewModel.endGame()
+                        } else {
+                            gameViewModel.cancelGame()
+                            navController.navigate("settings") {
+                                popUpTo(0) { inclusive = true }
+                                launchSingleTop = true
+                            }
                         }
                     },
                 )
@@ -148,6 +157,7 @@ fun GameScreen(
                             GameMode.PROBLEMS -> gameState.totalAnswers / (gameState.modeLimit * 10f)
                             GameMode.TIMED -> gameState.activeTime / (gameState.modeLimit.toFloat() * 60000L)
                             GameMode.SURVIVAL -> gameViewModel.getSurvivalProgress()
+                            GameMode.TRAINING -> 0f
                         }
                     },
                     modifier = Modifier.fillMaxWidth().height(4.dp),
@@ -198,6 +208,7 @@ fun GameScreen(
                                     operand2 = gameState.operand2,
                                     operator = gameState.operator.symbol,
                                     input = gameState.input,
+                                    solution = if (gameState.isShowingSolution) gameState.solvedProblems.lastOrNull()?.correctResult else null,
                                     problemStatus = gameState.problemStatus,
                                     inputDirectionMode = inputDirectionMode,
                                     formMode = formMode,
@@ -302,9 +313,8 @@ fun GameScreen(
                         EnterButton(
                             onClick = { gameViewModel.submitAnswer() },
                             enabled = !disableEnterButton,
-                            isToggled = gameState.input.isEmpty(),
-                            iconId1 = R.drawable.keyboard_double_arrow_right_24dp,
-                            iconId2 = R.drawable.keyboard_tab_24dp,
+                            isInputEmpty = gameState.input.isEmpty(),
+                            isShowingSolution = gameState.isShowingSolution,
                         )
                     }
                 }

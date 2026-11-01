@@ -5,6 +5,8 @@
     <string name="mode_instruction">Válassz játékmódot és korlátot</string>
     <string name="second">mp</string>
     <string name="minute">p</string>
+    <string name="retry_one">1 újabb próbálkozás</string>
+    <string name="retry_other">%s újabb próbálkozás</string>
     <string name="operator_instruction">Válassz műveleteket és nehézségi szintet</string>
     <string name="start">Indítás</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Feladatkorlát</string>
     <string name="time_limit">Időkorlát</string>
     <string name="survival_initial_time">Kezdő idő feladatonként</string>
+    <string name="retries">Újabb próbálkozások feladatonként</string>
     <string name="difficulty_addition">Összeadás nehézsége</string>
     <string name="difficulty_subtraction">Kivonás nehézsége</string>
     <string name="difficulty_multiplication">Szorzás nehézsége</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Helytelen válaszok</string>
     <string name="accuracy">Pontosság</string>
     <string name="avg_time_per_correct_answer">Átlagos idő helyes válaszonként</string>
+    <string name="avg_time_per_problem">Idő feladatonként</string>
     <string name="score">Pontszám</string>
     <string name="problem">Feladat</string>
     <string name="status">Állapot</string>
     <string name="status_correct">Helyes</string>
     <string name="status_incorrect">Helytelen</string>
+    <string name="status_incorrect_attempt">Helytelen (%d. Próbálkozás)</string>
     <string name="status_skipped">Kihagyva</string>
     <string name="status_timeout">Lejárt az idő</string>
     <string name="no_problems">Nincs megoldott feladat</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Már játszottál egy játékot ugyanezekkel a beállításokkal és seeddel.\n\nPróbálj ki egy másik hivatkozást, vagy indíts új játékot.</string>
     <string name="survival_completed_popup_title">A túlélés királya</string>
     <string name="survival_completed_popup_description">Sikeresen megoldottad mind a 100 feladatot!</string>
+    <string name="training_completed_popup_title">Itt az ideje egy kis szünetnek</string>
+    <string name="training_completed_popup_description">%d feladat kész! Most már megérdemelsz egy kis szünetet!</string>
     <string name="cancel">Mégse</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

@@ -102,6 +102,15 @@ class GameRecordDaoTest {
     }
 
     @Test
+    fun historyContainsTrainingsOnlyWithAnswers() = runBlocking {
+        val training = game.copy(gameMode = GameMode.TRAINING, activeScore = 0f)
+        dao.insert(training.copy(totalAnswers = 0))
+        val answeredId = dao.insert(training.copy(totalAnswers = 5)).toInt()
+
+        assertEquals(listOf(answeredId), dao.findAll().map { it.id })
+    }
+
+    @Test
     fun gameWithSameSettingsAndSeedWasAlreadyPlayed() = runBlocking {
         dao.insert(game)
 

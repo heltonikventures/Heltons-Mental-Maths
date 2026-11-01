@@ -42,6 +42,7 @@ fun SettingsTopBar(
     onScoreClick: () -> Unit,
     scoreEnabled: Boolean,
     isGreyedOut: Boolean,
+    isScoreUnavailable: Boolean,
 ) {
     val dimens = MentalMathTheme.dimens
     TopAppBar(
@@ -72,8 +73,8 @@ fun SettingsTopBar(
                 modifier = Modifier.padding(end = 16.dp)
             ) {
                 Icon(
-                    painterResource(R.drawable.leaderboard_24dp),
-                    contentDescription = "share",
+                    painterResource(if (isScoreUnavailable) R.drawable.leaderboard_off_24dp else R.drawable.leaderboard_24dp),
+                    contentDescription = "leaderboard",
                     tint = if (!isGreyedOut) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f),
                     modifier = Modifier.size(dimens.icons.topBarAction),
                 )

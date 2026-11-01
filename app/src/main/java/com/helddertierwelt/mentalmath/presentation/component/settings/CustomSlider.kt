@@ -45,6 +45,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.retriesText
+import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import kotlin.math.roundToInt
@@ -62,6 +64,7 @@ fun CustomSlider(
     val interactionSource = remember { MutableInteractionSource() }
     val isDragging by interactionSource.collectIsDraggedAsState()
     var sliderWidth by remember { mutableIntStateOf(0) }
+    var labelWidth by remember { mutableIntStateOf(0) }
 
     // the material slider only works with floats
     val floatValueRange = valueRange.first.toFloat()..valueRange.last.toFloat()
@@ -84,9 +87,13 @@ fun CustomSlider(
 
         Text(
             modifier = Modifier
+                .onGloballyPositioned {
+                    labelWidth = it.size.width
+                }
                 .offset {
+                    val maxOffset = ((sliderWidth - labelWidth) / 2).coerceAtLeast(0)
                     IntOffset(
-                        x = thumbOffset(value.toFloat()),
+                        x = thumbOffset(value.toFloat()).coerceIn(-maxOffset, maxOffset),
                         y = (-dimens.components.sliderHeight.roundToPx() / 1.25f).toInt()
                     )
                 }
@@ -99,6 +106,11 @@ fun CustomSlider(
                 GameMode.TIMED -> "${value}${stringResource(R.string.minute)}"
                 GameMode.PROBLEMS -> "${value * 10}"
                 GameMode.SURVIVAL -> "${value * 20}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
+                GameMode.TRAINING -> if (value == 2) {
+                    "${stringResource(R.string.retry_one)} / ${stringResource(R.string.problem)}"
+                } else {
+                    "${AppLocale.format(stringResource(R.string.retry_other), retriesText(value))} / ${stringResource(R.string.problem)}"
+                }
             },
             color = MaterialTheme.colorScheme.surface,
             fontSize = dimens.fonts.caption

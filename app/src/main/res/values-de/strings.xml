@@ -5,6 +5,8 @@
     <string name="mode_instruction">Modus und Limit auswählen</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="retry_one">1 erneuter Versuch</string>
+    <string name="retry_other">%s erneute Versuche</string>
     <string name="operator_instruction">Operationen und Schwierigkeit auswählen</string>
     <string name="start">Starten</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Aufgabenlimit</string>
     <string name="time_limit">Zeitlimit</string>
     <string name="survival_initial_time">Initiale Zeit pro Aufgabe</string>
+    <string name="retries">Erneute Versuche pro Aufgabe</string>
     <string name="difficulty_addition">Schwierigkeit Addition</string>
     <string name="difficulty_subtraction">Schwierigkeit Subtraktion</string>
     <string name="difficulty_multiplication">Schwierigkeit Multiplikation</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Inkorrekte Antworten</string>
     <string name="accuracy">Genauigkeit</string>
     <string name="avg_time_per_correct_answer">Zeit pro korrekter Antwort</string>
+    <string name="avg_time_per_problem">Zeit pro Aufgabe</string>
     <string name="score">Score</string>
     <string name="problem">Aufgabe</string>
     <string name="status">Status</string>
     <string name="status_correct">Richtig</string>
     <string name="status_incorrect">Falsch</string>
+    <string name="status_incorrect_attempt">Falsch (Versuch %d)</string>
     <string name="status_skipped">Übersprungen</string>
     <string name="status_timeout">Zeit abgelaufen</string>
     <string name="no_problems">Keine Aufgabe gelöst</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Du hast bereits ein Spiel mit den gleichen Einstellungen und Seed gespielt.\n\nProbiere einen anderen Link oder starte ein neues Spiel.</string>
     <string name="survival_completed_popup_title">Überlebenskönig*in</string>
     <string name="survival_completed_popup_description">Du hast alle 100 Aufgaben geschafft!</string>
+    <string name="training_completed_popup_title">Zeit für eine Pause</string>
+    <string name="training_completed_popup_description">%d Aufgaben geschafft! Jetzt hast du dir eine Pause verdient!</string>
     <string name="cancel">Abbrechen</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

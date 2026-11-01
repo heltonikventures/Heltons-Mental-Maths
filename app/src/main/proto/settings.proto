@@ -25,6 +25,7 @@ message SettingsStateProto {
     TIMED = 0;
     PROBLEMS = 1;
     SURVIVAL = 2;
+    TRAINING = 3;
   }
 
   GameMode game_mode = 1;

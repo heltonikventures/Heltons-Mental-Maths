@@ -46,7 +46,9 @@ import androidx.lifecycle.ViewModelStoreOwner
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.entity.rangeOf
 import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.game.countProblems
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
@@ -75,6 +77,8 @@ fun SummaryCard(
             resultViewModel.lastGameRecord.collectAsState().value
         }
     val correctAnswers = statisticsGameRecord.correctAnswers
+    val isTraining = statisticsGameRecord.gameMode == GameMode.TRAINING
+    val accuracy = formatAccuracy(correctAnswers, statisticsGameRecord.totalAnswers)
 
     LaunchedEffect(Unit) {
         resultViewModel.loadBestGameScores()
@@ -169,6 +173,15 @@ fun SummaryCard(
                     totalAnswers = statisticsGameRecord.totalAnswers,
                     activeTime = statisticsGameRecord.activeTime
                 )
+                val trainingProblems = countProblems(statisticsGameRecord.solvedProblems, statisticsGameRecord.modeLimit)
+                if (isTraining) {
+                    IconTextColumn(
+                        statsText = trainingProblems.toString(),
+                        iconId = R.drawable.tag_24dp,
+                        iconColor = MaterialTheme.colorScheme.onPrimary,
+                        tooltipText = stringResource(R.string.problems_completed)
+                    )
+                }
                 IconTextColumn(
                     statsText = correctAnswers.toString(),
                     iconId = R.drawable.check_24dp,
@@ -182,34 +195,26 @@ fun SummaryCard(
                     tooltipText = stringResource(R.string.incorrect_answers)
                 )
 
-                val percentageString = if (statisticsGameRecord.totalAnswers > 0) {
-                    val percentage = correctAnswers.toFloat() / statisticsGameRecord.totalAnswers * 100f
-                    val rounded = percentage.roundToInt()
-                    if (kotlin.math.abs(percentage - rounded) < 0.0001f) {
-                        "$rounded%"
-                    } else {
-                        AppLocale.format("%.1f", percentage) + "%"
-                    }
-                } else {
-                    "-"
+                if (!isTraining) {
+                    IconTextColumn(
+                        statsText = accuracy,
+                        iconId = R.drawable.percent_24dp,
+                        iconColor = green,
+                        tooltipText = stringResource(R.string.accuracy)
+                    )
                 }
-                IconTextColumn(
-                    statsText = percentageString,
-                    iconId = R.drawable.percent_24dp,
-                    iconColor = green,
-                    tooltipText = stringResource(R.string.accuracy)
-                )
 
-                val timePerCorrectAnswer = if (correctAnswers == 0) "-" else formatTimeWithDecimalSeconds(statisticsGameRecord.activeTime / correctAnswers, stringResource(R.string.second))
+                val timeDivisor = if (isTraining) trainingProblems else correctAnswers
+                val timePerAnswer = if (timeDivisor == 0) "-" else formatTimeWithDecimalSeconds(statisticsGameRecord.activeTime / timeDivisor, stringResource(R.string.second))
                 val darkTheme = when (themeMode) {
                     ThemeMode.DARK -> true
                     ThemeMode.LIGHT -> false
                     ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 }
                 IconTextColumn(
-                    statsText = timePerCorrectAnswer,
+                    statsText = timePerAnswer,
                     iconId = if (darkTheme) R.drawable.timer_dark_24dp else R.drawable.timer_light_24dp,
-                    tooltipText = stringResource(R.string.avg_time_per_correct_answer)
+                    tooltipText = stringResource(if (isTraining) R.string.avg_time_per_problem else R.string.avg_time_per_correct_answer)
                 )
             }
             HorizontalDivider(
@@ -223,10 +228,10 @@ fun SummaryCard(
             val top10Rank = if (rank >= 0) rank + 1 else null
             val activeScore = formatScore(statisticsGameRecord.activeScore)
             ScoreRow(
-                score = activeScore,
+                score = if (isTraining) accuracy else activeScore,
                 rank = top10Rank,
                 iconColor = yellow,
-                tooltipText = stringResource(R.string.score)
+                tooltipText = stringResource(if (isTraining) R.string.accuracy else R.string.score)
             )
         }
     }
@@ -267,6 +272,19 @@ fun formatRange(range: IntRange?): String {
         range == null -> "-"
         range.first == range.last -> range.first.toString()
         else -> "${range.first}-${range.last}"
+    }
+}
+
+// "-" if there are no answers
+fun formatAccuracy(correctAnswers: Int, totalAnswers: Int): String {
+    if (totalAnswers <= 0) return "-"
+
+    val percentage = correctAnswers.toFloat() / totalAnswers * 100f
+    val rounded = percentage.roundToInt()
+    return if (kotlin.math.abs(percentage - rounded) < 0.0001f) {
+        "$rounded%"
+    } else {
+        AppLocale.format("%.1f", percentage) + "%"
     }
 }
 

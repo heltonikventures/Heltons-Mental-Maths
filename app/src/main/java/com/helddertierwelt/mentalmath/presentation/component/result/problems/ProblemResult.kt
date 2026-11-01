@@ -39,7 +39,8 @@ import com.helddertierwelt.mentalmath.presentation.theme.yellow
 @Composable
 fun ProblemResult(
     problem: SolvedProblem,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showCorrectResult: Boolean = true
 ) {
     val dimens = MentalMathTheme.dimens
     val text = buildAnnotatedString {
@@ -59,7 +60,9 @@ fun ProblemResult(
                 ) {
                     append(problem.userInput)
                 }
-                append(" ${problem.correctResult}")
+                if (showCorrectResult) {
+                    append(" ${problem.correctResult}")
+                }
             }
 
             ProblemStatus.SKIPPED -> {

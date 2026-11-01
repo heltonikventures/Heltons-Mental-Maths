@@ -5,6 +5,8 @@
     <string name="mode_instruction">Selecionar modo e limite</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="retry_one">1 nova tentativa</string>
+    <string name="retry_other">Novas tentativas: %s</string>
     <string name="operator_instruction">Selecionar operações e dificuldade</string>
     <string name="start">Começar</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Limite do Problema</string>
     <string name="time_limit">Limite de Tempo</string>
     <string name="survival_initial_time">Tempo inicial por problema</string>
+    <string name="retries">Novas tentativas por problema</string>
     <string name="difficulty_addition">Dificuldade da Adição</string>
     <string name="difficulty_subtraction">Dificuldade da Subtração</string>
     <string name="difficulty_multiplication">Dificuldade da Multiplicação</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Respostas Erradas</string>
     <string name="accuracy">Precisão</string>
     <string name="avg_time_per_correct_answer">Tempo Gasto por Resposta Correta</string>
+    <string name="avg_time_per_problem">Tempo Gasto por Problema</string>
     <string name="score">Pontuação</string>
     <string name="problem">Problema</string>
     <string name="status">Status</string>
     <string name="status_correct">Correto</string>
     <string name="status_incorrect">Incorreto</string>
+    <string name="status_incorrect_attempt">Incorreto (Tentativa %d)</string>
     <string name="status_skipped">Pulado</string>
     <string name="status_timeout">Tempo limite</string>
     <string name="no_problems">Nenhum problema resolvido</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Você já jogou um jogo com as mesmas configurações e semente.\n\nPor favor, tente um link diferente ou comece um novo jogo.</string>
     <string name="survival_completed_popup_title">Rei da Sobrevivência</string>
     <string name="survival_completed_popup_description">Você conquistou todos os 100 problemas!</string>
+    <string name="training_completed_popup_title">Hora de uma pausa</string>
+    <string name="training_completed_popup_description">%d problemas concluídos! Agora você merece uma pausa!</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Ok</string>
     <!-- Result pop-up messages -->

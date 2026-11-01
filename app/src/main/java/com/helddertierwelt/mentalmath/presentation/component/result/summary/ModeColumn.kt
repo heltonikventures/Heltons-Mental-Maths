@@ -41,6 +41,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
@@ -56,6 +57,7 @@ fun ModeColumn(
         GameMode.PROBLEMS -> stringResource(R.string.problem_limit)
         GameMode.TIMED -> stringResource(R.string.time_limit)
         GameMode.SURVIVAL -> stringResource(R.string.survival_initial_time)
+        GameMode.TRAINING -> stringResource(R.string.retries)
     }
     val tooltipState = rememberTooltipState()
     Column(
@@ -91,6 +93,7 @@ fun ModeColumn(
                 GameMode.PROBLEMS -> "${limit * 10}"
                 GameMode.TIMED -> "${limit}:00"
                 GameMode.SURVIVAL -> "${limit * 20}${stringResource(R.string.second)}"
+                GameMode.TRAINING -> "${retriesText(limit)}↻"
             },
             fontSize = dimens.fonts.resultText,
             color = MaterialTheme.colorScheme.onPrimary

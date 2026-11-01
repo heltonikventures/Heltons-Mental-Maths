@@ -50,6 +50,7 @@ import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.NotificationPermissionPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.ResetAppPopUp
 import com.helddertierwelt.mentalmath.presentation.component.settings.CustomRangeSlider
@@ -91,6 +92,7 @@ fun SettingsScreen(
     val settingsState = settingsViewModel.settingsState.collectAsState().value
     val isLoaded = settingsViewModel.isLoaded.collectAsState().value
     val hasGamesWithScore = settingsViewModel.hasGamesWithScore.collectAsState().value
+    val isTraining = settingsState.gameMode == GameMode.TRAINING
     val isSliderActive = settingsViewModel.isSliderActive.collectAsState().value
     val isStartButtonClicked = settingsViewModel.isStartButtonClicked.collectAsState().value
 
@@ -128,8 +130,9 @@ fun SettingsScreen(
                     settingsViewModel.loadBestGameScores()
                     settingsViewModel.toggleScoreOpen()
                 },
-                scoreEnabled = hasGamesWithScore && !isSliderActive,
-                isGreyedOut = !hasGamesWithScore
+                scoreEnabled = !isTraining && hasGamesWithScore && !isSliderActive,
+                isGreyedOut = isTraining || !hasGamesWithScore,
+                isScoreUnavailable = isTraining
             )
         },
         content = { padding ->

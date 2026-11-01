@@ -32,24 +32,25 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.green
 import com.helddertierwelt.mentalmath.presentation.theme.yellow
 
 @Composable
 fun EnterButton(
-    iconId1: Int,
-    iconId2: Int,
     onClick: () -> Unit,
-    isToggled: Boolean,
+    isInputEmpty: Boolean,
+    isShowingSolution: Boolean,
     enabled: Boolean,
 ) {
     val dimens = MentalMathTheme.dimens
-
-    val skipColor = yellow
-    val enterColor = green
-    val icon = if (isToggled) iconId1 else iconId2
-    val containerColor = if (isToggled) skipColor else enterColor
+    val icon = when {
+        isShowingSolution -> R.drawable.arrow_right_alt_24dp
+        isInputEmpty -> R.drawable.keyboard_double_arrow_right_24dp
+        else -> R.drawable.keyboard_tab_24dp
+    }
+    val containerColor = if (isInputEmpty && !isShowingSolution) yellow else green
 
     Button(
         onClick = onClick,

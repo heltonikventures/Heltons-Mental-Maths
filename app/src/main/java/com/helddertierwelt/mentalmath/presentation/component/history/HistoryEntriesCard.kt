@@ -39,7 +39,9 @@ import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.rangeOf
 import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatAccuracy
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatRange
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -106,6 +108,7 @@ fun HistoryEntriesCard(
                         GameMode.PROBLEMS -> "${game.modeLimit}0"
                         GameMode.TIMED -> "${game.modeLimit}:00"
                         GameMode.SURVIVAL -> "${game.modeLimit*20}${stringResource(R.string.second)}"
+                        GameMode.TRAINING -> "${retriesText(game.modeLimit)}↻"
                     }
                     val rangeStrings = listOf(
                         formatRange(game.rangeOf(Operation.ADDITION)),
@@ -113,7 +116,11 @@ fun HistoryEntriesCard(
                         formatRange(game.rangeOf(Operation.MULTIPLICATION)),
                         formatRange(game.rangeOf(Operation.DIVISION))
                     )
-                    val scoreString = formatScore(game.activeScore)
+                    val scoreString = if (game.gameMode == GameMode.TRAINING) {
+                        formatAccuracy(game.correctAnswers, game.totalAnswers)
+                    } else {
+                        formatScore(game.activeScore)
+                    }
                     val allStrings = listOf(limit) + rangeStrings + scoreString
 
                     if (index > 0) {

@@ -3,10 +3,17 @@
     <!-- Settings Screen -->
     <string name="app_name">Mental Math</string>
     <string name="mode_instruction">Оберіть режим та ліміт</string>
+    <string name="retry_one">1 повторна спроба</string>
+    <string name="retry_other">Повторні спроби: %s</string>
     <string name="operator_instruction">Оберіть операції та рівень складності</string>
     <string name="start">Початок</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Поділитися грою</string>
     <string name="random_game">Випадкова гра</string>
     <string name="history">Історія</string>
+    <string name="retries">Повторні спроби на завдання</string>
+    <string name="avg_time_per_problem">Час на завдання</string>
+    <string name="status_incorrect_attempt">Неправильно (Спроба %d)</string>
+    <string name="training_completed_popup_title">Час зробити перерву</string>
+    <string name="training_completed_popup_description">%d завдань виконано! Час заслужено відпочити!</string>
 </resources>

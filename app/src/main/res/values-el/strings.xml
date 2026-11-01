@@ -5,6 +5,8 @@
     <string name="mode_instruction">Επιλογή λειτουργίας και ορίου</string>
     <string name="second">δευτ.</string>
     <string name="minute">λεπ.</string>
+    <string name="retry_one">1 επιπλέον προσπάθεια</string>
+    <string name="retry_other">Επιπλέον προσπάθειες: %s</string>
     <string name="operator_instruction">Επιλογή τελεστών και δυσκολίας</string>
     <string name="start">Εναρξη</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Όριο ασκήσεων</string>
     <string name="time_limit">Χρονικό Οριο</string>
     <string name="survival_initial_time">Αρχικός χρόνος ανά άσκηση</string>
+    <string name="retries">Επιπλέον προσπάθειες ανά άσκηση</string>
     <string name="difficulty_addition">Δυσκολία Πρόσθεσης</string>
     <string name="difficulty_subtraction">Δυσκολία Αφαίρεσης</string>
     <string name="difficulty_multiplication">Δυσκολία Πολλαπλασιασμού</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Λανθασμένες Απαντήσεις</string>
     <string name="accuracy">Ακρίβεια</string>
     <string name="avg_time_per_correct_answer">Χρόνος που αφιερώθηκε/Σωστές απαντήσεις</string>
+    <string name="avg_time_per_problem">Χρόνος ανά άσκηση</string>
     <string name="score">Βαθμολογία</string>
     <string name="problem">Άσκηση</string>
     <string name="status">Κατάσταση</string>
     <string name="status_correct">Σωστό</string>
     <string name="status_incorrect">Λάθος</string>
+    <string name="status_incorrect_attempt">Λάθος (Προσπάθεια %d)</string>
     <string name="status_skipped">Παραλείφθηκε</string>
     <string name="status_timeout">Ο χρόνος έληξε</string>
     <string name="no_problems">Δεν λύθηκαν ασκήσεις</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Έχετε ήδη παίξει μια παρτίδα με τις ίδιες ρυθμίσεις και το ίδιο Seed.\n\nΠαρακαλούμε δοκιμάστε ένα διαφορετικό link ή αρχίστε νέα παρτίδα.</string>
     <string name="survival_completed_popup_title">Βασιλιάς της επιβίωσης</string>
     <string name="survival_completed_popup_description">Έλυσες και τις 100 ασκήσεις!</string>
+    <string name="training_completed_popup_title">Ώρα για διάλειμμα</string>
+    <string name="training_completed_popup_description">%d ασκήσεις ολοκληρώθηκαν! Τώρα αξίζεις ένα διάλειμμα!</string>
     <string name="cancel">Ακύρωση</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

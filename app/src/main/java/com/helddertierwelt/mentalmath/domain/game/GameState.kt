@@ -62,6 +62,10 @@ data class GameState(
     val timeoutAnswers: Int = 0,
     val totalAnswers: Int = 0,
 
+    val attemptsOnCurrentProblem: Int = 0,
+    val completedProblems: Int = 0,
+    val isShowingSolution: Boolean = false,
+
     val isGameStarted: Boolean = false,
     val isTimerRunning: Boolean = false,
     val activeTime: Long = 0,

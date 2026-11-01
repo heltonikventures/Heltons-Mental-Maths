@@ -76,10 +76,13 @@ import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler.calculateAnchorTime
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.newSeed
+import com.helddertierwelt.mentalmath.domain.game.randomGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.SettingsGroup
 import com.helddertierwelt.mentalmath.domain.settings.ToggleOption
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
@@ -93,8 +96,6 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
-import com.helddertierwelt.mentalmath.domain.game.newSeed
-import com.helddertierwelt.mentalmath.domain.game.randomGameConfig
 
 @Composable
 fun MenuSideSheet(
@@ -238,7 +239,8 @@ fun MenuSideSheet(
                             iconResId = R.drawable.swords_24dp,
                             contentDescription = "Share Game",
                             text = stringResource(R.string.share_game),
-                            isEnabled = settingsViewModel.isAnyOperationEnabled(),
+                            isEnabled = settingsViewModel.isAnyOperationEnabled() &&
+                                    settingsViewModel.settingsState.collectAsState().value.gameMode != GameMode.TRAINING,
                             intentProvider = {
                                 Intent.createChooser(
                                     Intent(Intent.ACTION_SEND).apply {

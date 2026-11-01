@@ -5,6 +5,8 @@
     <string name="mode_instruction">Mod ve limiti seçin</string>
     <string name="second">sn</string>
     <string name="minute">dk</string>
+    <string name="retry_one">1 yeniden deneme</string>
+    <string name="retry_other">%s yeniden deneme</string>
     <string name="operator_instruction">İşlemleri ve zorluğu seçin</string>
     <string name="start">Başla</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Soru Limiti</string>
     <string name="time_limit">Süre Limiti</string>
     <string name="survival_initial_time">Soru başına başlangıç süresi</string>
+    <string name="retries">Soru başına yeniden deneme</string>
     <string name="difficulty_addition">Toplama Zorluğu</string>
     <string name="difficulty_subtraction">Çıkarma Zorluğu</string>
     <string name="difficulty_multiplication">Çarpma Zorluğu</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Yanlış Cevaplar</string>
     <string name="accuracy">İsabet</string>
     <string name="avg_time_per_correct_answer">Doğru Cevap Başına Süre</string>
+    <string name="avg_time_per_problem">Soru Başına Süre</string>
     <string name="score">Puan</string>
     <string name="problem">Soru</string>
     <string name="status">Durum</string>
     <string name="status_correct">Doğru</string>
     <string name="status_incorrect">Yanlış</string>
+    <string name="status_incorrect_attempt">Yanlış (%d. Deneme)</string>
     <string name="status_skipped">Atlandı</string>
     <string name="status_timeout">Süre doldu</string>
     <string name="no_problems">Çözülen soru yok</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Aynı ayarlar ve seed ile bir oyunu zaten oynadınız.\n\nFarklı bir bağlantı deneyin veya yeni bir oyun başlatın.</string>
     <string name="survival_completed_popup_title">Hayatta Kalma Kralı</string>
     <string name="survival_completed_popup_description">100 sorunun tamamını başarıyla çözdün!</string>
+    <string name="training_completed_popup_title">Mola zamanı</string>
+    <string name="training_completed_popup_description">%d soru tamamlandı! Artık bir molayı hak ettin!</string>
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
     <!-- Result pop-up messages -->

@@ -24,11 +24,19 @@ import com.helddertierwelt.mentalmath.data.entity.toGameRecord
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GameConfigTest {
+
+    @Test
+    fun `random game is never a training`() {
+        repeat(200) {
+            assertNotEquals(GameMode.TRAINING, randomGameConfig().gameMode)
+        }
+    }
 
     @Test
     fun `settings without an enabled operation give no game`() {

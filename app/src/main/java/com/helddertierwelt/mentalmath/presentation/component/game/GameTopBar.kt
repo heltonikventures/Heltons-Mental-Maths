@@ -18,6 +18,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.component.game
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -54,14 +55,25 @@ fun GameTopBar(
         navigationIcon = {
             IconButton(
                 onClick = onClose,
-                modifier = Modifier.padding(start = 16.dp)
+                modifier = Modifier
+                    .padding(start = 16.dp)
+                    .size(if (gameState.gameMode == GameMode.TRAINING) dimens.icons.finishTraining else dimens.icons.quitGame)
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.close_24dp),
-                    contentDescription = "close",
-                    modifier = Modifier.size(dimens.icons.quitGame),
-                    tint = red
-                )
+                if (gameState.gameMode == GameMode.TRAINING) {
+                    Icon(
+                        painter = painterResource(R.drawable.sports_score_24dp),
+                        contentDescription = "finish",
+                        modifier = Modifier.fillMaxSize(),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(R.drawable.close_24dp),
+                        contentDescription = "close",
+                        modifier = Modifier.fillMaxSize(),
+                        tint = red
+                    )
+                }
             }
         },
         actions = {
@@ -91,6 +103,14 @@ fun GameTopBar(
                         timeLeft = gameState.survivalTimeLeft,
                         totalAnswers = gameState.totalAnswers,
                         lives = gameState.lives,
+                    )
+                }
+
+                GameMode.TRAINING -> {
+                    TrainingDisplay(
+                        activeTime = gameState.activeTime,
+                        correctAnswers = gameState.correctAnswers,
+                        incorrectAnswers = gameState.totalAnswers - gameState.correctAnswers,
                     )
                 }
             }

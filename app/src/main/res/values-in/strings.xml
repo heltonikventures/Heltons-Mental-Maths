@@ -3,6 +3,8 @@
     <!-- Settings Screen -->
     <string name="app_name">Mental Math</string>
     <string name="mode_instruction">Pilih mode dan batas</string>
+    <string name="retry_one">1 percobaan ulang</string>
+    <string name="retry_other">%s percobaan ulang</string>
     <string name="operator_instruction">Pilih operasi dan kesulitan</string>
     <string name="start">Mulai</string>
     <!-- Settings Screen: Menu -->
@@ -41,12 +43,17 @@
     <string name="seed">Benih: %d</string>
     <string name="problem_limit">Batas Pertanyaan</string>
     <string name="time_limit">Batas Waktu</string>
+    <string name="retries">Percobaan ulang per soal</string>
     <string name="accuracy">Akurasi</string>
+    <string name="avg_time_per_problem">Waktu per soal</string>
     <string name="score">Skor</string>
     <string name="problem">Soal</string>
     <string name="status">Status</string>
     <string name="status_correct">Benar</string>
     <string name="status_incorrect">Salah</string>
+    <string name="status_incorrect_attempt">Salah (Percobaan %d)</string>
     <string name="status_skipped">Lewati</string>
     <string name="done">Selesai</string>
+    <string name="training_completed_popup_title">Waktunya istirahat</string>
+    <string name="training_completed_popup_description">%d soal selesai! Sekarang kamu pantas istirahat!</string>
 </resources>

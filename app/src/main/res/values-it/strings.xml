@@ -5,6 +5,8 @@
     <string name="mode_instruction">Seleziona modalità e limite</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="retry_one">1 nuovo tentativo</string>
+    <string name="retry_other">Nuovi tentativi: %s</string>
     <string name="operator_instruction">Seleziona operazioni e difficoltà</string>
     <string name="start">Inizia</string>
     <!-- Settings Screen: Menu -->
@@ -56,6 +58,7 @@
     <string name="problem_limit">Limite problemi</string>
     <string name="time_limit">Limite di tempo</string>
     <string name="survival_initial_time">Tempo iniziale per problema</string>
+    <string name="retries">Nuovi tentativi per problema</string>
     <string name="difficulty_addition">Difficoltà addizione</string>
     <string name="difficulty_subtraction">Difficoltà sottrazione</string>
     <string name="difficulty_multiplication">Difficoltà moltiplicazione</string>
@@ -66,11 +69,13 @@
     <string name="incorrect_answers">Risposte errate</string>
     <string name="accuracy">Precisione</string>
     <string name="avg_time_per_correct_answer">Tempo per risposta corretta</string>
+    <string name="avg_time_per_problem">Tempo per problema</string>
     <string name="score">Punteggio</string>
     <string name="problem">Problema</string>
     <string name="status">Stato</string>
     <string name="status_correct">Corretto</string>
     <string name="status_incorrect">Errato</string>
+    <string name="status_incorrect_attempt">Errato (Tentativo %d)</string>
     <string name="status_skipped">Saltato</string>
     <string name="status_timeout">Tempo scaduto</string>
     <string name="no_problems">Nessun problema risolto</string>
@@ -97,6 +102,8 @@
     <string name="already_played_popup_description">Hai già giocato una partita con le stesse impostazioni e lo stesso seed.\n\nProva un altro link o avvia una nuova partita.</string>
     <string name="survival_completed_popup_title">Re della sopravvivenza</string>
     <string name="survival_completed_popup_description">Hai risolto tutti e 100 gli esercizi!</string>
+    <string name="training_completed_popup_title">È ora di una pausa</string>
+    <string name="training_completed_popup_description">%d problemi completati! Ora ti meriti una pausa!</string>
     <string name="cancel">Annulla</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->
