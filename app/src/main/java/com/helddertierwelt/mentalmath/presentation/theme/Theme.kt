@@ -19,16 +19,20 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.graphics.Color
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 
 private val DarkColorScheme = darkColorScheme(
@@ -82,7 +86,18 @@ fun MentalMathTheme(
     val screenHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     val dimens = remember(screenHeight) { Dimens.from(screenHeight) }
 
-    CompositionLocalProvider(LocalDimens provides dimens) {
+    // on white the default ripple gets almost the gray of the background
+    val rippleAlpha = RippleAlpha(
+        draggedAlpha = RippleDefaults.RippleAlpha.draggedAlpha,
+        focusedAlpha = RippleDefaults.RippleAlpha.focusedAlpha,
+        hoveredAlpha = RippleDefaults.RippleAlpha.hoveredAlpha,
+        pressedAlpha = if (darkTheme) RippleDefaults.RippleAlpha.pressedAlpha else 0.25f
+    )
+
+    CompositionLocalProvider(
+        LocalDimens provides dimens,
+        LocalRippleConfiguration provides RippleConfiguration(rippleAlpha = rippleAlpha)
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,

@@ -213,7 +213,12 @@ fun SummaryCard(
                 }
                 IconTextColumn(
                     statsText = timePerAnswer,
-                    iconId = if (darkTheme) R.drawable.timer_dark_24dp else R.drawable.timer_light_24dp,
+                    iconId = when {
+                        isTraining -> R.drawable.timer_per_problem_24dp
+                        darkTheme -> R.drawable.timer_dark_24dp
+                        else -> R.drawable.timer_light_24dp
+                    },
+                    iconColor = if (isTraining) MaterialTheme.colorScheme.onPrimary else null,
                     tooltipText = stringResource(if (isTraining) R.string.avg_time_per_problem else R.string.avg_time_per_correct_answer)
                 )
             }
@@ -223,12 +228,12 @@ fun SummaryCard(
             )
             Spacer(modifier = modifier.height(8.dp))
 
-            val top10 = resultViewModel.bestGameScore.collectAsState().value
+            val top10 = resultViewModel.bestGameScores.collectAsState().value
             val rank = top10.indexOfFirst { it.id == statisticsGameRecord.id }
-            val top10Rank = if (rank >= 0) rank + 1 else null
+            val top10Rank = if (rank >= 0 && !isTraining) rank + 1 else null
             val activeScore = formatScore(statisticsGameRecord.activeScore)
             ScoreRow(
-                score = if (isTraining) accuracy else activeScore,
+                score = if (isTraining) formatPercentage(statisticsGameRecord.activeScore) else activeScore,
                 rank = top10Rank,
                 iconColor = yellow,
                 tooltipText = stringResource(if (isTraining) R.string.accuracy else R.string.score)
@@ -278,13 +283,15 @@ fun formatRange(range: IntRange?): String {
 // "-" if there are no answers
 fun formatAccuracy(correctAnswers: Int, totalAnswers: Int): String {
     if (totalAnswers <= 0) return "-"
+    return formatPercentage(correctAnswers.toFloat() / totalAnswers * 100f)
+}
 
-    val percentage = correctAnswers.toFloat() / totalAnswers * 100f
+fun formatPercentage(percentage: Float): String {
     val rounded = percentage.roundToInt()
     return if (kotlin.math.abs(percentage - rounded) < 0.0001f) {
         "$rounded%"
     } else {
-        AppLocale.format("%.1f", percentage) + "%"
+        AppLocale.format("%.2f", percentage) + "%"
     }
 }
 

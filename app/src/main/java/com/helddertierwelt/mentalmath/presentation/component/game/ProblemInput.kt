@@ -186,8 +186,8 @@ fun ProblemInput(
                         }
                     }
                 }
-                // the answer line is made for 7 digits, an input with its solution can be longer
-                val fontScale = (7f / answer.length).coerceAtMost(1f)
+                // the answer line has room for 9 digits, an input with its solution can be longer
+                val fontScale = (9f / answer.length).coerceAtMost(1f)
                 Text(
                     text = answer,
                     fontSize = dimens.fonts.problem * fontScale,

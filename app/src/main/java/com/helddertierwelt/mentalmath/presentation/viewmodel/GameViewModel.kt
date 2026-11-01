@@ -672,7 +672,7 @@ class GameViewModel @Inject constructor(
                 (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
             }
 
-            GameMode.TRAINING -> 0f
+            GameMode.TRAINING -> correctAnswers / totalAnswers * 100f
         }
     }
 

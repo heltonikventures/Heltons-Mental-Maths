@@ -65,7 +65,7 @@ class ResultViewModel @Inject constructor(
     val seedFromLink = _seedFromLink.asStateFlow()
 
     private val _bestGameScores = MutableStateFlow<List<GameScore>>(emptyList())
-    val bestGameScore = _bestGameScores.asStateFlow()
+    val bestGameScores = _bestGameScores.asStateFlow()
 
     val loadedGameRecord: StateFlow<GameRecord> = gameRecordRepository.loadedGameRecord
     val lastGameRecord: StateFlow<GameRecord> = gameRecordRepository.lastGameRecord

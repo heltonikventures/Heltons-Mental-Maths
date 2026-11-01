@@ -239,6 +239,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
+                                    isShowingSolution = gameState.isShowingSolution,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -257,6 +258,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
+                                    isShowingSolution = gameState.isShowingSolution,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -275,6 +277,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
+                                    isShowingSolution = gameState.isShowingSolution,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -292,6 +295,7 @@ fun GameScreen(
                     ) {
                         BackspaceButton(
                             onPress = { gameViewModel.playFeedback(FeedbackType.BACKSPACE) },
+                            isShowingSolution = gameState.isShowingSolution,
                             onClick = {
                                 when (inputDirectionMode) {
                                     InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.removeLastDigit() }
@@ -303,6 +307,7 @@ fun GameScreen(
                         NumberButton(
                             number = 0,
                             onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
+                            isShowingSolution = gameState.isShowingSolution,
                             onClick = {
                                 when (inputDirectionMode) {
                                     InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(0) }

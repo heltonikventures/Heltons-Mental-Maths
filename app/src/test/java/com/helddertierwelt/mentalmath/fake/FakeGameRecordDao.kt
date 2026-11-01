@@ -46,7 +46,7 @@ class FakeGameRecordDao : GameRecordDao {
 
     override suspend fun findAll(): List<GameRecord> {
         return records
-            .filter { it.activeScore > 0 || (it.gameMode == GameMode.TRAINING && it.totalAnswers > 0) }
+            .filter { it.activeScore > 0 }
             .sortedByDescending { it.id }
     }
 

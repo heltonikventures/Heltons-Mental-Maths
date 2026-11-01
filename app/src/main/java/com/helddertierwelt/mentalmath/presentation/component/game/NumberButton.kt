@@ -38,6 +38,7 @@ fun NumberButton(
     number: Int,
     onClick: () -> Unit,
     onPress: () -> Unit,
+    isShowingSolution: Boolean,
 ) {
     val dimens = MentalMathTheme.dimens
     val interactionSource = remember { MutableInteractionSource() }
@@ -52,6 +53,7 @@ fun NumberButton(
 
     Button(
         onClick = onClick,
+        enabled = !isShowingSolution,
         interactionSource = interactionSource,
         shape = CircleShape,
         modifier = Modifier.size(dimens.components.numPadKey),
@@ -60,7 +62,7 @@ fun NumberButton(
         Text(
             text = number.toString(),
             fontSize = dimens.fonts.numPadKey,
-            color = MaterialTheme.colorScheme.onPrimary
+            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = if (isShowingSolution) 0.38f else 1f)
         )
     }
 }

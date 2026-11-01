@@ -575,7 +575,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `ended training is saved with answers but without score`() = runGameTest {
+    fun `ended training is saved with its accuracy as score`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 3)
         answerCorrectly()
         answerWrong()
@@ -586,7 +586,8 @@ class GameViewModelTest {
         val record = gameRecordDao.records.single()
         assertEquals(2, record.totalAnswers)
         assertEquals(1, record.correctAnswers)
-        assertEquals(0f, record.activeScore)
+        assertEquals(50f, record.activeScore)
+        assertEquals(50f, record.totalScore)
         assertEquals(state.solvedProblems, record.solvedProblems)
     }
 

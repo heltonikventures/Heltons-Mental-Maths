@@ -102,12 +102,12 @@ class GameRecordDaoTest {
     }
 
     @Test
-    fun historyContainsTrainingsOnlyWithAnswers() = runBlocking {
-        val training = game.copy(gameMode = GameMode.TRAINING, activeScore = 0f)
-        dao.insert(training.copy(totalAnswers = 0))
-        val answeredId = dao.insert(training.copy(totalAnswers = 5)).toInt()
+    fun historyContainsTrainingsOnlyWithScore() = runBlocking {
+        val training = game.copy(gameMode = GameMode.TRAINING, totalAnswers = 5)
+        dao.insert(training.copy(activeScore = 0f))
+        val scoredId = dao.insert(training.copy(activeScore = 60f)).toInt()
 
-        assertEquals(listOf(answeredId), dao.findAll().map { it.id })
+        assertEquals(listOf(scoredId), dao.findAll().map { it.id })
     }
 
     @Test
