@@ -115,7 +115,7 @@ fun GameScreen(
                     resultViewModel.showPopUps(
                         listOfNotNull(
                             ResultViewModel.PopUp.SurvivalCompleted.takeIf {
-                                currentGameState.gameMode == GameMode.SURVIVAL && currentGameState.totalAnswers >= 100
+                                currentGameState.gameMode == GameMode.SURVIVAL && currentGameState.totalAnswers >= 100 && currentGameState.lives > 0
                             },
                             ResultViewModel.PopUp.TrainingCompleted.takeIf {
                                 currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= TRAINING_MAX_PROBLEMS
