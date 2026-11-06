@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.red
 import com.helddertierwelt.mentalmath.presentation.theme.yellow
@@ -93,9 +94,9 @@ fun SurvivalDisplay(
         Row(
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            repeat(3) { index ->
+            repeat(GameLimits.LIVES) { index ->
                 Icon(
-                    painter = painterResource(if (index >= 3 - lives) R.drawable.heart_24dp else R.drawable.heart_outlined_24dp),
+                    painter = painterResource(if (index >= GameLimits.LIVES - lives) R.drawable.heart_24dp else R.drawable.heart_outlined_24dp),
                     contentDescription = "Lives",
                     modifier = Modifier.size(dimens.icons.survivalHeart),
                     tint = MaterialTheme.colorScheme.onPrimary

@@ -21,6 +21,7 @@ package com.helddertierwelt.mentalmath.data.datastore
 import com.helddertierwelt.mentalmath.SettingsStateProto
 import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.HORIZONTAL
 import com.helddertierwelt.mentalmath.SettingsStateProto.FormMode.VERTICAL
+import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.MEMORY
 import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.PROBLEMS
 import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.SURVIVAL
 import com.helddertierwelt.mentalmath.SettingsStateProto.GameMode.TIMED
@@ -58,6 +59,7 @@ fun SettingsState.toProto(): SettingsStateProto {
                 GameMode.TIMED -> TIMED
                 GameMode.PROBLEMS -> PROBLEMS
                 GameMode.SURVIVAL -> SURVIVAL
+                GameMode.MEMORY -> MEMORY
                 GameMode.TRAINING -> TRAINING
             }
         )
@@ -129,6 +131,7 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
             TIMED -> GameMode.TIMED
             PROBLEMS -> GameMode.PROBLEMS
             SURVIVAL -> GameMode.SURVIVAL
+            MEMORY -> GameMode.MEMORY
             TRAINING -> GameMode.TRAINING
             SettingsStateProto.GameMode.UNRECOGNIZED -> GameMode.PROBLEMS
         },

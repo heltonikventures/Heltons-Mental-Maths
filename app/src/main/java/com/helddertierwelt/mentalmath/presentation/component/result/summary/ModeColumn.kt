@@ -41,6 +41,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
+import com.helddertierwelt.mentalmath.domain.game.memoryTimeText
 import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -57,6 +59,7 @@ fun ModeColumn(
         GameMode.PROBLEMS -> stringResource(R.string.problem_limit)
         GameMode.TIMED -> stringResource(R.string.time_limit)
         GameMode.SURVIVAL -> stringResource(R.string.survival_initial_time)
+        GameMode.MEMORY -> stringResource(R.string.memory_time_tooltip)
         GameMode.TRAINING -> stringResource(R.string.retries)
     }
     val tooltipState = rememberTooltipState()
@@ -90,9 +93,10 @@ fun ModeColumn(
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = when (gameMode) {
-                GameMode.PROBLEMS -> "${limit * 10}"
-                GameMode.TIMED -> "${limit}:00"
-                GameMode.SURVIVAL -> "${limit * 20}${stringResource(R.string.second)}"
+                GameMode.PROBLEMS -> "${limit * GameLimits.PROBLEMS_PER_LIMIT}"
+                GameMode.TIMED -> "${limit * GameLimits.TIMED_MINUTES_PER_LIMIT}:00"
+                GameMode.SURVIVAL -> "${limit * GameLimits.SURVIVAL_SECONDS_PER_LIMIT}${stringResource(R.string.second)}"
+                GameMode.MEMORY -> "${memoryTimeText(limit)}${stringResource(R.string.second)}"
                 GameMode.TRAINING -> "${retriesText(limit)}↻"
             },
             fontSize = dimens.fonts.resultText,

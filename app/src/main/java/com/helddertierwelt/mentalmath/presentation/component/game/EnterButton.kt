@@ -41,16 +41,16 @@ import com.helddertierwelt.mentalmath.presentation.theme.yellow
 fun EnterButton(
     onClick: () -> Unit,
     isInputEmpty: Boolean,
-    isShowingSolution: Boolean,
+    isInputLocked: Boolean,
     enabled: Boolean,
 ) {
     val dimens = MentalMathTheme.dimens
     val icon = when {
-        isShowingSolution -> R.drawable.arrow_right_alt_24dp
+        isInputLocked -> R.drawable.arrow_right_alt_24dp
         isInputEmpty -> R.drawable.keyboard_double_arrow_right_24dp
         else -> R.drawable.keyboard_tab_24dp
     }
-    val containerColor = if (isInputEmpty && !isShowingSolution) yellow else green
+    val containerColor = if (isInputEmpty && !isInputLocked) yellow else green
 
     Button(
         onClick = onClick,

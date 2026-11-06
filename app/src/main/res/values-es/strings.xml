@@ -3,8 +3,12 @@
     <string name="retry_one">1 reintento</string>
     <string name="retry_other">%s reintentos</string>
     <string name="retries">Reintentos por problema</string>
+    <string name="memory_time_per_digit">%s para memorizar cada dígito</string>
+    <string name="memory_time_tooltip">Tiempo para memorizar cada dígito</string>
     <string name="avg_time_per_problem">Tiempo por problema</string>
     <string name="status_incorrect_attempt">Incorrecto (Intento %d)</string>
     <string name="training_completed_popup_title">Hora de un descanso</string>
-    <string name="training_completed_popup_description">¡%d problemas terminados! ¡Ahora te mereces un descanso!</string>
+    <string name="training_completed_popup_description">¡100 problemas terminados! ¡Ahora te mereces un descanso!</string>
+    <string name="memory_completed_popup_title">Memoria fotográfica</string>
+    <string name="memory_completed_popup_description">¡Te basta con un vistazo! Superaste los 100 problemas.</string>
 </resources>

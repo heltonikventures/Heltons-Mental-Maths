@@ -19,7 +19,32 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath
 
 import android.app.Application
+import com.helddertierwelt.mentalmath.data.db.MathProblemDatabase
+import com.helddertierwelt.mentalmath.data.module.ApplicationScope
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltAndroidApp
-class MentalMath : Application()
+class MentalMath : Application() {
+
+    @Inject
+    lateinit var mathProblemDatabase: MathProblemDatabase
+
+    @Inject
+    @ApplicationScope
+    lateinit var applicationScope: CoroutineScope
+
+    override fun onCreate() {
+        super.onCreate()
+
+        // Room copies the problems from the assets on the first access. After the installation this takes
+        // noticeable time, the first game would show the default problem and its timer would already run.
+        // the database is a singleton and stays open for the games
+        applicationScope.launch(Dispatchers.IO) {
+            mathProblemDatabase.openHelper.writableDatabase
+        }
+    }
+}

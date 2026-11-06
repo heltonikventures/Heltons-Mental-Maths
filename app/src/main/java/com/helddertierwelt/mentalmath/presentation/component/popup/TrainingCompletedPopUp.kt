@@ -26,8 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.helddertierwelt.mentalmath.R
-import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
-import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.green
 
@@ -49,7 +47,7 @@ fun TrainingCompletedPopUp(
                 modifier = Modifier.size(dimens.icons.popUp)
             )
         },
-        description = AppLocale.format(stringResource(R.string.training_completed_popup_description), TRAINING_MAX_PROBLEMS),
+        description = stringResource(R.string.training_completed_popup_description),
         confirmationText = stringResource(R.string.ok),
         confirmColor = green
     )

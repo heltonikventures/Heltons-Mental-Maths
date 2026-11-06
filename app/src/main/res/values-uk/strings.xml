@@ -12,8 +12,12 @@
     <string name="random_game">Випадкова гра</string>
     <string name="history">Історія</string>
     <string name="retries">Повторні спроби на завдання</string>
+    <string name="memory_time_per_digit">%s на запам’ятовування цифри</string>
+    <string name="memory_time_tooltip">Час на запам’ятовування цифри</string>
     <string name="avg_time_per_problem">Час на завдання</string>
     <string name="status_incorrect_attempt">Неправильно (Спроба %d)</string>
     <string name="training_completed_popup_title">Час зробити перерву</string>
-    <string name="training_completed_popup_description">%d завдань виконано! Час заслужено відпочити!</string>
+    <string name="training_completed_popup_description">100 завдань виконано! Час заслужено відпочити!</string>
+    <string name="memory_completed_popup_title">Фотографічна пам’ять</string>
+    <string name="memory_completed_popup_description">Тобі вистачає одного погляду! Усі 100 завдань позаду.</string>
 </resources>

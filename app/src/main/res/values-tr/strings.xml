@@ -52,13 +52,15 @@
     <string name="ltr_toast">Soldan Sağa Giriş</string>
     <string name="vertical_toast">Dikey Düzen</string>
     <string name="horizontal_toast">Yatay Düzen</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Sonuç</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Soru Limiti</string>
     <string name="time_limit">Süre Limiti</string>
     <string name="survival_initial_time">Soru başına başlangıç süresi</string>
     <string name="retries">Soru başına yeniden deneme</string>
+    <string name="memory_time_per_digit">rakam başına %s ezberleme süresi</string>
+    <string name="memory_time_tooltip">Rakam başına ezberleme süresi</string>
     <string name="difficulty_addition">Toplama Zorluğu</string>
     <string name="difficulty_subtraction">Çıkarma Zorluğu</string>
     <string name="difficulty_multiplication">Çarpma Zorluğu</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Bu oyun zaten oynandı</string>
     <string name="already_played_popup_description">Aynı ayarlar ve seed ile bir oyunu zaten oynadınız.\n\nFarklı bir bağlantı deneyin veya yeni bir oyun başlatın.</string>
     <string name="survival_completed_popup_title">Hayatta Kalma Kralı</string>
-    <string name="survival_completed_popup_description">100 sorunun tamamını başarıyla çözdün!</string>
+    <string name="survival_completed_popup_description">100 sorunun hepsinden sağ çıktın. Taç artık senin!</string>
     <string name="training_completed_popup_title">Mola zamanı</string>
-    <string name="training_completed_popup_description">%d soru tamamlandı! Artık bir molayı hak ettin!</string>
+    <string name="training_completed_popup_description">100 soru tamamlandı! Artık bir molayı hak ettin!</string>
+    <string name="memory_completed_popup_title">Fotografik hafıza</string>
+    <string name="memory_completed_popup_description">Tek bir bakış sana yetiyor! 100 sorunun hepsini geride bıraktın.</string>
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
     <!-- Result pop-up messages -->

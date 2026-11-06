@@ -52,13 +52,15 @@
     <string name="ltr_toast">Ввод слева направо</string>
     <string name="vertical_toast">Вертикальное расположение</string>
     <string name="horizontal_toast">Горизонтальное расположение</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Результат</string>
     <string name="seed">Сид: %d</string>
     <string name="problem_limit">Лимит задач</string>
     <string name="time_limit">Лимит времени</string>
     <string name="survival_initial_time">Начальное время на задачу</string>
     <string name="retries">Повторные попытки на задачу</string>
+    <string name="memory_time_per_digit">%s на запоминание цифры</string>
+    <string name="memory_time_tooltip">Время на запоминание цифры</string>
     <string name="difficulty_addition">Сложность сложения</string>
     <string name="difficulty_subtraction">Сложность вычитания</string>
     <string name="difficulty_multiplication">Сложность умножения</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Игра уже сыграна</string>
     <string name="already_played_popup_description">Вы уже сыграли игру с такими же настройками и сидом.\n\nПопробуйте другую ссылку или начните новую игру.</string>
     <string name="survival_completed_popup_title">Король выживания</string>
-    <string name="survival_completed_popup_description">Ты решил все 100 заданий!</string>
+    <string name="survival_completed_popup_description">Все 100 задач позади. Корона твоя!</string>
     <string name="training_completed_popup_title">Время сделать перерыв</string>
-    <string name="training_completed_popup_description">%d задач выполнено! Теперь пора заслуженно отдохнуть!</string>
+    <string name="training_completed_popup_description">100 задач выполнено! Теперь пора заслуженно отдохнуть!</string>
+    <string name="memory_completed_popup_title">Фотографическая память</string>
+    <string name="memory_completed_popup_description">Тебе хватает одного взгляда! Все 100 задач позади.</string>
     <string name="cancel">Отмена</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

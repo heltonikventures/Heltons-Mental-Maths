@@ -52,13 +52,15 @@
     <string name="ltr_toast">Input da sinistra a destra</string>
     <string name="vertical_toast">Disposizione verticale</string>
     <string name="horizontal_toast">Disposizione orizzontale</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Risultato</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Limite problemi</string>
     <string name="time_limit">Limite di tempo</string>
     <string name="survival_initial_time">Tempo iniziale per problema</string>
     <string name="retries">Nuovi tentativi per problema</string>
+    <string name="memory_time_per_digit">%s per memorizzare ogni cifra</string>
+    <string name="memory_time_tooltip">Tempo per memorizzare ogni cifra</string>
     <string name="difficulty_addition">Difficoltà addizione</string>
     <string name="difficulty_subtraction">Difficoltà sottrazione</string>
     <string name="difficulty_multiplication">Difficoltà moltiplicazione</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Partita già giocata</string>
     <string name="already_played_popup_description">Hai già giocato una partita con le stesse impostazioni e lo stesso seed.\n\nProva un altro link o avvia una nuova partita.</string>
     <string name="survival_completed_popup_title">Re della sopravvivenza</string>
-    <string name="survival_completed_popup_description">Hai risolto tutti e 100 gli esercizi!</string>
+    <string name="survival_completed_popup_description">Hai superato tutti e 100 i problemi. La corona è tua!</string>
     <string name="training_completed_popup_title">È ora di una pausa</string>
-    <string name="training_completed_popup_description">%d problemi completati! Ora ti meriti una pausa!</string>
+    <string name="training_completed_popup_description">100 problemi completati! Ora ti meriti una pausa!</string>
+    <string name="memory_completed_popup_title">Memoria fotografica</string>
+    <string name="memory_completed_popup_description">Ti basta un rapido sguardo! Sei arrivato in fondo a tutti e 100 i problemi.</string>
     <string name="cancel">Annulla</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

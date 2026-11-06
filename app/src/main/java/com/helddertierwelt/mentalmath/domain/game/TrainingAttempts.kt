@@ -18,21 +18,17 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.domain.game
 
-const val TRAINING_UNLIMITED_RETRIES_LIMIT = 5
-const val TRAINING_MAX_PROBLEMS = 100
-
 data class AttemptInfo(
     val attempt: Int,
     val isLastAttempt: Boolean
 )
 
-// a modeLimit of 1 to 4 allows 0 to 3 retries per problem, 5 allows unlimited retries
 fun hasRetryLeft(attempt: Int, modeLimit: Int): Boolean {
-    return modeLimit >= TRAINING_UNLIMITED_RETRIES_LIMIT || attempt < modeLimit
+    return modeLimit >= GameLimits.TRAINING_UNLIMITED_RETRIES_LIMIT || attempt < modeLimit
 }
 
 fun retriesText(modeLimit: Int): String {
-    return if (modeLimit >= TRAINING_UNLIMITED_RETRIES_LIMIT) "∞" else "${modeLimit - 1}"
+    return if (modeLimit >= GameLimits.TRAINING_UNLIMITED_RETRIES_LIMIT) "∞" else "${modeLimit - 1}"
 }
 
 fun calculateAttempts(solvedProblems: List<SolvedProblem>, modeLimit: Int): List<AttemptInfo> {

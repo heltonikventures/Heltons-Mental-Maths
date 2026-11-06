@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.rangeOf
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.game.memoryTimeText
 import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatAccuracy
@@ -105,9 +107,10 @@ fun HistoryEntriesCard(
             } else {
                 gameRecordsForHistory.forEachIndexed { index, game ->
                     val limit = when (game.gameMode) {
-                        GameMode.PROBLEMS -> "${game.modeLimit}0"
-                        GameMode.TIMED -> "${game.modeLimit}:00"
-                        GameMode.SURVIVAL -> "${game.modeLimit*20}${stringResource(R.string.second)}"
+                        GameMode.PROBLEMS -> "${game.modeLimit * GameLimits.PROBLEMS_PER_LIMIT}"
+                        GameMode.TIMED -> "${game.modeLimit * GameLimits.TIMED_MINUTES_PER_LIMIT}:00"
+                        GameMode.SURVIVAL -> "${game.modeLimit * GameLimits.SURVIVAL_SECONDS_PER_LIMIT}${stringResource(R.string.second)}"
+                        GameMode.MEMORY -> "${memoryTimeText(game.modeLimit)}${stringResource(R.string.second)}"
                         GameMode.TRAINING -> "${retriesText(game.modeLimit)}↻"
                     }
                     val rangeStrings = listOf(

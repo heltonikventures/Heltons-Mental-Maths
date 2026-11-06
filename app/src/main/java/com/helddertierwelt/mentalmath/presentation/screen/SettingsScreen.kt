@@ -50,6 +50,7 @@ import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.NotificationPermissionPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.ResetAppPopUp
@@ -168,7 +169,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         CustomSlider(
-                            valueRange = 1..5,
+                            valueRange = GameLimits.MODE_LIMIT_RANGE,
                             value = settingsState.limit,
                             onValueChange = {
                                 settingsViewModel.setIsSliderActive(true)

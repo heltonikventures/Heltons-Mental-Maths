@@ -54,7 +54,8 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
-import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
+import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
@@ -93,12 +94,14 @@ fun GameScreen(
     val inputDirectionMode = gameState.inputDirectionMode
     val formMode = gameState.formMode
     val disableEnterButton by gameViewModel.disableEnterButton.collectAsState()
+    val isInputLocked = gameState.isShowingSolution || gameState.memoryPhase == MemoryPhase.FIRST_OPERAND
+    val hideOperand1 = gameState.gameMode == GameMode.MEMORY && (gameState.memoryPhase != MemoryPhase.FIRST_OPERAND || (gameState.isGameStarted && !gameState.isTimerRunning))
+    val hideOperand2 = gameState.gameMode == GameMode.MEMORY && (gameState.memoryPhase != MemoryPhase.SECOND_OPERAND || (gameState.isGameStarted && !gameState.isTimerRunning))
     var toastEvent by remember { mutableStateOf<ToastEvent?>(null) }
     val rtlMessage = stringResource(R.string.rtl_toast)
     val ltrMessage = stringResource(R.string.ltr_toast)
     val horizontalLayoutMessage = stringResource(R.string.horizontal_toast)
     val verticalLayoutMessage = stringResource(R.string.vertical_toast)
-
 
     LaunchedEffect(Unit) {
         gameViewModel.startTimerIfNeeded()
@@ -115,10 +118,13 @@ fun GameScreen(
                     resultViewModel.showPopUps(
                         listOfNotNull(
                             ResultViewModel.PopUp.SurvivalCompleted.takeIf {
-                                currentGameState.gameMode == GameMode.SURVIVAL && currentGameState.totalAnswers >= 100 && currentGameState.lives > 0
+                                currentGameState.gameMode == GameMode.SURVIVAL && currentGameState.totalAnswers >= GameLimits.SURVIVAL_MAX_PROBLEMS && currentGameState.lives > 0
+                            },
+                            ResultViewModel.PopUp.MemoryCompleted.takeIf {
+                                currentGameState.gameMode == GameMode.MEMORY && currentGameState.totalAnswers >= GameLimits.MEMORY_MAX_PROBLEMS && currentGameState.lives > 0
                             },
                             ResultViewModel.PopUp.TrainingCompleted.takeIf {
-                                currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= TRAINING_MAX_PROBLEMS
+                                currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= GameLimits.TRAINING_MAX_PROBLEMS
                             },
                             ResultViewModel.PopUp.LinkGameResult.takeIf { currentGameState.isLinkGame }
                         )
@@ -138,6 +144,7 @@ fun GameScreen(
             Column {
                 GameTopBar(
                     gameState = gameState,
+                    isProblemHidden = hideOperand1 && hideOperand2,
                     onClose = {
                         if (gameState.gameMode == GameMode.TRAINING && gameState.totalAnswers > 0) {
                             gameViewModel.playFeedback(FeedbackType.TAP)
@@ -152,14 +159,8 @@ fun GameScreen(
                     },
                 )
                 LinearProgressIndicator(
-                    progress = {
-                        when (gameState.gameMode) {
-                            GameMode.PROBLEMS -> gameState.totalAnswers / (gameState.modeLimit * 10f)
-                            GameMode.TIMED -> gameState.activeTime / (gameState.modeLimit.toFloat() * 60000L)
-                            GameMode.SURVIVAL -> gameViewModel.getSurvivalProgress()
-                            GameMode.TRAINING -> 0f
-                        }
-                    },
+                    // the collected state is passed, otherwise compose could keep the lambda and not redraw the bar
+                    progress = { gameViewModel.getProgress(gameState) },
                     modifier = Modifier.fillMaxWidth().height(4.dp),
                     color = blue,
                     trackColor = MaterialTheme.colorScheme.background,
@@ -207,6 +208,8 @@ fun GameScreen(
                                     operand1 = gameState.operand1,
                                     operand2 = gameState.operand2,
                                     operator = gameState.operator.symbol,
+                                    hideOperand1 = hideOperand1,
+                                    hideOperand2 = hideOperand2,
                                     input = gameState.input,
                                     solution = if (gameState.isShowingSolution) gameState.solvedProblems.lastOrNull()?.correctResult else null,
                                     problemStatus = gameState.problemStatus,
@@ -239,7 +242,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isShowingSolution = gameState.isShowingSolution,
+                                    isInputLocked = isInputLocked,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -258,7 +261,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isShowingSolution = gameState.isShowingSolution,
+                                    isInputLocked = isInputLocked,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -277,7 +280,7 @@ fun GameScreen(
                                 NumberButton(
                                     number = number,
                                     onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isShowingSolution = gameState.isShowingSolution,
+                                    isInputLocked = isInputLocked,
                                     onClick = {
                                         when (inputDirectionMode) {
                                             InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
@@ -295,7 +298,7 @@ fun GameScreen(
                     ) {
                         BackspaceButton(
                             onPress = { gameViewModel.playFeedback(FeedbackType.BACKSPACE) },
-                            isShowingSolution = gameState.isShowingSolution,
+                            isInputLocked = isInputLocked,
                             onClick = {
                                 when (inputDirectionMode) {
                                     InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.removeLastDigit() }
@@ -307,7 +310,7 @@ fun GameScreen(
                         NumberButton(
                             number = 0,
                             onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                            isShowingSolution = gameState.isShowingSolution,
+                            isInputLocked = isInputLocked,
                             onClick = {
                                 when (inputDirectionMode) {
                                     InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(0) }
@@ -316,10 +319,10 @@ fun GameScreen(
                             },
                         )
                         EnterButton(
-                            onClick = { gameViewModel.submitAnswer() },
+                            onClick = { gameViewModel.onEnter() },
                             enabled = !disableEnterButton,
                             isInputEmpty = gameState.input.isEmpty(),
-                            isShowingSolution = gameState.isShowingSolution,
+                            isInputLocked = isInputLocked,
                         )
                     }
                 }

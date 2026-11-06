@@ -112,6 +112,8 @@ Thank you for contributing!
     <string name="time_limit">Time Limit</string>
     <string name="survival_initial_time">Initial time per problem</string>
     <string name="retries">Retries per Problem</string>
+    <string name="memory_time_per_digit">%s to memorize per digit</string>
+    <string name="memory_time_tooltip">Time to memorize per digit</string>
     <string name="difficulty_addition">Addition Difficulty</string>
     <string name="difficulty_subtraction">Subtraction Difficulty</string>
     <string name="difficulty_multiplication">Multiplication Difficulty</string>
@@ -162,10 +164,12 @@ Thank you for contributing!
     <string name="already_played_popup_description">You’ve already played a game with the same settings and seed.\n\nPlease try a different link or start a new game.</string>
 
     <string name="survival_completed_popup_title">Survival King</string>
-    <string name="survival_completed_popup_description">You conquered all 100 problems!</string>
+    <string name="survival_completed_popup_description">You survived all 100 problems. The crown is yours!</string>
 
     <string name="training_completed_popup_title">Time for a break</string>
-    <string name="training_completed_popup_description">%d problems done! Now you’ve earned a break!</string>
+    <string name="training_completed_popup_description">100 problems done! Now you’ve earned a break!</string>
+    <string name="memory_completed_popup_title">Photographic Memory</string>
+    <string name="memory_completed_popup_description">One quick look is all you need! You made it through all 100 problems.</string>
 
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>

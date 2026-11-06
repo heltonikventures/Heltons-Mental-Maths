@@ -80,6 +80,15 @@ class SettingsLinkUtilTest {
     }
 
     @Test
+    fun linksToAMemoryGameAreAccepted() {
+        val memory = sharedGame.withConfig { copy(gameMode = GameMode.MEMORY) }
+        val link = serialize(memory)
+
+        assertTrue(isValidQueryParameter(link))
+        assertEquals(memory, deserialize(link))
+    }
+
+    @Test
     fun linksFromOlderAppVersionsStillWork() {
         assertEquals(sharedGame, deserialize("BHtj3zwNpd0UtN_H4rQS"))
     }

@@ -45,6 +45,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
+import com.helddertierwelt.mentalmath.domain.game.memoryTimeText
 import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -103,9 +105,13 @@ fun CustomSlider(
                 )
                 .padding(horizontal = 6.dp),
             text = when (gameMode) {
-                GameMode.TIMED -> "${value}${stringResource(R.string.minute)}"
-                GameMode.PROBLEMS -> "${value * 10}"
-                GameMode.SURVIVAL -> "${value * 20}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
+                GameMode.TIMED -> "${value * GameLimits.TIMED_MINUTES_PER_LIMIT}${stringResource(R.string.minute)}"
+                GameMode.PROBLEMS -> "${value * GameLimits.PROBLEMS_PER_LIMIT}"
+                GameMode.SURVIVAL -> "${value * GameLimits.SURVIVAL_SECONDS_PER_LIMIT}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
+                GameMode.MEMORY -> AppLocale.format(
+                    stringResource(R.string.memory_time_per_digit),
+                    "${memoryTimeText(value)}${stringResource(R.string.second)}"
+                )
                 GameMode.TRAINING -> if (value == 2) {
                     "${stringResource(R.string.retry_one)} / ${stringResource(R.string.problem)}"
                 } else {

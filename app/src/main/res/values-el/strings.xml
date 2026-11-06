@@ -52,13 +52,15 @@
     <string name="ltr_toast">Εισαγωγή από αριστερά προς τα δεξιά</string>
     <string name="vertical_toast">Κατακόρυφη διάταξη</string>
     <string name="horizontal_toast">Οριζόντια διάταξη</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Αποτέλεσμα</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Όριο ασκήσεων</string>
     <string name="time_limit">Χρονικό Οριο</string>
     <string name="survival_initial_time">Αρχικός χρόνος ανά άσκηση</string>
     <string name="retries">Επιπλέον προσπάθειες ανά άσκηση</string>
+    <string name="memory_time_per_digit">%s για απομνημόνευση ανά ψηφίο</string>
+    <string name="memory_time_tooltip">Χρόνος απομνημόνευσης ανά ψηφίο</string>
     <string name="difficulty_addition">Δυσκολία Πρόσθεσης</string>
     <string name="difficulty_subtraction">Δυσκολία Αφαίρεσης</string>
     <string name="difficulty_multiplication">Δυσκολία Πολλαπλασιασμού</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Η παρτίδα έχει ήδη παιχτεί</string>
     <string name="already_played_popup_description">Έχετε ήδη παίξει μια παρτίδα με τις ίδιες ρυθμίσεις και το ίδιο Seed.\n\nΠαρακαλούμε δοκιμάστε ένα διαφορετικό link ή αρχίστε νέα παρτίδα.</string>
     <string name="survival_completed_popup_title">Βασιλιάς της επιβίωσης</string>
-    <string name="survival_completed_popup_description">Έλυσες και τις 100 ασκήσεις!</string>
+    <string name="survival_completed_popup_description">Επιβίωσες και στις 100 ασκήσεις. Το στέμμα είναι δικό σου!</string>
     <string name="training_completed_popup_title">Ώρα για διάλειμμα</string>
-    <string name="training_completed_popup_description">%d ασκήσεις ολοκληρώθηκαν! Τώρα αξίζεις ένα διάλειμμα!</string>
+    <string name="training_completed_popup_description">100 ασκήσεις ολοκληρώθηκαν! Τώρα αξίζεις ένα διάλειμμα!</string>
+    <string name="memory_completed_popup_title">Φωτογραφική μνήμη</string>
+    <string name="memory_completed_popup_description">Σου αρκεί μια γρήγορη ματιά! Τα κατάφερες και στις 100 ασκήσεις.</string>
     <string name="cancel">Ακύρωση</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

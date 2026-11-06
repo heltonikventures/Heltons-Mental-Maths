@@ -52,13 +52,15 @@
     <string name="ltr_toast">Entrada da Esquerda pra Direita</string>
     <string name="vertical_toast">Layout Vertical</string>
     <string name="horizontal_toast">Layout Horizontal</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Resultado</string>
     <string name="seed">Semente: %d</string>
     <string name="problem_limit">Limite do Problema</string>
     <string name="time_limit">Limite de Tempo</string>
     <string name="survival_initial_time">Tempo inicial por problema</string>
     <string name="retries">Novas tentativas por problema</string>
+    <string name="memory_time_per_digit">%s para memorizar cada dígito</string>
+    <string name="memory_time_tooltip">Tempo para memorizar cada dígito</string>
     <string name="difficulty_addition">Dificuldade da Adição</string>
     <string name="difficulty_subtraction">Dificuldade da Subtração</string>
     <string name="difficulty_multiplication">Dificuldade da Multiplicação</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Jogo já jogado</string>
     <string name="already_played_popup_description">Você já jogou um jogo com as mesmas configurações e semente.\n\nPor favor, tente um link diferente ou comece um novo jogo.</string>
     <string name="survival_completed_popup_title">Rei da Sobrevivência</string>
-    <string name="survival_completed_popup_description">Você conquistou todos os 100 problemas!</string>
+    <string name="survival_completed_popup_description">Você sobreviveu aos 100 problemas. A coroa é sua!</string>
     <string name="training_completed_popup_title">Hora de uma pausa</string>
-    <string name="training_completed_popup_description">%d problemas concluídos! Agora você merece uma pausa!</string>
+    <string name="training_completed_popup_description">100 problemas concluídos! Agora você merece uma pausa!</string>
+    <string name="memory_completed_popup_title">Memória fotográfica</string>
+    <string name="memory_completed_popup_description">Uma olhada rápida já basta! Você chegou ao fim dos 100 problemas.</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Ok</string>
     <!-- Result pop-up messages -->

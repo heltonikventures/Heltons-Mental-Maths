@@ -38,12 +38,14 @@
     <string name="ltr_toast">Tombol Kiri-Kanan</string>
     <string name="vertical_toast">Tata letak Vertikal</string>
     <string name="horizontal_toast">Tata letak Horizontal</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Hasil</string>
     <string name="seed">Benih: %d</string>
     <string name="problem_limit">Batas Pertanyaan</string>
     <string name="time_limit">Batas Waktu</string>
     <string name="retries">Percobaan ulang per soal</string>
+    <string name="memory_time_per_digit">%s untuk menghafal tiap digit</string>
+    <string name="memory_time_tooltip">Waktu menghafal tiap digit</string>
     <string name="accuracy">Akurasi</string>
     <string name="avg_time_per_problem">Waktu per soal</string>
     <string name="score">Skor</string>
@@ -55,5 +57,7 @@
     <string name="status_skipped">Lewati</string>
     <string name="done">Selesai</string>
     <string name="training_completed_popup_title">Waktunya istirahat</string>
-    <string name="training_completed_popup_description">%d soal selesai! Sekarang kamu pantas istirahat!</string>
+    <string name="training_completed_popup_description">100 soal selesai! Sekarang kamu pantas istirahat!</string>
+    <string name="memory_completed_popup_title">Ingatan fotografis</string>
+    <string name="memory_completed_popup_description">Sekilas lihat saja sudah cukup! Kamu berhasil melewati semua 100 soal.</string>
 </resources>

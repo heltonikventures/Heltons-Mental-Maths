@@ -24,10 +24,11 @@ import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.MathProblem
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.GameState
+import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
-import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
 import com.helddertierwelt.mentalmath.domain.game.countProblems
 import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
@@ -500,7 +501,7 @@ class GameViewModelTest {
     fun `enter is locked shortly after the solution appears`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 1)
 
-        viewModel.submitAnswer()
+        viewModel.onEnter()
         assertTrue(viewModel.disableEnterButton.value)
 
         waitForNextProblem()
@@ -547,7 +548,7 @@ class GameViewModelTest {
     fun `training ends after the maximum number of completed problems`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 5)
 
-        repeat(TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
+        repeat(GameLimits.TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
         assertTrue(state.isGameStarted)
 
         answerCorrectly()
@@ -558,7 +559,7 @@ class GameViewModelTest {
     fun `retries do not count towards the end of the training`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 5)
 
-        repeat(TRAINING_MAX_PROBLEMS + 1) { answerWrong() }
+        repeat(GameLimits.TRAINING_MAX_PROBLEMS + 1) { answerWrong() }
 
         assertTrue(state.isGameStarted)
     }
@@ -567,7 +568,7 @@ class GameViewModelTest {
     fun `training ends without a solution when the last problem is answered wrong`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 1)
 
-        repeat(TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
+        repeat(GameLimits.TRAINING_MAX_PROBLEMS - 1) { answerCorrectly() }
         answerWrong()
 
         assertFalse(state.isGameStarted)
@@ -637,6 +638,243 @@ class GameViewModelTest {
         assertEquals(withoutRetries, state.solvedProblems.filter { it.status == ProblemStatus.CORRECT })
     }
 
+    // the problems have one digit per operand, a limit of 1 gives 500 ms per operand
+    // the problem appears 80 ms after the start, startGame() returns after 250 ms
+
+    @Test
+    fun `memory - shows the first operand, then the second, each with its own time, then hides both`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 1)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+
+        advanceTime(400.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+
+        advanceTime(400.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+
+        advanceTime(100.milliseconds)
+        assertEquals(MemoryPhase.HIDDEN, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - time to memorize grows with the limit`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 3)
+
+        advanceTime(1.seconds)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+
+        advanceTime(500.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - digits and backspace are ignored during the first operand`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        viewModel.addLastDigit(5)
+        viewModel.addFirstDigit(5)
+        viewModel.removeLastDigit()
+        viewModel.removeFirstDigit()
+
+        assertEquals("", state.input)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - enter during the first operand shows the second without an answer`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        viewModel.onEnter()
+
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+        assertEquals(0, state.totalAnswers)
+        assertEquals(3, state.lives)
+    }
+
+    @Test
+    fun `memory - enter is locked after the second operand appears by enter`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        viewModel.onEnter()
+        assertTrue(viewModel.disableEnterButton.value)
+
+        advanceTime(250.milliseconds)
+        assertFalse(viewModel.disableEnterButton.value)
+    }
+
+    @Test
+    fun `memory - enter is locked after the second operand appears by itself`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 1)
+        assertFalse(viewModel.disableEnterButton.value)
+
+        advanceTime(400.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+        assertTrue(viewModel.disableEnterButton.value)
+
+        advanceTime(250.milliseconds)
+        assertFalse(viewModel.disableEnterButton.value)
+    }
+
+    @Test
+    fun `memory - a digit during the second operand hides it and is entered`() = runGameTest {
+        startGame(GameMode.MEMORY)
+        viewModel.onEnter()
+
+        viewModel.addLastDigit(3)
+        assertEquals("3", state.input)
+        assertEquals(MemoryPhase.HIDDEN, state.memoryPhase)
+
+        viewModel.removeLastDigit()
+        assertEquals("", state.input)
+        assertEquals(MemoryPhase.HIDDEN, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - skipping the second operand costs a life and keeps it visible until the next problem`() = runGameTest {
+        startGame(GameMode.MEMORY)
+        viewModel.onEnter()
+
+        viewModel.onEnter()
+        assertEquals(2, state.lives)
+        assertEquals(ProblemStatus.SKIPPED, state.solvedProblems.single().status)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+
+        waitForNextProblem()
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - next problem starts with the first operand again`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        viewModel.onEnter()
+        answerCorrectly()
+
+        assertEquals(1, state.correctAnswers)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - answering has no time limit`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        advanceTime(5.minutes)
+        assertTrue(state.isGameStarted)
+        assertEquals(3, state.lives)
+        assertEquals(MemoryPhase.HIDDEN, state.memoryPhase)
+
+        answerCorrectly()
+        assertEquals(1, state.correctAnswers)
+    }
+
+    @Test
+    fun `memory - time to memorize stands still in the background and continues in the same phase`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 1)
+
+        leaveApp()
+        advanceTime(1.minutes)
+        returnToApp()
+
+        advanceTime(200.milliseconds)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+
+        advanceTime(200.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - a problem that appears in the background gets its full time afterwards`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 1)
+        viewModel.onEnter()
+        viewModel.addLastDigit(1)
+        viewModel.onEnter()
+
+        leaveApp()
+        advanceTime(1.minutes)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+        returnToApp()
+
+        advanceTime(400.milliseconds)
+        assertEquals(MemoryPhase.FIRST_OPERAND, state.memoryPhase)
+
+        advanceTime(200.milliseconds)
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - the phase survives the app being killed`() = runGameTest {
+        startGame(GameMode.MEMORY, limit = 5)
+        viewModel.onEnter()
+
+        leaveApp()
+        restoreAfterAppWasKilled()
+        returnToApp()
+        advanceTime(1.seconds)
+
+        assertEquals(MemoryPhase.SECOND_OPERAND, state.memoryPhase)
+    }
+
+    @Test
+    fun `memory - game ends after three mistakes`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        repeat(2) {
+            viewModel.onEnter()
+            answerWrong()
+        }
+        assertTrue(state.isGameStarted)
+
+        viewModel.onEnter()
+        answerWrong()
+        assertFalse(state.isGameStarted)
+    }
+
+    @Test
+    fun `memory - game ends after 100 answers`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        repeat(99) {
+            viewModel.onEnter()
+            answerCorrectly()
+        }
+        assertTrue(state.isGameStarted)
+
+        viewModel.onEnter()
+        answerCorrectly()
+        assertFalse(state.isGameStarted)
+        assertEquals(3, state.lives)
+    }
+
+    @Test
+    fun `memory - score counts the correct answers plus a small time bonus`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        repeat(2) {
+            viewModel.onEnter()
+            answerCorrectly()
+        }
+        repeat(3) {
+            viewModel.onEnter()
+            answerWrong()
+        }
+
+        val score = gameRecordDao.records.single().activeScore
+        assertTrue(score > 20f)
+        assertTrue(score <= 30f)
+    }
+
+    @Test
+    fun `memory - score without a correct answer is zero`() = runGameTest {
+        startGame(GameMode.MEMORY)
+
+        repeat(3) {
+            viewModel.onEnter()
+            answerWrong()
+        }
+
+        assertEquals(0f, gameRecordDao.records.single().activeScore)
+    }
+
     private fun runGameTest(testBody: () -> Unit) = runTest {
         testBody()
         // the game timer loops endlessly, runTest would wait for it forever
@@ -687,12 +925,12 @@ class GameViewModelTest {
 
     private fun answer(result: Int) {
         result.toString().forEach { digit -> viewModel.addLastDigit(digit.digitToInt()) }
-        viewModel.submitAnswer()
+        viewModel.onEnter()
         waitForNextProblem()
     }
 
     private fun skipProblem() {
-        viewModel.submitAnswer()
+        viewModel.onEnter()
         waitForNextProblem()
     }
 

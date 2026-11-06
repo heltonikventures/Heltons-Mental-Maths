@@ -39,6 +39,11 @@ class GameConfigTest {
     }
 
     @Test
+    fun `random game can be a memory game`() {
+        assertTrue(List(200) { randomGameConfig().gameMode }.contains(GameMode.MEMORY))
+    }
+
+    @Test
     fun `settings without an enabled operation give no game`() {
         val settings = SettingsState(isAdditionEnabled = false, isSubtractionEnabled = false)
 

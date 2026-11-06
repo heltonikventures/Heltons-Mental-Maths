@@ -52,13 +52,15 @@
     <string name="ltr_toast">Unos sleva nadesno</string>
     <string name="vertical_toast">Uspravni raspored</string>
     <string name="horizontal_toast">Vodoravni raspored</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Rezultat</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Broj zadataka</string>
     <string name="time_limit">Vremensko ograničenje</string>
     <string name="survival_initial_time">Početno vreme po zadatku</string>
     <string name="retries">Dodatni pokušaji po zadatku</string>
+    <string name="memory_time_per_digit">%s za pamćenje svake cifre</string>
+    <string name="memory_time_tooltip">Vreme za pamćenje svake cifre</string>
     <string name="difficulty_addition">Težina sabiranja</string>
     <string name="difficulty_subtraction">Težina oduzimanja</string>
     <string name="difficulty_multiplication">Težina množenja</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Igra je već odigrana</string>
     <string name="already_played_popup_description">Već ste igrali igru sa istim podešavanjima i Seed-om.\n\nPokušajte sa drugim linkom ili započnite novu igru.</string>
     <string name="survival_completed_popup_title">Kralj preživljavanja</string>
-    <string name="survival_completed_popup_description">Uspešno si rešio svih 100 zadataka!</string>
+    <string name="survival_completed_popup_description">Preživeo si svih 100 zadataka. Kruna je tvoja!</string>
     <string name="training_completed_popup_title">Vreme je za pauzu</string>
-    <string name="training_completed_popup_description">%d zadataka gotovo! Vreme je za zasluženu pauzu!</string>
+    <string name="training_completed_popup_description">100 zadataka gotovo! Vreme je za zasluženu pauzu!</string>
+    <string name="memory_completed_popup_title">Fotografsko pamćenje</string>
+    <string name="memory_completed_popup_description">Dovoljan ti je jedan brz pogled! Prošao si svih 100 zadataka.</string>
     <string name="cancel">Otkaži</string>
     <string name="ok">U redu</string>
     <!-- Result pop-up messages -->

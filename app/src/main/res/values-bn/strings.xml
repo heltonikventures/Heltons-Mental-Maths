@@ -52,13 +52,15 @@
     <string name="ltr_toast">বাম-থেকে-ডান ইনপুট</string>
     <string name="vertical_toast">উলম্ব লেআউট</string>
     <string name="horizontal_toast">আনুভূমিক লেআউট</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">ফলাফল</string>
     <string name="seed">সিড: %d</string>
     <string name="problem_limit">অঙ্কের সীমা</string>
     <string name="time_limit">সময়সীমা</string>
     <string name="survival_initial_time">প্রতি অঙ্কের শুরুর সময়</string>
     <string name="retries">প্রতি অঙ্কে পুনরায় চেষ্টা</string>
+    <string name="memory_time_per_digit">প্রতি ডিজিট মনে রাখতে %s</string>
+    <string name="memory_time_tooltip">প্রতি ডিজিট মনে রাখার সময়</string>
     <string name="difficulty_addition">যোগের কঠোরতা</string>
     <string name="difficulty_subtraction">বিয়োগের কঠোরতা</string>
     <string name="difficulty_multiplication">গুণের কঠোরতা</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">গেমটি আগেই খেলা হয়েছে</string>
     <string name="already_played_popup_description">আপনি ইতিমধ্যেই একই সেটিংস এবং সিড দিয়ে একটি গেম খেলেছেন।\n\nঅনুগ্রহ করে অন্য একটি লিঙ্ক চেষ্টা করুন বা নতুন গেম শুরু করুন।</string>
     <string name="survival_completed_popup_title">বেঁচে থাকার রাজা</string>
-    <string name="survival_completed_popup_description">তুমি ১০০টি সমস্যাই সফলভাবে সমাধান করেছ!</string>
+    <string name="survival_completed_popup_description">তুমি ১০০টি অঙ্কই পার করে টিকে গেছ। মুকুট এখন তোমার!</string>
     <string name="training_completed_popup_title">বিরতির সময়</string>
-    <string name="training_completed_popup_description">%dটি অঙ্ক শেষ! এবার তোমার একটু বিরতি প্রাপ্য!</string>
+    <string name="training_completed_popup_description">১০০টি অঙ্ক শেষ! এবার তোমার একটু বিরতি প্রাপ্য!</string>
+    <string name="memory_completed_popup_title">ফটোগ্রাফিক মেমোরি</string>
+    <string name="memory_completed_popup_description">এক ঝলক দেখাই তোমার জন্য যথেষ্ট! তুমি ১০০টি অঙ্কই পার করে ফেলেছ।</string>
     <string name="cancel">বাতিল করুন</string>
     <string name="ok">ঠিক আছে</string>
     <!-- Result pop-up messages -->

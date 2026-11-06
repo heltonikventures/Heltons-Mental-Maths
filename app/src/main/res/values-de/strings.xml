@@ -52,13 +52,15 @@
     <string name="ltr_toast">Links-Nach-Rechts Eingabe</string>
     <string name="vertical_toast">Vertikale Anordnung</string>
     <string name="horizontal_toast">Horizontale Anordnung</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Ergebnis</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Aufgabenlimit</string>
     <string name="time_limit">Zeitlimit</string>
     <string name="survival_initial_time">Initiale Zeit pro Aufgabe</string>
     <string name="retries">Erneute Versuche pro Aufgabe</string>
+    <string name="memory_time_per_digit">%s Merkzeit pro Ziffer</string>
+    <string name="memory_time_tooltip">Merkzeit pro Ziffer</string>
     <string name="difficulty_addition">Schwierigkeit Addition</string>
     <string name="difficulty_subtraction">Schwierigkeit Subtraktion</string>
     <string name="difficulty_multiplication">Schwierigkeit Multiplikation</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">Spiel bereits gespielt</string>
     <string name="already_played_popup_description">Du hast bereits ein Spiel mit den gleichen Einstellungen und Seed gespielt.\n\nProbiere einen anderen Link oder starte ein neues Spiel.</string>
     <string name="survival_completed_popup_title">Überlebenskönig*in</string>
-    <string name="survival_completed_popup_description">Du hast alle 100 Aufgaben geschafft!</string>
+    <string name="survival_completed_popup_description">Alle 100 Aufgaben überlebt. Die Krone gehört dir!</string>
     <string name="training_completed_popup_title">Zeit für eine Pause</string>
-    <string name="training_completed_popup_description">%d Aufgaben geschafft! Jetzt hast du dir eine Pause verdient!</string>
+    <string name="training_completed_popup_description">100 Aufgaben geschafft! Jetzt hast du dir eine Pause verdient!</string>
+    <string name="memory_completed_popup_title">Fotografisches Gedächtnis</string>
+    <string name="memory_completed_popup_description">Ein kurzer Blick reicht dir! Alle 100 Aufgaben geschafft.</string>
     <string name="cancel">Abbrechen</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

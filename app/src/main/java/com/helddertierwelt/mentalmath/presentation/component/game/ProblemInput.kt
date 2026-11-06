@@ -21,9 +21,11 @@ package com.helddertierwelt.mentalmath.presentation.component.game
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -60,6 +62,8 @@ fun ProblemInput(
     operand1: Int,
     operand2: Int,
     operator: String,
+    hideOperand1: Boolean,
+    hideOperand2: Boolean,
     input: String,
     solution: Int?,
     problemStatus: ProblemStatus,
@@ -79,16 +83,17 @@ fun ProblemInput(
     ) {
 
         val onPrimary = MaterialTheme.colorScheme.onPrimary
-        val top = operand1.toString()
-        val bottom = operand2.toString()
-        val length = maxOf(top.length, bottom.length)
+        val operand1Text = operand1.toString()
+        val operand2Text = operand2.toString()
+        val hiddenOperand1Text = "?".repeat(operand1Text.length)
+        val hiddenOperand2Text = "?".repeat(operand2Text.length)
+        val maxLength = maxOf(operand1Text.length, operand2Text.length)
 
         val verticalText = buildString {
-            appendLine(top.padStart(length + 1))
+            appendLine((if (hideOperand1) hiddenOperand1Text else operand1Text).padStart(maxLength + 1))
             append(operator)
-            append(bottom.padStart(length))
+            append((if (hideOperand2) hiddenOperand2Text else operand2Text).padStart(maxLength))
         }
-        val horizontalText = "$operand1 $operator $operand2"
         val robotoMono = FontFamily(Font(R.font.roboto_mono_regular_mental_math, FontWeight.Normal))
 
         Box(
@@ -98,14 +103,67 @@ fun ProblemInput(
                 .clip(RoundedCornerShape(dimens.components.cornerRadius))
                 .clickable { onProblemClick() }
         ) {
-            Text(
-                text = horizontalText,
-                fontSize = dimens.fonts.problem,
-                lineHeight = dimens.fonts.problem,
-                textAlign = TextAlign.Center,
-                color = onPrimary,
+            // the font is not monospaced here, a hidden operand stays invisible in the layout and keeps
+            // its width, the "?" are centered above it and do not change the size
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.alpha(if (formMode == FormMode.VERTICAL) 0f else 1f)
-            )
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = operand1Text,
+                        fontSize = dimens.fonts.problem,
+                        lineHeight = dimens.fonts.problem,
+                        maxLines = 1,
+                        color = onPrimary,
+                        modifier = Modifier.alpha(if (hideOperand1) 0f else 1f)
+                    )
+                    if (hideOperand1) {
+                        Text(
+                            text = hiddenOperand1Text,
+                            fontSize = dimens.fonts.problem,
+                            lineHeight = dimens.fonts.problem,
+                            maxLines = 1,
+                            softWrap = false,
+                            color = onPrimary,
+                            modifier = Modifier
+                                .matchParentSize()
+                                .wrapContentSize(unbounded = true)
+                        )
+                    }
+                }
+                // normal spaces at the end of a text are not measured
+                Text(
+                    text = " $operator ",
+                    fontSize = dimens.fonts.problem,
+                    lineHeight = dimens.fonts.problem,
+                    maxLines = 1,
+                    color = onPrimary
+                )
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = operand2Text,
+                        fontSize = dimens.fonts.problem,
+                        lineHeight = dimens.fonts.problem,
+                        maxLines = 1,
+                        color = onPrimary,
+                        modifier = Modifier.alpha(if (hideOperand2) 0f else 1f)
+                    )
+                    if (hideOperand2) {
+                        Text(
+                            text = hiddenOperand2Text,
+                            fontSize = dimens.fonts.problem,
+                            lineHeight = dimens.fonts.problem,
+                            maxLines = 1,
+                            softWrap = false,
+                            color = onPrimary,
+                            modifier = Modifier
+                                .matchParentSize()
+                                .wrapContentSize(unbounded = true)
+                        )
+                    }
+                }
+            }
 
             Text(
                 text = verticalText,

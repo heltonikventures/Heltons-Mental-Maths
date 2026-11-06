@@ -52,13 +52,15 @@
     <string name="ltr_toast">إدخال من اليسار إلى اليمين</string>
     <string name="vertical_toast">تخطيط رأسي</string>
     <string name="horizontal_toast">تخطيط أفقي</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">النتيجة</string>
     <string name="seed">البذرة: %d</string>
     <string name="problem_limit">حد المسائل</string>
     <string name="time_limit">الحد الزمني</string>
     <string name="survival_initial_time">الوقت الأولي لكل مسألة</string>
     <string name="retries">المحاولات الإضافية لكل مسألة</string>
+    <string name="memory_time_per_digit">%s للحفظ لكل رقم</string>
+    <string name="memory_time_tooltip">وقت الحفظ لكل رقم</string>
     <string name="difficulty_addition">صعوبة الجمع</string>
     <string name="difficulty_subtraction">صعوبة الطرح</string>
     <string name="difficulty_multiplication">صعوبة الضرب</string>
@@ -101,9 +103,11 @@
     <string name="already_played_popup_title">لُعِبَت اللعبة فعلًا</string>
     <string name="already_played_popup_description">لقد لعبت بالفعل لعبةً بنفس الإعدادات ونفس البذرة.\n\nيرجى تجربة رابط مختلف أو بدء لعبة جديدة.</string>
     <string name="survival_completed_popup_title">ملك البقاء</string>
-    <string name="survival_completed_popup_description">لقد أنجزت جميع المهام المئة!</string>
+    <string name="survival_completed_popup_description">نجوت من جميع المسائل المئة. التاج لك!</string>
     <string name="training_completed_popup_title">حان وقت الاستراحة</string>
-    <string name="training_completed_popup_description">أنجزت %d مسألة! الآن تستحق استراحة!</string>
+    <string name="training_completed_popup_description">أنجزت ١٠٠ مسألة! الآن تستحق استراحة!</string>
+    <string name="memory_completed_popup_title">ذاكرة فوتوغرافية</string>
+    <string name="memory_completed_popup_description">نظرة سريعة تكفيك! لقد اجتزت جميع المسائل المئة.</string>
     <string name="cancel">إلغاء</string>
     <string name="ok">حسنًا</string>
     <!-- Result pop-up messages -->

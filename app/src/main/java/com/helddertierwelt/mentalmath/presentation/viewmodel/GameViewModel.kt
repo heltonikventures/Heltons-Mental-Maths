@@ -33,11 +33,12 @@ import com.helddertierwelt.mentalmath.data.repository.MathProblemRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.GameState
+import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
-import com.helddertierwelt.mentalmath.domain.game.TRAINING_MAX_PROBLEMS
 import com.helddertierwelt.mentalmath.domain.game.hasRetryLeft
 import com.helddertierwelt.mentalmath.domain.game.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
@@ -99,31 +100,43 @@ class GameViewModel @Inject constructor(
     // Input ---------------------------------------------------------------------------------------
 
     fun addLastDigit(number: Int) {
-        if (_gameState.value.isShowingSolution) return
+        if (_gameState.value.isShowingSolution || _gameState.value.memoryPhase == MemoryPhase.FIRST_OPERAND) return
         if (_gameState.value.input.length < 7) {
             if (_gameState.value.input == "0") {
                 clearInput()
             }
-            saveState(_gameState.value.copy(input = _gameState.value.input + number))
+            val state = _gameState.value
+            saveState(
+                state.copy(
+                    input = state.input + number,
+                    memoryPhase = if (state.memoryPhase == MemoryPhase.SECOND_OPERAND) MemoryPhase.HIDDEN else state.memoryPhase
+                )
+            )
         }
     }
 
     fun addFirstDigit(number: Int) {
-        if (_gameState.value.isShowingSolution) return
+        if (_gameState.value.isShowingSolution || _gameState.value.memoryPhase == MemoryPhase.FIRST_OPERAND) return
         if (_gameState.value.input.length < 7) {
-            saveState(_gameState.value.copy(input = number.toString() + _gameState.value.input))
+            val state = _gameState.value
+            saveState(
+                state.copy(
+                    input = number.toString() + state.input,
+                    memoryPhase = if (state.memoryPhase == MemoryPhase.SECOND_OPERAND) MemoryPhase.HIDDEN else state.memoryPhase
+                )
+            )
         }
     }
 
     fun removeLastDigit() {
-        if (_gameState.value.isShowingSolution) return
+        if (_gameState.value.isShowingSolution || _gameState.value.memoryPhase == MemoryPhase.FIRST_OPERAND) return
         if (_gameState.value.input.isNotEmpty()) {
             saveState(_gameState.value.copy(input = _gameState.value.input.dropLast(1)))
         }
     }
 
     fun removeFirstDigit() {
-        if (_gameState.value.isShowingSolution) return
+        if (_gameState.value.isShowingSolution || _gameState.value.memoryPhase == MemoryPhase.FIRST_OPERAND) return
         if (_gameState.value.input.isNotEmpty()) {
             saveState(_gameState.value.copy(input = _gameState.value.input.drop(1)))
         }
@@ -190,20 +203,11 @@ class GameViewModel @Inject constructor(
         val state = _gameState.value
 
         return when (state.gameMode) {
-            GameMode.PROBLEMS -> {
-                val problemLimit = state.modeLimit * 10
-                state.totalAnswers >= problemLimit
-            }
-
-            GameMode.TIMED -> {
-                val totalTime = state.modeLimit.toLong() * 60_000L
-                state.activeTime >= totalTime
-            }
-
-            GameMode.SURVIVAL -> state.lives <= 0 || state.totalAnswers >= 100
-
-            GameMode.TRAINING -> state.completedProblems >= TRAINING_MAX_PROBLEMS
-
+            GameMode.PROBLEMS -> state.totalAnswers >= state.modeLimit * GameLimits.PROBLEMS_PER_LIMIT
+            GameMode.TIMED -> state.activeTime >= state.modeLimit * GameLimits.TIMED_MINUTES_PER_LIMIT * 60_000L
+            GameMode.SURVIVAL -> state.lives <= 0 || state.totalAnswers >= GameLimits.SURVIVAL_MAX_PROBLEMS
+            GameMode.MEMORY -> state.lives <= 0 || state.totalAnswers >= GameLimits.MEMORY_MAX_PROBLEMS
+            GameMode.TRAINING -> state.completedProblems >= GameLimits.TRAINING_MAX_PROBLEMS
         }
     }
 
@@ -236,21 +240,29 @@ class GameViewModel @Inject constructor(
 
     // Submit ---------------------------------------------------------------------------------------
 
-    fun submitAnswer() {
+    fun onEnter() {
         val state = _gameState.value
         if (!state.isGameStarted) return
 
         if (state.isShowingSolution) {
             playFeedback(FeedbackType.TAP)
             continueAfterSolution()
-            return
+        } else if (state.memoryPhase == MemoryPhase.FIRST_OPERAND) {
+            playFeedback(FeedbackType.TAP)
+            showSecondOperand()
+        } else {
+            submitAnswer()
         }
+    }
 
+    private fun submitAnswer() {
+        val state = _gameState.value
         val (status, userInput) = evaluateInput(state)
 
         when (state.gameMode) {
             GameMode.PROBLEMS, GameMode.TIMED -> submitStandard(status, userInput)
             GameMode.SURVIVAL -> submitSurvival(status, userInput)
+            GameMode.MEMORY -> submitMemory(status, userInput)
             GameMode.TRAINING -> submitTraining(status, userInput)
         }
     }
@@ -270,6 +282,12 @@ class GameViewModel @Inject constructor(
             nextProblem()
             resetSurvivalTimer()
         }
+    }
+
+    private fun submitMemory(status: ProblemStatus, userInput: String) {
+        recordAnswer(status, userInput)
+        if (status != ProblemStatus.CORRECT) loseLife()
+        if (shouldEndGame()) endGame() else nextProblem()
     }
 
     private fun submitTraining(status: ProblemStatus, userInput: String) {
@@ -462,6 +480,10 @@ class GameViewModel @Inject constructor(
                 problemStatus = ProblemStatus.SKIPPED
             )
         )
+        // the time to memorize starts when the problem really appears
+        if (_gameState.value.gameMode == GameMode.MEMORY) {
+            startMemoryPhase(MemoryPhase.FIRST_OPERAND)
+        }
 
         delay(170.milliseconds)
         _disableEnterButton.value = false
@@ -479,7 +501,7 @@ class GameViewModel @Inject constructor(
     }
 
     private fun getSurvivalTimeLimit(state: GameState): Int {
-        val startSeconds = state.modeLimit * 20
+        val startSeconds = state.modeLimit * GameLimits.SURVIVAL_SECONDS_PER_LIMIT
         val groups = state.totalAnswers / 5
 
         val reduction = startSeconds / 10
@@ -512,13 +534,67 @@ class GameViewModel @Inject constructor(
         )
     }
 
-    fun getSurvivalProgress(): Float {
-        val state = _gameState.value
-        val timeLimit = getSurvivalTimeLimit(state) * 1000L
-        val timeLeft = state.survivalTimeLeft
 
-        return (1f - timeLeft.toFloat() / timeLimit)
-            .coerceIn(0f, 1f)
+    // Memory ---------------------------------------------------------------------------------------
+
+    private fun getMemoryTime(state: GameState): Long {
+        val digits = when (state.memoryPhase) {
+            MemoryPhase.FIRST_OPERAND -> state.operand1.toString().length
+            MemoryPhase.SECOND_OPERAND -> state.operand2.toString().length
+            MemoryPhase.HIDDEN -> 0
+        }
+        return state.modeLimit * GameLimits.MEMORY_MILLIS_PER_DIGIT_PER_LIMIT * digits
+    }
+
+    private fun startMemoryPhase(phase: MemoryPhase) {
+        val state = _gameState.value
+        val now = if (state.isTimerRunning) timeProvider.now() else state.pausedAt
+        val newState = state.copy(
+            memoryPhase = phase,
+            memoryPhaseStartActiveTime = now - state.startTimeStamp - state.totalPauseDuration
+        )
+        saveState(newState.copy(memoryTimeLeft = getMemoryTime(newState)))
+    }
+
+    private fun showSecondOperand() {
+        startMemoryPhase(MemoryPhase.SECOND_OPERAND)
+        _disableEnterButton.value = true
+
+        viewModelScope.launch {
+            // a double tap must not skip the second operand
+            delay(250.milliseconds)
+            _disableEnterButton.value = false
+        }
+    }
+
+    private fun updateMemoryTimeLeft() {
+        val state = _gameState.value
+        if (state.memoryPhase == MemoryPhase.HIDDEN) return
+
+        // activeTime is updated every tick and can be older than the start of the phase
+        val elapsedTime = (state.activeTime - state.memoryPhaseStartActiveTime).coerceAtLeast(0L)
+        val timeLeft = (getMemoryTime(state) - elapsedTime).coerceAtLeast(0L)
+
+        when {
+            timeLeft > 0L -> saveState(state.copy(memoryTimeLeft = timeLeft))
+            state.memoryPhase == MemoryPhase.FIRST_OPERAND -> showSecondOperand()
+            else -> saveState(state.copy(memoryPhase = MemoryPhase.HIDDEN, memoryTimeLeft = 0L))
+        }
+    }
+
+
+    // Progress ---------------------------------------------------------------------------------------
+
+    fun getProgress(state: GameState): Float {
+        val progress = when (state.gameMode) {
+            GameMode.PROBLEMS -> state.totalAnswers / (state.modeLimit * GameLimits.PROBLEMS_PER_LIMIT).toFloat()
+            GameMode.TIMED -> state.activeTime / (state.modeLimit * GameLimits.TIMED_MINUTES_PER_LIMIT * 60_000f)
+            GameMode.SURVIVAL -> 1f - state.survivalTimeLeft.toFloat() / (getSurvivalTimeLimit(state) * 1000L)
+            GameMode.MEMORY -> if (state.memoryPhase == MemoryPhase.HIDDEN) 1f else 1f - state.memoryTimeLeft.toFloat() / getMemoryTime(state)
+            GameMode.TRAINING -> 0f
+        }
+
+        return progress.coerceIn(0f, 1f)
     }
 
 
@@ -566,6 +642,7 @@ class GameViewModel @Inject constructor(
                 updateSurvivalTimeLeft()
                 if (_gameState.value.survivalTimeLeft <= 0L) onSurvivalTimeout()
             }
+            GameMode.MEMORY -> updateMemoryTimeLeft()
             GameMode.PROBLEMS, GameMode.TRAINING -> Unit
         }
     }
@@ -670,6 +747,11 @@ class GameViewModel @Inject constructor(
                 val timeLimit = state.modeLimit * 10f
                 val timeRatio = seconds / (totalAnswers * timeLimit)
                 (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
+            }
+
+            GameMode.MEMORY -> {
+                val averageSeconds = seconds / totalAnswers
+                if (correctAnswers > 0f) correctAnswers * 10f + min(10f, 10f / averageSeconds) else 0f
             }
 
             GameMode.TRAINING -> correctAnswers / totalAnswers * 100f

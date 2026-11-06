@@ -26,12 +26,14 @@ enum class GameMode(
     TIMED(R.drawable.hourglass_bottom_24dp),
     PROBLEMS(R.drawable.tag_24dp),
     SURVIVAL(R.drawable.heart_24dp),
+    MEMORY(R.drawable.psychology_24dp),
     TRAINING(R.drawable.school_24dp);
 
     fun next() = when (this) {
         PROBLEMS -> TIMED
         TIMED -> SURVIVAL
-        SURVIVAL -> TRAINING
+        SURVIVAL -> MEMORY
+        MEMORY -> TRAINING
         TRAINING -> PROBLEMS
     }
 }

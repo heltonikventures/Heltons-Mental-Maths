@@ -38,6 +38,7 @@ import javax.inject.Singleton
 object MathProblemDatabaseModule {
 
     @Provides
+    @Singleton
     fun provideMathProblemDatabase(
         @ApplicationContext context: Context
     ): MathProblemDatabase {

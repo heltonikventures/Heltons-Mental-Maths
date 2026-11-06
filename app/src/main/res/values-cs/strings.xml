@@ -48,12 +48,14 @@
     <string name="ltr_toast">Zleva doprava vstup</string>
     <string name="vertical_toast">Vertikální rozvržení</string>
     <string name="horizontal_toast">Horizontální rozvržení</string>
-    <!-- Statistics Screen -->
+    <!-- Result Screen -->
     <string name="result">Výsledek</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Limit úkolů</string>
     <string name="time_limit">Časový limit</string>
     <string name="retries">Další pokusy na úkol</string>
+    <string name="memory_time_per_digit">%s na zapamatování každé číslice</string>
+    <string name="memory_time_tooltip">Čas na zapamatování každé číslice</string>
     <string name="difficulty_addition">Sčítání Obtížnosti</string>
     <string name="difficulty_subtraction">Odečítání obtížnosti</string>
     <string name="difficulty_multiplication">Násobení obtížnosti</string>
@@ -61,5 +63,7 @@
     <string name="avg_time_per_problem">Čas na úkol</string>
     <string name="status_incorrect_attempt">Špatně (Pokus %d)</string>
     <string name="training_completed_popup_title">Čas na přestávku</string>
-    <string name="training_completed_popup_description">%d úkolů hotovo! Teď si zasloužíš přestávku!</string>
+    <string name="training_completed_popup_description">100 úkolů hotovo! Teď si zasloužíš přestávku!</string>
+    <string name="memory_completed_popup_title">Fotografická paměť</string>
+    <string name="memory_completed_popup_description">Stačí ti jeden rychlý pohled! Máš za sebou všech 100 úkolů.</string>
 </resources>

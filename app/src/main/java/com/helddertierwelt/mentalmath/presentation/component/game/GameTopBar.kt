@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.GameState
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -42,6 +43,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.red
 @Composable
 fun GameTopBar(
     gameState: GameState,
+    isProblemHidden: Boolean,
     onClose: () -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
@@ -80,7 +82,7 @@ fun GameTopBar(
             when (gameState.gameMode) {
 
                 GameMode.PROBLEMS -> {
-                    val totalTasks = gameState.modeLimit * 10
+                    val totalTasks = gameState.modeLimit * GameLimits.PROBLEMS_PER_LIMIT
                     val answeredTasks = gameState.totalAnswers
 
                     Text(
@@ -93,7 +95,7 @@ fun GameTopBar(
 
                 GameMode.TIMED -> {
                     CountdownDisplay(
-                        time = gameState.modeLimit.toLong() * 60000L,
+                        time = gameState.modeLimit * GameLimits.TIMED_MINUTES_PER_LIMIT * 60_000L,
                         activeTime = gameState.activeTime,
                     )
                 }
@@ -102,6 +104,13 @@ fun GameTopBar(
                     SurvivalDisplay(
                         timeLeft = gameState.survivalTimeLeft,
                         totalAnswers = gameState.totalAnswers,
+                        lives = gameState.lives,
+                    )
+                }
+
+                GameMode.MEMORY -> {
+                    MemoryDisplay(
+                        isProblemHidden = isProblemHidden,
                         lives = gameState.lives,
                     )
                 }

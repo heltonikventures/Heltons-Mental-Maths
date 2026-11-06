@@ -42,7 +42,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.red
 fun BackspaceButton(
     onClick: () -> Unit,
     onPress: () -> Unit,
-    isShowingSolution: Boolean,
+    isInputLocked: Boolean,
     inputDirectionMode: InputDirectionMode,
 ) {
     val dimens = MentalMathTheme.dimens
@@ -58,7 +58,7 @@ fun BackspaceButton(
 
     Button(
         onClick = onClick,
-        enabled = !isShowingSolution,
+        enabled = !isInputLocked,
         interactionSource = interactionSource,
         shape = CircleShape,
         modifier = Modifier.size(dimens.components.numPadKey),

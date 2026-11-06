@@ -3,8 +3,12 @@
     <string name="retry_one">1 nytt försök</string>
     <string name="retry_other">%s nya försök</string>
     <string name="retries">Nya försök per uppgift</string>
+    <string name="memory_time_per_digit">%s minnestid per siffra</string>
+    <string name="memory_time_tooltip">Minnestid per siffra</string>
     <string name="avg_time_per_problem">Tid per uppgift</string>
     <string name="status_incorrect_attempt">Fel (Försök %d)</string>
     <string name="training_completed_popup_title">Dags för en paus</string>
-    <string name="training_completed_popup_description">%d uppgifter klara! Nu har du förtjänat en paus!</string>
+    <string name="training_completed_popup_description">100 uppgifter klara! Nu har du förtjänat en paus!</string>
+    <string name="memory_completed_popup_title">Fotografiskt minne</string>
+    <string name="memory_completed_popup_description">En snabb blick räcker för dig! Du tog dig igenom alla 100 uppgifter.</string>
 </resources>

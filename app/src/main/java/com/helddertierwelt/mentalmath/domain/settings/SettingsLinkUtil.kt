@@ -21,6 +21,7 @@ package com.helddertierwelt.mentalmath.domain.settings
 import android.util.Base64
 import android.util.Log
 import com.helddertierwelt.mentalmath.domain.game.GameConfig
+import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import java.math.BigInteger
@@ -49,7 +50,8 @@ object SettingsLinkUtil {
                     GameMode.TIMED -> "0"
                     GameMode.PROBLEMS -> "1"
                     GameMode.SURVIVAL -> "2"
-                    GameMode.TRAINING -> "3"
+                    GameMode.MEMORY -> "3"
+                    GameMode.TRAINING -> "4"
                 }
             )
             add(config.modeLimit.toString())
@@ -96,7 +98,8 @@ object SettingsLinkUtil {
                 '0' -> GameMode.TIMED
                 '1' -> GameMode.PROBLEMS
                 '2' -> GameMode.SURVIVAL
-                '3' -> GameMode.TRAINING
+                '3' -> GameMode.MEMORY
+                '4' -> GameMode.TRAINING
                 else -> GameMode.PROBLEMS
             },
             modeLimit = bigIntString[1].digitToInt(),
@@ -124,11 +127,11 @@ object SettingsLinkUtil {
 
             val gameMode = bigIntString.take(1)
             Log.d("SettingsLinkUtil", "gameMode: $gameMode")
-            if (gameMode !in setOf("0", "1", "2")) return false
+            if (gameMode !in setOf("0", "1", "2", "3")) return false
 
             val modeLimit = bigIntString[1].digitToInt()
             Log.d("SettingsLinkUtil", "modeLimit: $modeLimit")
-            if (modeLimit !in 1..5) return false
+            if (modeLimit !in GameLimits.MODE_LIMIT_RANGE) return false
 
             val addStart = bigIntString[2].digitToInt()
             val addEnd = bigIntString[3].digitToInt()

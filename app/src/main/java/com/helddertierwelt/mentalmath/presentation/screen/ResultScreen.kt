@@ -70,6 +70,7 @@ import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
+import com.helddertierwelt.mentalmath.presentation.component.popup.MemoryCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.SurvivalCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.TrainingCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.result.DoneButton
@@ -285,6 +286,16 @@ fun ResultScreen(
         ResultViewModel.PopUp.SurvivalCompleted -> {
             LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
             SurvivalCompletedPopUp(
+                onDismissRequest = { resultViewModel.closePopUp(popUp) },
+                onConfirm = {
+                    resultViewModel.playFeedback(FeedbackType.TAP)
+                    resultViewModel.closePopUp(popUp)
+                }
+            )
+        }
+        ResultViewModel.PopUp.MemoryCompleted -> {
+            LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
+            MemoryCompletedPopUp(
                 onDismissRequest = { resultViewModel.closePopUp(popUp) },
                 onConfirm = {
                     resultViewModel.playFeedback(FeedbackType.TAP)
