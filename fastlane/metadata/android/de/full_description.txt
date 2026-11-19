@@ -25,7 +25,7 @@ Persönliches Scoreboard
 Deine 10 besten Scores werden für jede Kombination von Einstellungen separat angezeigt, sodass du deinen Fortschritt einfach verfolgen kannst. Dabei lassen sich die detaillierten Zusammenfassungen dieser Spiele jederzeit einsehen.
 
 Spielverlauf
-Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. Die Liste lässt sich nach Zeit oder numerisch sortieren, um bestimmte Spiele zu finden. Außerdem kannst du dir jederzeit die detaillierte Zusammenfassung von jedem Spiel anzeigen lassen.
+Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. Die Liste lässt sich nach Zeit oder Einstellungen sortieren und nach Modus und Operationen filtern. Tippe auf ein Spiel, um die Ergebnisse noch einmal im Detail anzusehen.
 
 Übungs-Erinnerungen
 Erhalte regelmäßige Erinnerungen für dein Kopfrechentraining. Die Benachrichtigungen werden am frühen Abend (nach 18 Uhr) gesendet und können täglich, alle drei Tage oder wöchentlich geplant werden.

@@ -44,7 +44,7 @@ After each game, view a detailed summary that includes your selected settings, y
 Your top 10 results are displayed separately for each combination of settings, allowing you to easily track your progress. You can also review detailed summaries of your top games at any time.
 
 #### Game History
-Explore the complete history of all your scored games. You can sort the list by time or numerically to find specific games. Anytime, you can revisit any match to view a detailed summary of its results.
+Explore the complete history of all your scored games. You can sort the list by time or settings and filter it by mode and operations. Tap any game to view its results again in full detail.
 
 #### Practice Reminders
 Set up periodic reminders to support regular mental math practice. Notifications are sent in the evening (around 6 p.m.) and can be scheduled daily, every three days, or weekly.
