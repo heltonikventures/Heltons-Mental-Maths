@@ -23,8 +23,8 @@ import com.helddertierwelt.mentalmath.R
 enum class GameMode(
     val icon: Int
 ) {
-    TIMED(R.drawable.hourglass_bottom_24dp),
     PROBLEMS(R.drawable.tag_24dp),
+    TIMED(R.drawable.hourglass_bottom_24dp),
     SURVIVAL(R.drawable.heart_24dp),
     MEMORY(R.drawable.psychology_24dp),
     TRAINING(R.drawable.school_24dp);

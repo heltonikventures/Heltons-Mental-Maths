@@ -43,7 +43,7 @@ import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.memoryTimeText
 import com.helddertierwelt.mentalmath.domain.game.retriesText
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
-import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatAccuracy
+import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatPercentage
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatRange
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -57,29 +57,27 @@ fun HistoryEntriesCard(
 ) {
     val dimens = MentalMathTheme.dimens
     fun sortGameRecords(records: List<GameRecord>, ascending: Boolean): List<GameRecord> {
-        return records.sortedWith { record1, record2 ->
-            compareValuesBy(
-                record1, record2,
-                GameRecord::gameMode,
-                GameRecord::modeLimit,
-                GameRecord::additionRangeStart,
-                GameRecord::additionRangeEnd,
-                GameRecord::subtractionRangeStart,
-                GameRecord::subtractionRangeEnd,
-                GameRecord::multiplicationRangeStart,
-                GameRecord::multiplicationRangeEnd,
-                GameRecord::divisionRangeStart,
-                GameRecord::divisionRangeEnd,
-                GameRecord::activeScore
-            )
-        }.let { if (ascending) it else it.asReversed() }
+        val descending = records.sortedWith(
+            compareBy<GameRecord> { it.gameMode }
+                .thenByDescending { it.modeLimit }
+                .thenByDescending { it.additionRangeEnd }
+                .thenByDescending { it.additionRangeStart }
+                .thenByDescending { it.subtractionRangeEnd }
+                .thenByDescending { it.subtractionRangeStart }
+                .thenByDescending { it.multiplicationRangeEnd }
+                .thenByDescending { it.multiplicationRangeStart }
+                .thenByDescending { it.divisionRangeEnd }
+                .thenByDescending { it.divisionRangeStart }
+                .thenByDescending { it.activeScore }
+        )
+        return if (ascending) descending.asReversed() else descending
     }
 
     val gameRecordsForHistory = when (currentSortMode) {
         SortMode.TIME_DESCENDING -> gameRecords
         SortMode.TIME_ASCENDING -> gameRecords.asReversed()
-        SortMode.ALPHA_DESCENDING -> sortGameRecords(gameRecords, ascending = false)
-        SortMode.ALPHA_ASCENDING -> sortGameRecords(gameRecords, ascending = true)
+        SortMode.SETTINGS_DESCENDING -> sortGameRecords(gameRecords, ascending = false)
+        SortMode.SETTINGS_ASCENDING -> sortGameRecords(gameRecords, ascending = true)
     }
     Card(
         shape = RoundedCornerShape(bottomStart = dimens.components.cardCornerRadius, bottomEnd = dimens.components.cardCornerRadius),
@@ -120,7 +118,7 @@ fun HistoryEntriesCard(
                         formatRange(game.rangeOf(Operation.DIVISION))
                     )
                     val scoreString = if (game.gameMode == GameMode.TRAINING) {
-                        formatAccuracy(game.correctAnswers, game.totalAnswers)
+                        formatPercentage(game.activeScore)
                     } else {
                         formatScore(game.activeScore)
                     }

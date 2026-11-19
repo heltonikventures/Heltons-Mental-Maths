@@ -19,5 +19,5 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.component.history
 
 enum class SortMode {
-    TIME_ASCENDING, TIME_DESCENDING, ALPHA_ASCENDING, ALPHA_DESCENDING
+    TIME_ASCENDING, TIME_DESCENDING, SETTINGS_ASCENDING, SETTINGS_DESCENDING
 }

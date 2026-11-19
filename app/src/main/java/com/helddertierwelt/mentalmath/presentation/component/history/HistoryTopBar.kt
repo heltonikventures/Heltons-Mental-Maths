@@ -52,10 +52,10 @@ fun HistoryTopBar(
     val modeIconPairs = listOf(
         R.drawable.calendar_clock_24dp to R.drawable.arrow_downward_24dp,
         R.drawable.calendar_clock_24dp to R.drawable.arrow_upward_24dp,
-        R.drawable.sort_by_alpha_24dp to R.drawable.arrow_downward_24dp,
-        R.drawable.sort_by_alpha_24dp to R.drawable.arrow_upward_24dp,
+        R.drawable.tune_24dp to R.drawable.arrow_downward_24dp,
+        R.drawable.tune_24dp to R.drawable.arrow_upward_24dp,
     )
-    val modes = listOf(SortMode.TIME_DESCENDING, SortMode.TIME_ASCENDING, SortMode.ALPHA_DESCENDING, SortMode.ALPHA_ASCENDING)
+    val modes = listOf(SortMode.TIME_DESCENDING, SortMode.TIME_ASCENDING, SortMode.SETTINGS_DESCENDING, SortMode.SETTINGS_ASCENDING)
     val currentIndex = modes.indexOf(currentSortMode).coerceAtLeast(0)
 
     TopAppBar(
