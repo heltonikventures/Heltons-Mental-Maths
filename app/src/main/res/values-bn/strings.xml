@@ -84,6 +84,7 @@
     <string name="done">সম্পন্ন করুন</string>
     <!-- History Screen -->
     <string name="no_games">স্কোর সহ কোনো গেম নেই</string>
+    <string name="no_matching_games">স্কোর সহ মিলে যাওয়া কোনো গেম নেই</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">নোটিফিকেশন বন্ধ আছে</string>
     <string name="notification_popup_description">রিমাইন্ডার সেট করতে আপনার সিস্টেম সেটিংসে নোটিফিকেশন চালু করুন।\n\nবিঃদ্রঃ: ব্যাটারি অপ্টিমাইজেশন সেটিংস নোটিফিকেশন ব্লক করতে পারে।</string>

@@ -54,6 +54,8 @@ fun HistoryEntriesCard(
     onClick: (Int) -> Unit,
     isEnabled: Boolean = true,
     currentSortMode: SortMode,
+    modeFilter: GameMode?,
+    operationFilter: Set<Operation>,
 ) {
     val dimens = MentalMathTheme.dimens
     fun sortGameRecords(records: List<GameRecord>, ascending: Boolean): List<GameRecord> {
@@ -73,11 +75,18 @@ fun HistoryEntriesCard(
         return if (ascending) descending.asReversed() else descending
     }
 
+    val filteredGameRecords = gameRecords.filter { game ->
+        val activeOperations = Operation.entries.filter { game.rangeOf(it) != null }.toSet()
+        val modeMatches = modeFilter == null || game.gameMode == modeFilter
+        val operationsMatch = operationFilter.isEmpty() || activeOperations == operationFilter
+        modeMatches && operationsMatch
+    }
+
     val gameRecordsForHistory = when (currentSortMode) {
-        SortMode.TIME_DESCENDING -> gameRecords
-        SortMode.TIME_ASCENDING -> gameRecords.asReversed()
-        SortMode.SETTINGS_DESCENDING -> sortGameRecords(gameRecords, ascending = false)
-        SortMode.SETTINGS_ASCENDING -> sortGameRecords(gameRecords, ascending = true)
+        SortMode.TIME_DESCENDING -> filteredGameRecords
+        SortMode.TIME_ASCENDING -> filteredGameRecords.asReversed()
+        SortMode.SETTINGS_DESCENDING -> sortGameRecords(filteredGameRecords, ascending = false)
+        SortMode.SETTINGS_ASCENDING -> sortGameRecords(filteredGameRecords, ascending = true)
     }
     Card(
         shape = RoundedCornerShape(bottomStart = dimens.components.cardCornerRadius, bottomEnd = dimens.components.cardCornerRadius),
@@ -88,14 +97,15 @@ fun HistoryEntriesCard(
         )
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (gameRecords.isEmpty()) {
+            if (gameRecordsForHistory.isEmpty()) {
+                val emptyTextId = if (gameRecords.isEmpty()) R.string.no_games else R.string.no_matching_games
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.no_games),
+                        text = stringResource(emptyTextId),
                         fontSize = dimens.fonts.historyEntry,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.weight(1f),

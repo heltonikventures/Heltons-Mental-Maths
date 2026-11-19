@@ -84,6 +84,7 @@
     <string name="done">Fatto</string>
     <!-- History Screen -->
     <string name="no_games">Non ci sono partite con un punteggio</string>
+    <string name="no_matching_games">Nessuna partita corrispondente con punteggio</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Le notifiche sono disattivate</string>
     <string name="notification_popup_description">Attiva le notifiche nelle impostazioni di sistema per impostare i promemoria.\n\nNota: le impostazioni di ottimizzazione della batteria potrebbero comunque bloccarle.</string>

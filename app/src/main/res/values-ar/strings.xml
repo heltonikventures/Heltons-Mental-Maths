@@ -83,7 +83,8 @@
     <string name="no_problems">لم تُحَلّ أية مسائل</string>
     <string name="done">تم</string>
     <!-- History Screen -->
-    <string name="no_games">لا توجد لعبات ذات علامة</string>
+    <string name="no_games">لا توجد ألعاب ذات علامة</string>
+    <string name="no_matching_games">لا توجد ألعاب مطابقة ذات علامة</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">الإشعارات معطلة</string>
     <string name="notification_popup_description">يرجى تفعيل الإشعارات في إعدادات النظام لضبط التذكيرات.\n\nملاحظة: قد تمنع إعدادات تحسين البطارية وصول الإشعارات.</string>

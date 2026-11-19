@@ -84,6 +84,7 @@
     <string name="done">Kész</string>
     <!-- History Screen -->
     <string name="no_games">Nincs pontszámmal rendelkező játék</string>
+    <string name="no_matching_games">Nincs egyező, pontszámmal rendelkező játék</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Az értesítések ki vannak kapcsolva</string>
     <string name="notification_popup_description">Az emlékeztetők beállításához engedélyezd az értesítéseket a rendszerbeállításokban.\n\nMegjegyzés: Az akkumulátor-optimalizálás továbbra is blokkolhatja az értesítéseket.</string>

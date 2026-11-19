@@ -24,7 +24,7 @@ import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
-import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
+import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,7 +40,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 class ResultViewModel @Inject constructor(
     private val gameRecordRepository: GameRecordRepository,
-    private val feedbackController: FeedbackController,
+    private val feedbackPlayer: FeedbackPlayer,
     ) : ViewModel() {
 
     private val _showLoadedGameRecord = MutableStateFlow(false)
@@ -127,7 +127,7 @@ class ResultViewModel @Inject constructor(
     }
 
     fun playFeedback(feedbackType: FeedbackType) {
-        feedbackController.play(feedbackType)
+        feedbackPlayer.play(feedbackType)
     }
 
     fun playResultFeedback() {

@@ -84,6 +84,7 @@
     <string name="done">Feito</string>
     <!-- History Screen -->
     <string name="no_games">Não há jogos com pontuação</string>
+    <string name="no_matching_games">Não há jogos correspondentes com pontuação</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Notificações estão desativadas</string>
     <string name="notification_popup_description">Por favor, ative as notificações nas configurações do sistema para definir lembretes.\n\nObservação: as configurações de otimização da bateria ainda podem bloquear notificações.</string>

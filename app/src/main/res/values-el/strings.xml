@@ -84,6 +84,7 @@
     <string name="done">Ολοκλήρωση</string>
     <!-- History Screen -->
     <string name="no_games">Δεν υπάρχουν παρτίδες με βαθμολογία</string>
+    <string name="no_matching_games">Δεν υπάρχουν αντίστοιχες παρτίδες με βαθμολογία</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Οι ειδοποιήσεις είναι απενεργοποιημένες</string>
     <string name="notification_popup_description">Ενεργοποιήστε τις ειδοποιήσεις στις ρυθμίσεις του συστήματός σας για να ορίσετε υπενθυμίσεις.\n\nΣημείωση: Οι ρυθμίσεις βελτιστοποίησης μπαταρίας της συσκευής ενδέχεται να εξακολουθούν να αποκλείουν τις ειδοποιήσεις.</string>

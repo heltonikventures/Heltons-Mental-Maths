@@ -19,7 +19,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
+import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,7 +29,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
-    private val feedbackController: FeedbackController,
+    private val feedbackPlayer: FeedbackPlayer,
     ) : ViewModel() {
     sealed interface PopUp {
         data class DeepLink(val linkGame: LinkGame) : PopUp
@@ -52,6 +52,6 @@ class MainActivityViewModel @Inject constructor(
     }
 
     fun playFeedback(feedbackType: FeedbackType) {
-        feedbackController.play(feedbackType)
+        feedbackPlayer.play(feedbackType)
     }
 }

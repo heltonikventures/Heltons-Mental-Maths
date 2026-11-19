@@ -84,6 +84,7 @@
     <string name="done">Gotovo</string>
     <!-- History Screen -->
     <string name="no_games">Nema igara s osvojenim bodovima</string>
+    <string name="no_matching_games">Nema odgovarajućih igara s osvojenim bodovima</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Obavijesti su onemogućene</string>
     <string name="notification_popup_description">Omogućite obavijesti u postavkama sustava kako biste postavili podsjetnike.\n\nNapomena: Postavke optimizacije baterije i dalje mogu blokirati obavijesti.</string>

@@ -139,6 +139,7 @@ Thank you for contributing!
 
     <!-- History Screen -->
     <string name="no_games">There are no games with a score</string>
+    <string name="no_matching_games">No matching games with a score</string>
 
     <!-- Pop-ups -->
     <string name="notification_popup_title">Notifications are disabled</string>

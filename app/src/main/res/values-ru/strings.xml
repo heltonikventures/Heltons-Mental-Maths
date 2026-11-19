@@ -84,6 +84,7 @@
     <string name="done">OK</string>
     <!-- History Screen -->
     <string name="no_games">Пока нет сыгранных игр с результатами</string>
+    <string name="no_matching_games">Нет подходящих игр с результатами</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Уведомления отключены</string>
     <string name="notification_popup_description">Пожалуйста, включите уведомления в настройках, чтобы получать напоминания.\n\nПримечание: оптимизация батареи всё равно может блокировать уведомления.</string>

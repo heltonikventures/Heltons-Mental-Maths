@@ -33,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 import com.helddertierwelt.mentalmath.presentation.theme.green
@@ -41,8 +43,15 @@ import com.helddertierwelt.mentalmath.presentation.theme.yellow
 
 @Composable
 fun HistoryHeadCard(
+    modeFilter: GameMode?,
+    operationFilter: Set<Operation>,
+    onModeClick: () -> Unit,
+    onOperationClick: (Operation) -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
+    val isOperationFilterActive = operationFilter.isNotEmpty()
+    val greyedOut = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f)
+
     Card(
         shape = RoundedCornerShape(topStart = dimens.components.cardCornerRadius, topEnd = dimens.components.cardCornerRadius),
         modifier = Modifier.fillMaxWidth(),
@@ -54,43 +63,45 @@ fun HistoryHeadCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp, 16.dp),
+                .padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Icon(
-                painter = painterResource(R.drawable.tune_24dp),
-                contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
-                tint = MaterialTheme.colorScheme.onPrimary
+            FilterIcon(
+                iconId = modeFilter?.icon ?: R.drawable.tune_24dp,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                isMarked = modeFilter != null,
+                onClick = onModeClick
             )
-            Icon(
-                painter = painterResource(R.drawable.addition_24dp),
-                contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
-                tint = green
+            FilterIcon(
+                iconId = R.drawable.addition_24dp,
+                tint = if (!isOperationFilterActive || Operation.ADDITION in operationFilter) green else greyedOut,
+                isMarked = Operation.ADDITION in operationFilter,
+                onClick = { onOperationClick(Operation.ADDITION) }
             )
-            Icon(
-                painter = painterResource(R.drawable.subtraction_24dp),
-                contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
-                tint = red
+            FilterIcon(
+                iconId = R.drawable.subtraction_24dp,
+                tint = if (!isOperationFilterActive || Operation.SUBTRACTION in operationFilter) red else greyedOut,
+                isMarked = Operation.SUBTRACTION in operationFilter,
+                onClick = { onOperationClick(Operation.SUBTRACTION) }
             )
-            Icon(
-                painter = painterResource(R.drawable.multiplication_24dp),
-                contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
-                tint = yellow
+            FilterIcon(
+                iconId = R.drawable.multiplication_24dp,
+                tint = if (!isOperationFilterActive || Operation.MULTIPLICATION in operationFilter) yellow else greyedOut,
+                isMarked = Operation.MULTIPLICATION in operationFilter,
+                onClick = { onOperationClick(Operation.MULTIPLICATION) }
             )
-            Icon(
-                painter = painterResource(R.drawable.division_24dp),
-                contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
-                tint = blue
+            FilterIcon(
+                iconId = R.drawable.division_24dp,
+                tint = if (!isOperationFilterActive || Operation.DIVISION in operationFilter) blue else greyedOut,
+                isMarked = Operation.DIVISION in operationFilter,
+                onClick = { onOperationClick(Operation.DIVISION) }
             )
             Icon(
                 painter = painterResource(R.drawable.star_24dp),
                 contentDescription = "modeIcon",
-                modifier = Modifier.size(dimens.icons.cardHeader),
+                modifier = Modifier
+                    .padding(6.dp)
+                    .size(dimens.icons.cardHeader),
                 tint = yellow
             )
         }

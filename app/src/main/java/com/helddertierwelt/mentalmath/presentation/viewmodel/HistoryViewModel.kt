@@ -22,8 +22,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
-import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
+import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.history.SortMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +37,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
     private val gameRecordRepository: GameRecordRepository,
-    private val feedbackController: FeedbackController,
+    private val feedbackPlayer: FeedbackPlayer,
     ) : ViewModel() {
 
     private val _allGames = MutableStateFlow<List<GameRecord>>(emptyList())
@@ -46,6 +48,12 @@ class HistoryViewModel @Inject constructor(
 
     private val _sortMode = MutableStateFlow(SortMode.TIME_DESCENDING)
     val sortMode = _sortMode.asStateFlow()
+
+    private val _modeFilter = MutableStateFlow<GameMode?>(null)
+    val modeFilter = _modeFilter.asStateFlow()
+
+    private val _operationFilter = MutableStateFlow<Set<Operation>>(emptySet())
+    val operationFilter = _operationFilter.asStateFlow()
 
     fun loadAllGames() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -58,17 +66,47 @@ class HistoryViewModel @Inject constructor(
         _sortMode.value = sortMode
     }
 
+    fun setModeFilter(modeFilter: GameMode?) {
+        _modeFilter.value = modeFilter
+    }
+
+    fun setOperationFilter(operationFilter: Set<Operation>) {
+        _operationFilter.value = operationFilter
+    }
+
+    fun selectNextModeFilter() {
+        val currentMode = _modeFilter.value
+        setModeFilter(
+            when (currentMode) {
+                null -> GameMode.PROBLEMS
+                GameMode.TRAINING -> null
+                else -> currentMode.next()
+            }
+        )
+    }
+
+    fun toggleOperationFilter(operation: Operation) {
+        val currentOperations = _operationFilter.value
+        if (operation in currentOperations) {
+            setOperationFilter(currentOperations - operation)
+        } else {
+            setOperationFilter(currentOperations + operation)
+        }
+    }
+
     fun setIsEntryClicked(isEntryClicked: Boolean) {
         _isEntryClicked.value = isEntryClicked
     }
 
     fun resetHistory() {
         setSortMode(SortMode.TIME_DESCENDING)
+        setModeFilter(null)
+        setOperationFilter(emptySet())
         setIsEntryClicked(false)
         loadAllGames()
     }
 
     fun playFeedback(feedbackType: FeedbackType) {
-        feedbackController.play(feedbackType)
+        feedbackPlayer.play(feedbackType)
     }
 }

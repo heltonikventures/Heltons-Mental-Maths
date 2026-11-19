@@ -84,6 +84,7 @@
     <string name="done">Gotovo</string>
     <!-- History Screen -->
     <string name="no_games">Nema igara sa rezultatom</string>
+    <string name="no_matching_games">Nema odgovarajućih igara sa rezultatom</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Obaveštenja su onemogućena</string>
     <string name="notification_popup_description">Omogućite obaveštenja u sistemskim podešavanjima da biste postavili podsetnike.\n\nNapomena: Podešavanja optimizacije baterije i dalje mogu blokirati obaveštenja.</string>

@@ -84,6 +84,7 @@
     <string name="done">Bitti</string>
     <!-- History Screen -->
     <string name="no_games">Puanı olan oyun yok</string>
+    <string name="no_matching_games">Puanı olan eşleşen oyun yok</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Bildirimler kapalı</string>
     <string name="notification_popup_description">Hatırlatıcı kurmak için sistem ayarlarından bildirimleri açın.\n\nNot: Pil tasarrufu ayarları bildirimleri yine de engelleyebilir.</string>

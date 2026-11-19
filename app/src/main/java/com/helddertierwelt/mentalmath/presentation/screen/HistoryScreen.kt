@@ -67,6 +67,8 @@ fun HistoryScreen(
     val allGames = historyViewModel.allGames.collectAsState().value
     val currentSortMode = historyViewModel.sortMode.collectAsState().value
     val isEntryClicked = historyViewModel.isEntryClicked.collectAsState().value
+    val modeFilter = historyViewModel.modeFilter.collectAsState().value
+    val operationFilter = historyViewModel.operationFilter.collectAsState().value
 
     fun navigateBack() {
         navController.navigate("settings") {
@@ -102,7 +104,22 @@ fun HistoryScreen(
                         .fillMaxSize()
                         .padding(24.dp),
                 ) {
-                    HistoryHeadCard()
+                    HistoryHeadCard(
+                        modeFilter = modeFilter,
+                        operationFilter = operationFilter,
+                        onModeClick = {
+                            historyViewModel.playFeedback(FeedbackType.TAP)
+                            historyViewModel.selectNextModeFilter()
+                        },
+                        onOperationClick = { operation ->
+                            if (operation in operationFilter) {
+                                historyViewModel.playFeedback(FeedbackType.DISABLE)
+                            } else {
+                                historyViewModel.playFeedback(FeedbackType.ENABLE)
+                            }
+                            historyViewModel.toggleOperationFilter(operation)
+                        }
+                    )
                     Spacer(modifier = Modifier.height(2.dp))
                     Column(
                         verticalArrangement = Arrangement.Top,
@@ -115,6 +132,8 @@ fun HistoryScreen(
                         HistoryEntriesCard(
                             gameRecords = allGames,
                             currentSortMode = currentSortMode,
+                            modeFilter = modeFilter,
+                            operationFilter = operationFilter,
                             isEnabled = !isEntryClicked,
                             onClick = { gameRecordId ->
                                 historyViewModel.playFeedback(FeedbackType.TAP)

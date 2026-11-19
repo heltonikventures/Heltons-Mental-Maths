@@ -84,6 +84,7 @@
     <string name="done">OK</string>
     <!-- History Screen -->
     <string name="no_games">Noch keine Spiele mit Punktestand</string>
+    <string name="no_matching_games">Keine passenden Spiele mit Punktestand</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Benachrichtigungen sind deaktiviert</string>
     <string name="notification_popup_description">Bitte aktiviere Benachrichtigungen in den Einstellungen, um Erinnerungen erhalten zu können.\n\nHinweis: Akku-Optimierungen können Benachrichtigungen trotzdem blockieren.</string>

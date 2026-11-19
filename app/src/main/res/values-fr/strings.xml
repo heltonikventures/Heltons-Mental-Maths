@@ -84,6 +84,7 @@
     <string name="done">Retour</string>
     <!-- History Screen -->
     <string name="no_games">Aucune partie avec un score</string>
+    <string name="no_matching_games">Aucune partie correspondante avec un score</string>
     <!-- Pop-ups -->
     <string name="notification_popup_title">Notifications désactivées</string>
     <string name="notification_popup_description">Les rappels utilisent des notifications : vous devez autoriser les notifications dans les paramètres avant d’activer les rappels.\n\nNote : Les paramètres d’optimisation de la batterie pourraient bloquer les notifications.</string>
