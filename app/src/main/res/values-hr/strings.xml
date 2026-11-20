@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Vrijeme po zadatku</string>
     <string name="score">Bodovi</string>
     <string name="problem">Zadatak</string>
+    <string name="problems">Zadataka</string>
     <string name="status">Status</string>
     <string name="status_correct">Točno</string>
     <string name="status_incorrect">Netočno</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Vrijeme isteklo</string>
     <string name="no_problems">Nema riješenih zadataka</string>
     <string name="done">Gotovo</string>
+    <string name="donation_hint">Besplatno i bez reklama.</string>
     <!-- History Screen -->
     <string name="no_games">Nema igara s osvojenim bodovima</string>
     <string name="no_matching_games">Nema odgovarajućih igara s osvojenim bodovima</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 zadataka gotovo! Vrijeme je za zasluženu pauzu!</string>
     <string name="memory_completed_popup_title">Fotografsko pamćenje</string>
     <string name="memory_completed_popup_description">Dovoljan ti je jedan brzi pogled! Prošao si svih 100 zadataka.</string>
+    <string name="donation_popup_title">Hvala na igranju!</string>
+    <string name="donation_popup_description">Mental Math je besplatan, bez reklama, otvorenog koda i ne prikuplja nikakve podatke.\n\nAko ti se aplikacija sviđa, možeš podržati projekt donacijom.</string>
+    <string name="not_now">Ne sada</string>
     <string name="cancel">Odustani</string>
     <string name="ok">U redu</string>
     <!-- Result pop-up messages -->

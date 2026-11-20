@@ -120,7 +120,8 @@ fun ProblemsCard(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            DonationRow()
+            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }

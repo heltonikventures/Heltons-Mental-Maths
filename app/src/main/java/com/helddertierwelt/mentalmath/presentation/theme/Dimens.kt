@@ -71,6 +71,7 @@ data class Dimens(
                     problemStatus = dp(0.032f),
                     cardHeader = dp(0.038f),
                     scoreHeader = dp(0.08f),
+                    donationHint = dp(0.022f),
                 ),
                 components = ComponentSizes(
                     button = dp(0.09f),
@@ -125,6 +126,7 @@ data class IconSizes(
     val problemStatus: Dp,
     val cardHeader: Dp,
     val scoreHeader: Dp,
+    val donationHint: Dp,
 )
 
 @Immutable

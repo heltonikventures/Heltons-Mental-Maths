@@ -20,4 +20,8 @@
     <string name="training_completed_popup_description">100 завдань виконано! Час заслужено відпочити!</string>
     <string name="memory_completed_popup_title">Фотографічна пам’ять</string>
     <string name="memory_completed_popup_description">Тобі вистачає одного погляду! Усі 100 завдань позаду.</string>
+    <string name="donation_popup_title">Дякуємо за гру!</string>
+    <string name="donation_popup_description">Mental Math — безкоштовний застосунок без реклами та з відкритим кодом. Він не збирає жодних даних.\n\nЯкщо тобі подобається застосунок, ти можеш підтримати проєкт пожертвою.</string>
+    <string name="not_now">Не зараз</string>
+    <string name="donation_hint">Безкоштовно й без реклами.</string>
 </resources>

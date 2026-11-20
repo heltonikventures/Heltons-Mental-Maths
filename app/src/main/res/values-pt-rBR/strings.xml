@@ -44,7 +44,7 @@
     <string name="no_mail">Nenhum app disponível para enviar emails.</string>
     <string name="game_settings">Configurações do Jogo</string>
     <string name="app_settings">Configurações do App</string>
-    <string name="support">Suporte</string>
+    <string name="support">Apoiar</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
     <!-- Game Screen -->
@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Tempo Gasto por Problema</string>
     <string name="score">Pontuação</string>
     <string name="problem">Problema</string>
+    <string name="problems">Problemas</string>
     <string name="status">Status</string>
     <string name="status_correct">Correto</string>
     <string name="status_incorrect">Incorreto</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Tempo limite</string>
     <string name="no_problems">Nenhum problema resolvido</string>
     <string name="done">Feito</string>
+    <string name="donation_hint">Grátis e sem anúncios.</string>
     <!-- History Screen -->
     <string name="no_games">Não há jogos com pontuação</string>
     <string name="no_matching_games">Não há jogos correspondentes com pontuação</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 problemas concluídos! Agora você merece uma pausa!</string>
     <string name="memory_completed_popup_title">Memória fotográfica</string>
     <string name="memory_completed_popup_description">Uma olhada rápida já basta! Você chegou ao fim dos 100 problemas.</string>
+    <string name="donation_popup_title">Obrigado por jogar!</string>
+    <string name="donation_popup_description">O Mental Math é gratuito, sem anúncios, de código aberto e não coleta nenhum dado.\n\nSe você curte o app, pode apoiar o projeto com uma doação.</string>
+    <string name="not_now">Agora não</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Ok</string>
     <!-- Result pop-up messages -->

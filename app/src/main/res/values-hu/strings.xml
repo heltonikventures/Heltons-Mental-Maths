@@ -44,7 +44,7 @@
     <string name="no_mail">Nincs elérhető alkalmazás e-mailek küldéséhez.</string>
     <string name="game_settings">Játékbeállítások</string>
     <string name="app_settings">Alkalmazásbeállítások</string>
-    <string name="support">Támogatás</string>
+    <string name="support">Támogass</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
     <!-- Game Screen -->
@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Idő feladatonként</string>
     <string name="score">Pontszám</string>
     <string name="problem">Feladat</string>
+    <string name="problems">Feladat</string>
     <string name="status">Állapot</string>
     <string name="status_correct">Helyes</string>
     <string name="status_incorrect">Helytelen</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Lejárt az idő</string>
     <string name="no_problems">Nincs megoldott feladat</string>
     <string name="done">Kész</string>
+    <string name="donation_hint">Ingyenes és reklámmentes.</string>
     <!-- History Screen -->
     <string name="no_games">Nincs pontszámmal rendelkező játék</string>
     <string name="no_matching_games">Nincs egyező, pontszámmal rendelkező játék</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 feladat kész! Most már megérdemelsz egy kis szünetet!</string>
     <string name="memory_completed_popup_title">Fotografikus memória</string>
     <string name="memory_completed_popup_description">Neked egy gyors pillantás is elég! Végigcsináltad mind a 100 feladatot.</string>
+    <string name="donation_popup_title">Köszi, hogy játszol!</string>
+    <string name="donation_popup_description">A Mental Math ingyenes, reklámmentes, nyílt forráskódú, és semmilyen adatot nem gyűjt.\n\nHa tetszik az alkalmazás, egy adománnyal támogathatod a projektet.</string>
+    <string name="not_now">Most nem</string>
     <string name="cancel">Mégse</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

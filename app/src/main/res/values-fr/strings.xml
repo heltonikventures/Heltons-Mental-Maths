@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Temps par problème</string>
     <string name="score">Score</string>
     <string name="problem">Problème</string>
+    <string name="problems">Problèmes</string>
     <string name="status">Statut</string>
     <string name="status_correct">Correct</string>
     <string name="status_incorrect">Incorrect</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Délai dépassé</string>
     <string name="no_problems">Aucun problème résolu</string>
     <string name="done">Retour</string>
+    <string name="donation_hint">Gratuit et sans pub.</string>
     <!-- History Screen -->
     <string name="no_games">Aucune partie avec un score</string>
     <string name="no_matching_games">Aucune partie correspondante avec un score</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 problèmes terminés ! Tu as bien mérité une pause !</string>
     <string name="memory_completed_popup_title">Mémoire photographique</string>
     <string name="memory_completed_popup_description">Un coup d’œil te suffit ! Les 100 problèmes sont derrière toi.</string>
+    <string name="donation_popup_title">Merci d’avoir joué !</string>
+    <string name="donation_popup_description">Mental Math est gratuit, sans pub, open source et ne collecte aucune donnée.\n\nSi l’app te plaît, tu peux soutenir le projet avec un don.</string>
+    <string name="not_now">Pas maintenant</string>
     <string name="cancel">Abandonner</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

@@ -11,4 +11,8 @@
     <string name="training_completed_popup_description">¡100 problemas terminados! ¡Ahora te mereces un descanso!</string>
     <string name="memory_completed_popup_title">Memoria fotográfica</string>
     <string name="memory_completed_popup_description">¡Te basta con un vistazo! Superaste los 100 problemas.</string>
+    <string name="donation_popup_title">¡Gracias por jugar!</string>
+    <string name="donation_popup_description">Mental Math es gratis, sin anuncios, de código abierto y no recopila ningún dato.\n\nSi te gusta la app, puedes apoyar el proyecto con una donación.</string>
+    <string name="not_now">Ahora no</string>
+    <string name="donation_hint">Gratis y sin anuncios.</string>
 </resources>

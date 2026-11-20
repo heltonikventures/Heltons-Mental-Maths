@@ -44,7 +44,7 @@
     <string name="no_mail">E-posta gönderecek bir uygulama yok.</string>
     <string name="game_settings">Oyun Ayarları</string>
     <string name="app_settings">Uygulama Ayarları</string>
-    <string name="support">Destek</string>
+    <string name="support">Destek ol</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">İlk 10</string>
     <!-- Game Screen -->
@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Soru Başına Süre</string>
     <string name="score">Puan</string>
     <string name="problem">Soru</string>
+    <string name="problems">Soru</string>
     <string name="status">Durum</string>
     <string name="status_correct">Doğru</string>
     <string name="status_incorrect">Yanlış</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Süre doldu</string>
     <string name="no_problems">Çözülen soru yok</string>
     <string name="done">Bitti</string>
+    <string name="donation_hint">Ücretsiz ve reklamsız.</string>
     <!-- History Screen -->
     <string name="no_games">Puanı olan oyun yok</string>
     <string name="no_matching_games">Puanı olan eşleşen oyun yok</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 soru tamamlandı! Artık bir molayı hak ettin!</string>
     <string name="memory_completed_popup_title">Fotografik hafıza</string>
     <string name="memory_completed_popup_description">Tek bir bakış sana yetiyor! 100 sorunun hepsini geride bıraktın.</string>
+    <string name="donation_popup_title">Oynadığın için teşekkürler!</string>
+    <string name="donation_popup_description">Mental Math ücretsiz, reklamsız ve açık kaynaklıdır. Hiçbir veri toplamaz.\n\nUygulamayı beğendiysen projeyi bir bağışla destekleyebilirsin.</string>
+    <string name="not_now">Şimdi değil</string>
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
     <!-- Result pop-up messages -->

@@ -134,6 +134,9 @@ interface GameRecordDao {
     @Query("SELECT * FROM game_records WHERE activeScore > 0 ORDER BY id DESC")
     suspend fun findAll(): List<GameRecord>
 
+    @Query("SELECT COUNT(*) FROM game_records WHERE totalAnswers > 0")
+    suspend fun countCompletedGames(): Int
+
     @Query(
         """UPDATE game_records SET 
         totalAnswers = 0,

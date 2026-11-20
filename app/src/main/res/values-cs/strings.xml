@@ -40,7 +40,7 @@
     <string name="no_share">Nenalezena žádná aplikace pro otevření tohoto obsahu.</string>
     <string name="game_settings">Nastavení hry</string>
     <string name="app_settings">Nastavení aplikace</string>
-    <string name="support">Podpora</string>
+    <string name="support">Podpořit</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
     <!-- Game Screen -->
@@ -66,4 +66,8 @@
     <string name="training_completed_popup_description">100 úkolů hotovo! Teď si zasloužíš přestávku!</string>
     <string name="memory_completed_popup_title">Fotografická paměť</string>
     <string name="memory_completed_popup_description">Stačí ti jeden rychlý pohled! Máš za sebou všech 100 úkolů.</string>
+    <string name="donation_popup_title">Díky za hraní!</string>
+    <string name="donation_popup_description">Mental Math je zdarma, bez reklam, open source a nesbírá žádná data.\n\nPokud tě aplikace baví, můžeš projekt podpořit darem.</string>
+    <string name="not_now">Teď ne</string>
+    <string name="donation_hint">Zdarma a bez reklam.</string>
 </resources>

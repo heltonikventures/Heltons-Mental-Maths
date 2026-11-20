@@ -44,7 +44,7 @@
     <string name="no_mail">Δεν υπάρχει διαθέσιμη εφαρμογή για την αποστολή emails.</string>
     <string name="game_settings">Ρυθμίσεις παιχνιδιού</string>
     <string name="app_settings">Ρυθμίσεις εφαρμογής</string>
-    <string name="support">Υποστήριξη</string>
+    <string name="support">Στήριξε</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
     <!-- Game Screen -->
@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">Χρόνος ανά άσκηση</string>
     <string name="score">Βαθμολογία</string>
     <string name="problem">Άσκηση</string>
+    <string name="problems">Ασκήσεις</string>
     <string name="status">Κατάσταση</string>
     <string name="status_correct">Σωστό</string>
     <string name="status_incorrect">Λάθος</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">Ο χρόνος έληξε</string>
     <string name="no_problems">Δεν λύθηκαν ασκήσεις</string>
     <string name="done">Ολοκλήρωση</string>
+    <string name="donation_hint">Δωρεάν και χωρίς διαφημίσεις.</string>
     <!-- History Screen -->
     <string name="no_games">Δεν υπάρχουν παρτίδες με βαθμολογία</string>
     <string name="no_matching_games">Δεν υπάρχουν αντίστοιχες παρτίδες με βαθμολογία</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">100 ασκήσεις ολοκληρώθηκαν! Τώρα αξίζεις ένα διάλειμμα!</string>
     <string name="memory_completed_popup_title">Φωτογραφική μνήμη</string>
     <string name="memory_completed_popup_description">Σου αρκεί μια γρήγορη ματιά! Τα κατάφερες και στις 100 ασκήσεις.</string>
+    <string name="donation_popup_title">Ευχαριστούμε που παίζεις!</string>
+    <string name="donation_popup_description">Το Mental Math είναι δωρεάν, χωρίς διαφημίσεις, ανοιχτού κώδικα και δεν συλλέγει κανένα δεδομένο.\n\nΑν σου αρέσει η εφαρμογή, μπορείς να στηρίξεις το έργο με μια δωρεά.</string>
+    <string name="not_now">Όχι τώρα</string>
     <string name="cancel">Ακύρωση</string>
     <string name="ok">OK</string>
     <!-- Result pop-up messages -->

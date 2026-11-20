@@ -72,6 +72,7 @@ class SettingsViewModel @Inject constructor(
     sealed interface PopUp {
         data object ResetApp : PopUp
         data object NotificationPermission : PopUp
+        data object Donation : PopUp
     }
 
     private val _popUp = MutableStateFlow<PopUp?>(null)
@@ -233,6 +234,15 @@ class SettingsViewModel @Inject constructor(
 
     fun closePopUp() {
         _popUp.value = null
+    }
+
+    fun countCompletedGame() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val completedGames = gameRecordRepository.countCompletedGames()
+            if (completedGames % 50 == 0) {
+                _popUp.value = PopUp.Donation
+            }
+        }
     }
 
     fun isPermissionGranted(context: Context): Boolean {

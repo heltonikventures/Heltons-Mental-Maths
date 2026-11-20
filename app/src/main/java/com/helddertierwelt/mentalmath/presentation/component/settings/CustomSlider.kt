@@ -106,7 +106,7 @@ fun CustomSlider(
                 .padding(horizontal = 6.dp),
             text = when (gameMode) {
                 GameMode.TIMED -> "${value * GameLimits.TIMED_MINUTES_PER_LIMIT}${stringResource(R.string.minute)}"
-                GameMode.PROBLEMS -> "${value * GameLimits.PROBLEMS_PER_LIMIT}"
+                GameMode.PROBLEMS -> "${value * GameLimits.PROBLEMS_PER_LIMIT} ${stringResource(R.string.problems)}"
                 GameMode.SURVIVAL -> "${value * GameLimits.SURVIVAL_SECONDS_PER_LIMIT}${stringResource(R.string.second)} / ${stringResource(R.string.problem)}"
                 GameMode.MEMORY -> AppLocale.format(
                     stringResource(R.string.memory_time_per_digit),

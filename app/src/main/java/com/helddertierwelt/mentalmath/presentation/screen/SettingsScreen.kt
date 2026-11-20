@@ -18,11 +18,13 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.screen
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
@@ -51,7 +54,9 @@ import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.GameLimits
+import com.helddertierwelt.mentalmath.domain.game.newSeed
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.component.popup.DonationPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.NotificationPermissionPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.ResetAppPopUp
 import com.helddertierwelt.mentalmath.presentation.component.settings.CustomRangeSlider
@@ -72,7 +77,6 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.MainActivityViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
-import com.helddertierwelt.mentalmath.domain.game.newSeed
 
 @Composable
 fun SettingsScreen(
@@ -338,6 +342,7 @@ fun SettingsScreen(
     )
 
     when (settingsViewModel.popUp.collectAsState().value) {
+
         SettingsViewModel.PopUp.NotificationPermission -> {
             NotificationPermissionPopUp(
                 onDismissRequest = { settingsViewModel.closePopUp() },
@@ -364,6 +369,26 @@ fun SettingsScreen(
                     resultViewModel.resetStatistics()
                     historyViewModel.resetHistory()
                     mainActivityViewModel.resetMainActivity()
+                },
+                onCancel = {
+                    settingsViewModel.playFeedback(FeedbackType.TAP)
+                    settingsViewModel.closePopUp()
+                }
+            )
+        }
+
+        SettingsViewModel.PopUp.Donation -> {
+            val noBrowser = stringResource(R.string.no_browser)
+            DonationPopUp(
+                onDismissRequest = { settingsViewModel.closePopUp() },
+                onConfirm = {
+                    settingsViewModel.playFeedback(FeedbackType.TAP)
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, "https://ko-fi.com/mental_math".toUri()))
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(context, noBrowser, Toast.LENGTH_LONG).show()
+                    }
+                    settingsViewModel.closePopUp()
                 },
                 onCancel = {
                     settingsViewModel.playFeedback(FeedbackType.TAP)

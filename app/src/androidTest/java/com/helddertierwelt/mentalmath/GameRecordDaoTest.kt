@@ -111,6 +111,25 @@ class GameRecordDaoTest {
     }
 
     @Test
+    fun completedGamesIncludeGamesWithoutScore() = runBlocking {
+        dao.insert(game)
+        dao.insert(game.copy(activeScore = 0f))
+        dao.insert(game.copy(totalAnswers = 0, activeScore = 0f))
+
+        assertEquals(2, dao.countCompletedGames())
+    }
+
+    @Test
+    fun resetRecordsAreNotCountedAsCompleted() = runBlocking {
+        dao.insert(game)
+        dao.insert(game)
+
+        dao.resetAllRecords()
+
+        assertEquals(0, dao.countCompletedGames())
+    }
+
+    @Test
     fun gameWithSameSettingsAndSeedWasAlreadyPlayed() = runBlocking {
         dao.insert(game)
 

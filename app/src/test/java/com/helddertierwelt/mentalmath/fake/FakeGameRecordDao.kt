@@ -50,6 +50,10 @@ class FakeGameRecordDao : GameRecordDao {
             .sortedByDescending { it.id }
     }
 
+    override suspend fun countCompletedGames(): Int {
+        return records.count { it.totalAnswers > 0 }
+    }
+
     override suspend fun deleteAll() {
         records.clear()
     }

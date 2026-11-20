@@ -11,4 +11,8 @@
     <string name="training_completed_popup_description">100 uppgifter klara! Nu har du förtjänat en paus!</string>
     <string name="memory_completed_popup_title">Fotografiskt minne</string>
     <string name="memory_completed_popup_description">En snabb blick räcker för dig! Du tog dig igenom alla 100 uppgifter.</string>
+    <string name="donation_popup_title">Tack för att du spelar!</string>
+    <string name="donation_popup_description">Mental Math är gratis, reklamfri, öppen källkod och samlar inte in någon data.\n\nOm du gillar appen kan du stödja projektet med en donation.</string>
+    <string name="not_now">Inte nu</string>
+    <string name="donation_hint">Gratis och reklamfri.</string>
 </resources>

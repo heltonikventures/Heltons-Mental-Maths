@@ -111,6 +111,7 @@ fun GameScreen(
         gameViewModel.gameEvents.collect { event ->
             when (event) {
                 GameViewModel.GameEvent.GameFinished -> {
+                    settingsViewModel.countCompletedGame()
 
                     val currentGameState = gameViewModel.gameState.value
 

@@ -154,6 +154,10 @@ class GameRecordRepository @Inject constructor(
         return gameRecordDao.findAll()
     }
 
+    suspend fun countCompletedGames(): Int {
+        return gameRecordDao.countCompletedGames()
+    }
+
     suspend fun resetAllGameRecords() {
         gameRecordDao.resetAllRecords()
     }

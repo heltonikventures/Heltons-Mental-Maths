@@ -26,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
 fun IntentRow(
@@ -39,7 +38,6 @@ fun IntentRow(
     color: Color = MaterialTheme.colorScheme.onPrimary,
     isEnabled: Boolean = true
 ) {
-    val dimens = MentalMathTheme.dimens
     val context = LocalContext.current
 
     ActionRow(

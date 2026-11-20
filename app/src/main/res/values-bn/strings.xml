@@ -74,6 +74,7 @@
     <string name="avg_time_per_problem">প্রতি অঙ্কে সময়</string>
     <string name="score">স্কোর</string>
     <string name="problem">অঙ্ক</string>
+    <string name="problems">অঙ্ক</string>
     <string name="status">স্ট্যাটাস</string>
     <string name="status_correct">সঠিক</string>
     <string name="status_incorrect">ভুল</string>
@@ -82,6 +83,7 @@
     <string name="status_timeout">সময় শেষ</string>
     <string name="no_problems">কোনো অঙ্ক সমাধান করা হয়নি</string>
     <string name="done">সম্পন্ন করুন</string>
+    <string name="donation_hint">বিনামূল্যে ও বিজ্ঞাপনমুক্ত।</string>
     <!-- History Screen -->
     <string name="no_games">স্কোর সহ কোনো গেম নেই</string>
     <string name="no_matching_games">স্কোর সহ মিলে যাওয়া কোনো গেম নেই</string>
@@ -109,6 +111,9 @@
     <string name="training_completed_popup_description">১০০টি অঙ্ক শেষ! এবার তোমার একটু বিরতি প্রাপ্য!</string>
     <string name="memory_completed_popup_title">ফটোগ্রাফিক মেমোরি</string>
     <string name="memory_completed_popup_description">এক ঝলক দেখাই তোমার জন্য যথেষ্ট! তুমি ১০০টি অঙ্কই পার করে ফেলেছ।</string>
+    <string name="donation_popup_title">খেলার জন্য ধন্যবাদ!</string>
+    <string name="donation_popup_description">Mental Math বিনামূল্যে, বিজ্ঞাপনমুক্ত, ওপেন সোর্স এবং কোনো ডেটা সংগ্রহ করে না।\n\nঅ্যাপটি ভালো লাগলে তুমি অনুদান দিয়ে প্রকল্পটিকে সহায়তা করতে পারো।</string>
+    <string name="not_now">এখন নয়</string>
     <string name="cancel">বাতিল করুন</string>
     <string name="ok">ঠিক আছে</string>
     <!-- Result pop-up messages -->
