@@ -4,5 +4,7 @@
 - Linked games can no longer be replayed after closing the app
 - Games now continue with the same problems after the app process was killed in the background (rare but possible)
 - Donation hint: a short line below the problems on the result screen and a thank-you pop-up every 50 completed games
+- Sound is now enabled by default for new installations
+- Buttons, titles and dialogs now always use the app font Roboto instead of the system font of the device
 - Made pressed buttons more visible in light mode
 - Major refactoring of the internal game logic

@@ -19,21 +19,32 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.helddertierwelt.mentalmath.R
 
-val roboto = FontFamily(Font(R.font.roboto_regular, FontWeight.Normal))
+val roboto = FontFamily(
+    Font(R.font.roboto_regular, FontWeight.Normal),
+    Font(R.font.roboto_medium, FontWeight.Medium)
+)
+
+private val defaultTypography = Typography()
 
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = roboto,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
+    displayLarge = defaultTypography.displayLarge.copy(fontFamily = roboto),
+    displayMedium = defaultTypography.displayMedium.copy(fontFamily = roboto),
+    displaySmall = defaultTypography.displaySmall.copy(fontFamily = roboto),
+    headlineLarge = defaultTypography.headlineLarge.copy(fontFamily = roboto),
+    headlineMedium = defaultTypography.headlineMedium.copy(fontFamily = roboto),
+    headlineSmall = defaultTypography.headlineSmall.copy(fontFamily = roboto),
+    titleLarge = defaultTypography.titleLarge.copy(fontFamily = roboto),
+    titleMedium = defaultTypography.titleMedium.copy(fontFamily = roboto),
+    titleSmall = defaultTypography.titleSmall.copy(fontFamily = roboto),
+    bodyLarge = defaultTypography.bodyLarge.copy(fontFamily = roboto),
+    bodyMedium = defaultTypography.bodyMedium.copy(fontFamily = roboto),
+    bodySmall = defaultTypography.bodySmall.copy(fontFamily = roboto),
+    labelLarge = defaultTypography.labelLarge.copy(fontFamily = roboto),
+    labelMedium = defaultTypography.labelMedium.copy(fontFamily = roboto),
+    labelSmall = defaultTypography.labelSmall.copy(fontFamily = roboto)
 )

@@ -45,7 +45,7 @@ data class SettingsState(
 
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val notificationMode: NotificationMode = NotificationMode.OFF,
-    val soundMode: SoundMode = SoundMode.SOUND_OFF,
+    val soundMode: SoundMode = SoundMode.SOUND_ON,
     val vibrationMode: VibrationMode = VibrationMode.VIBRATION_OFF,
     val inputMode: InputMode = InputMode.PHONE_KEYPAD,
     val inputDirectionMode: InputDirectionMode = InputDirectionMode.LEFT_TO_RIGHT,
