@@ -34,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
-import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsRow
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
@@ -62,7 +62,7 @@ fun SettingsTopBar(
                 onClick = onMenuClick,
                 modifier = Modifier
                     .padding(start = 16.dp)
-                    .keyboardCursor(keyboard.row == SettingsRow.MENU)
+                    .keyboardCursor(keyboard.position == SettingsPosition.MENU_BUTTON)
             ) {
                 Icon(
                     painterResource(R.drawable.menu_24dp),
@@ -78,7 +78,7 @@ fun SettingsTopBar(
                 onClick = onScoreClick,
                 modifier = Modifier
                     .padding(end = 16.dp)
-                    .keyboardCursor(keyboard.row == SettingsRow.SCORE)
+                    .keyboardCursor(keyboard.position == SettingsPosition.SCORE_BUTTON)
             ) {
                 Icon(
                     painterResource(if (isScoreUnavailable) R.drawable.leaderboard_off_24dp else R.drawable.leaderboard_24dp),

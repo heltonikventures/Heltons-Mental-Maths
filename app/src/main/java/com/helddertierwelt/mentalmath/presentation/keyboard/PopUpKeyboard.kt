@@ -25,12 +25,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
-enum class PopUpButton {
+enum class PopUpPosition {
     CONFIRM, CANCEL
 }
 
 class PopUpKeyboard {
-    var button by mutableStateOf<PopUpButton?>(null)
+    var position by mutableStateOf<PopUpPosition?>(null)
 }
 
 @Composable
@@ -43,11 +43,36 @@ fun Modifier.popUpKeyboardInput(
     onConfirm: () -> Unit,
     onCancel: (() -> Unit)?,
     onDismissRequest: () -> Unit,
-): Modifier = keyboardInput(onTouch = { keyboard.button = null }) { key, _ ->
-    when (key) {
-        KeyboardKey.ENTER -> onConfirm()
+): Modifier = onNavigationKey(
+    onTouch = { keyboard.position = null },
+    isCursorVisible = { keyboard.position != null },
+    showCursor = { keyboard.position = PopUpPosition.CONFIRM },
+) { key ->
+    val position = keyboard.position
+    val positions = if (onCancel != null) {
+        listOf(PopUpPosition.CONFIRM, PopUpPosition.CANCEL)
+    } else {
+        listOf(PopUpPosition.CONFIRM)
+    }
 
-        KeyboardKey.BACK -> {
+    when (key) {
+        NavigationKey.UP, NavigationKey.DOWN, NavigationKey.LEFT, NavigationKey.RIGHT -> {
+            if (position != null) {
+                keyboard.position = positions.moveCursor(position, 1)
+            }
+        }
+
+        NavigationKey.CONFIRM -> {
+            when (position) {
+                PopUpPosition.CONFIRM -> onConfirm()
+                PopUpPosition.CANCEL -> onCancel?.invoke()
+                null -> {}
+            }
+        }
+
+        NavigationKey.ENTER -> onConfirm()
+
+        NavigationKey.BACK -> {
             if (onCancel != null) {
                 onCancel()
             } else {
@@ -55,22 +80,11 @@ fun Modifier.popUpKeyboardInput(
             }
         }
 
-        KeyboardKey.LEFT, KeyboardKey.RIGHT, KeyboardKey.UP, KeyboardKey.DOWN -> {
-            if (keyboard.button == PopUpButton.CONFIRM && onCancel != null) {
-                keyboard.button = PopUpButton.CANCEL
-            } else {
-                keyboard.button = PopUpButton.CONFIRM
-            }
-        }
-
-        KeyboardKey.CONFIRM -> {
-            when (keyboard.button) {
-                null -> keyboard.button = PopUpButton.CONFIRM
-                PopUpButton.CONFIRM -> onConfirm()
-                PopUpButton.CANCEL -> onCancel?.invoke()
-            }
-        }
-
-        else -> {}
+        NavigationKey.LEFT_TOP_BUTTON,
+        NavigationKey.RIGHT_TOP_BUTTON,
+        NavigationKey.ADDITION,
+        NavigationKey.SUBTRACTION,
+        NavigationKey.MULTIPLICATION,
+        NavigationKey.DIVISION -> {}
     }
 }

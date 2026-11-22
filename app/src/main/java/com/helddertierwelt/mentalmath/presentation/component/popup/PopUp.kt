@@ -27,7 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.helddertierwelt.mentalmath.presentation.keyboard.PopUpButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.PopUpPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.popUpKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberPopUpKeyboard
@@ -76,7 +76,7 @@ fun PopUp(
                     containerColor = confirmColor,
                     contentColor = MaterialTheme.colorScheme.onSecondary
                 ),
-                modifier = Modifier.keyboardCursor(keyboard.button == PopUpButton.CONFIRM),
+                modifier = Modifier.keyboardCursor(keyboard.position == PopUpPosition.CONFIRM),
                 onClick = { onConfirm() }
             ) {
                 Text(
@@ -92,7 +92,7 @@ fun PopUp(
                         containerColor = dismissColor,
                         contentColor = MaterialTheme.colorScheme.onSecondary
                     ),
-                    modifier = Modifier.keyboardCursor(keyboard.button == PopUpButton.CANCEL),
+                    modifier = Modifier.keyboardCursor(keyboard.position == PopUpPosition.CANCEL),
                     onClick = { onCancel() }
                 ) {
                     Text(

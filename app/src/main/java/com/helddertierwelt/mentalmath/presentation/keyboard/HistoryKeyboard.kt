@@ -24,7 +24,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 
@@ -32,31 +31,15 @@ enum class HistoryFilter {
     MODE, ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION
 }
 
-enum class HistoryButton {
-    SORT, DONE
+sealed interface HistoryPosition {
+    data object SortButton : HistoryPosition
+    data class Filter(val filter: HistoryFilter) : HistoryPosition
+    data class Entry(val gameId: Int) : HistoryPosition
+    data object DoneButton : HistoryPosition
 }
 
 class HistoryKeyboard {
-    var button by mutableStateOf<HistoryButton?>(null)
-    var filter by mutableStateOf<HistoryFilter?>(null)
-    var entryId by mutableStateOf<Int?>(null)
-
-    fun markedEntryId(entries: List<GameRecord>): Int? {
-        val currentEntryId = entryId
-        if (currentEntryId == null) {
-            return null
-        }
-        if (entries.any { it.id == currentEntryId }) {
-            return currentEntryId
-        }
-        return entries.firstOrNull()?.id
-    }
-
-    fun mark(button: HistoryButton? = null, filter: HistoryFilter? = null, entryId: Int? = null) {
-        this.button = button
-        this.filter = filter
-        this.entryId = entryId
-    }
+    var position by mutableStateOf<HistoryPosition?>(null)
 }
 
 @Composable
@@ -69,132 +52,95 @@ fun Modifier.historyKeyboardInput(
     historyViewModel: HistoryViewModel,
     onOpenEntry: (Int) -> Unit,
     onDone: () -> Unit,
-): Modifier = keyboardInput(onTouch = { keyboard.mark() }) { key, _ ->
-    val entries = historyViewModel.filteredAndSortedGames()
-    val entryIds = entries.map { it.id }
-    val entryId = keyboard.markedEntryId(entries)
-    val filter = keyboard.filter
-    val button = keyboard.button
-    val filters = HistoryFilter.entries
-    val isNavigationKey = key in listOf(KeyboardKey.UP, KeyboardKey.DOWN, KeyboardKey.LEFT, KeyboardKey.RIGHT, KeyboardKey.CONFIRM)
+): Modifier = onNavigationKey(
+    onTouch = { keyboard.position = null },
+    isCursorVisible = { keyboard.position != null },
+    showCursor = { keyboard.position = HistoryPosition.Filter(HistoryFilter.MODE) },
+) { key ->
+    val position = keyboard.position
 
-    if (isNavigationKey && button == null && filter == null && entryId == null) {
-        keyboard.mark(filter = HistoryFilter.MODE)
-    } else {
-        when (key) {
-            KeyboardKey.LEFT -> {
-                if (filter != null) {
-                    keyboard.filter = filters.moveCursor(filter, -1)
-                }
+    when (key) {
+        NavigationKey.UP, NavigationKey.DOWN -> {
+            val firstFilter = HistoryPosition.Filter(HistoryFilter.MODE)
+            val entries = historyViewModel.filteredAndSortedGames().map { HistoryPosition.Entry(it.id) }
+            val positionsTopToBottom = listOf(HistoryPosition.SortButton, firstFilter) + entries + HistoryPosition.DoneButton
+            val positionInList = if (position is HistoryPosition.Filter) firstFilter else position
+            val step = if (key == NavigationKey.UP) -1 else 1
+            if (positionInList != null) {
+                keyboard.position = positionsTopToBottom.moveCursor(positionInList, step)
             }
-
-            KeyboardKey.RIGHT -> {
-                if (filter != null) {
-                    keyboard.filter = filters.moveCursor(filter, 1)
-                }
-            }
-
-            KeyboardKey.UP -> {
-                when {
-                    button == HistoryButton.SORT -> keyboard.mark(button = HistoryButton.DONE)
-                    filter != null -> keyboard.mark(button = HistoryButton.SORT)
-                    entryId != null -> {
-                        val index = entryIds.indexOf(entryId)
-                        if (index == 0) {
-                            keyboard.mark(filter = HistoryFilter.MODE)
-                        } else {
-                            keyboard.mark(entryId = entryIds[index - 1])
-                        }
-                    }
-                    button == HistoryButton.DONE -> {
-                        if (entryIds.isEmpty()) {
-                            keyboard.mark(filter = HistoryFilter.MODE)
-                        } else {
-                            keyboard.mark(entryId = entryIds.last())
-                        }
-                    }
-                }
-            }
-
-            KeyboardKey.DOWN -> {
-                when {
-                    button == HistoryButton.SORT -> keyboard.mark(filter = HistoryFilter.MODE)
-                    filter != null -> {
-                        if (entryIds.isEmpty()) {
-                            keyboard.mark(button = HistoryButton.DONE)
-                        } else {
-                            keyboard.mark(entryId = entryIds.first())
-                        }
-                    }
-                    entryId != null -> {
-                        val index = entryIds.indexOf(entryId)
-                        if (index == entryIds.lastIndex) {
-                            keyboard.mark(button = HistoryButton.DONE)
-                        } else {
-                            keyboard.mark(entryId = entryIds[index + 1])
-                        }
-                    }
-                    button == HistoryButton.DONE -> keyboard.mark(button = HistoryButton.SORT)
-                }
-            }
-
-            KeyboardKey.CONFIRM -> {
-                when {
-                    button == HistoryButton.SORT -> historyViewModel.selectNextSortMode()
-                    button == HistoryButton.DONE -> onDone()
-                    entryId != null -> {
-                        if (!historyViewModel.isEntryClicked.value) {
-                            onOpenEntry(entryId)
-                        }
-                    }
-                    filter == HistoryFilter.MODE -> historyViewModel.selectNextModeFilter()
-                    filter == HistoryFilter.ADDITION -> historyViewModel.toggleOperationFilter(Operation.ADDITION)
-                    filter == HistoryFilter.SUBTRACTION -> historyViewModel.toggleOperationFilter(Operation.SUBTRACTION)
-                    filter == HistoryFilter.MULTIPLICATION -> historyViewModel.toggleOperationFilter(Operation.MULTIPLICATION)
-                    filter == HistoryFilter.DIVISION -> historyViewModel.toggleOperationFilter(Operation.DIVISION)
-                }
-            }
-
-            KeyboardKey.ADDITION -> {
-                historyViewModel.toggleOperationFilter(Operation.ADDITION)
-                keepCursorOnFilteredEntry(keyboard, historyViewModel)
-            }
-
-            KeyboardKey.SUBTRACTION -> {
-                historyViewModel.toggleOperationFilter(Operation.SUBTRACTION)
-                keepCursorOnFilteredEntry(keyboard, historyViewModel)
-            }
-
-            KeyboardKey.MULTIPLICATION -> {
-                historyViewModel.toggleOperationFilter(Operation.MULTIPLICATION)
-                keepCursorOnFilteredEntry(keyboard, historyViewModel)
-            }
-
-            KeyboardKey.DIVISION -> {
-                historyViewModel.toggleOperationFilter(Operation.DIVISION)
-                keepCursorOnFilteredEntry(keyboard, historyViewModel)
-            }
-
-            KeyboardKey.MENU -> {
-                historyViewModel.selectNextModeFilter()
-                keepCursorOnFilteredEntry(keyboard, historyViewModel)
-            }
-
-            KeyboardKey.SCORE -> historyViewModel.selectNextSortMode()
-            KeyboardKey.ENTER, KeyboardKey.BACK -> onDone()
-            else -> {}
         }
+
+        NavigationKey.LEFT, NavigationKey.RIGHT -> {
+            if (position is HistoryPosition.Filter) {
+                val step = if (key == NavigationKey.LEFT) -1 else 1
+                keyboard.position = HistoryPosition.Filter(HistoryFilter.entries.moveCursor(position.filter, step))
+            }
+        }
+
+        NavigationKey.CONFIRM -> {
+            when (position) {
+                HistoryPosition.SortButton -> historyViewModel.selectNextSortMode()
+                is HistoryPosition.Filter -> toggleFilter(position.filter, historyViewModel)
+                is HistoryPosition.Entry -> {
+                    if (!historyViewModel.isEntryClicked.value) {
+                        onOpenEntry(position.gameId)
+                    }
+                }
+                HistoryPosition.DoneButton -> onDone()
+                null -> {}
+            }
+        }
+
+        NavigationKey.ADDITION -> {
+            toggleFilter(HistoryFilter.ADDITION, historyViewModel)
+            keepCursorOnFilteredEntry(keyboard, historyViewModel)
+        }
+
+        NavigationKey.SUBTRACTION -> {
+            toggleFilter(HistoryFilter.SUBTRACTION, historyViewModel)
+            keepCursorOnFilteredEntry(keyboard, historyViewModel)
+        }
+
+        NavigationKey.MULTIPLICATION -> {
+            toggleFilter(HistoryFilter.MULTIPLICATION, historyViewModel)
+            keepCursorOnFilteredEntry(keyboard, historyViewModel)
+        }
+
+        NavigationKey.DIVISION -> {
+            toggleFilter(HistoryFilter.DIVISION, historyViewModel)
+            keepCursorOnFilteredEntry(keyboard, historyViewModel)
+        }
+
+        NavigationKey.LEFT_TOP_BUTTON -> {
+            toggleFilter(HistoryFilter.MODE, historyViewModel)
+            keepCursorOnFilteredEntry(keyboard, historyViewModel)
+        }
+
+        NavigationKey.RIGHT_TOP_BUTTON -> historyViewModel.selectNextSortMode()
+        NavigationKey.ENTER, NavigationKey.BACK -> onDone()
+    }
+}
+
+private fun toggleFilter(filter: HistoryFilter, historyViewModel: HistoryViewModel) {
+    when (filter) {
+        HistoryFilter.MODE -> historyViewModel.selectNextModeFilter()
+        HistoryFilter.ADDITION -> historyViewModel.toggleOperationFilter(Operation.ADDITION)
+        HistoryFilter.SUBTRACTION -> historyViewModel.toggleOperationFilter(Operation.SUBTRACTION)
+        HistoryFilter.MULTIPLICATION -> historyViewModel.toggleOperationFilter(Operation.MULTIPLICATION)
+        HistoryFilter.DIVISION -> historyViewModel.toggleOperationFilter(Operation.DIVISION)
     }
 }
 
 private fun keepCursorOnFilteredEntry(keyboard: HistoryKeyboard, historyViewModel: HistoryViewModel) {
-    val entryId = keyboard.entryId
-    val entryIds = historyViewModel.filteredAndSortedGames().map { it.id }
-    if (entryId != null) {
-        if (entryIds.isEmpty()) {
-            keyboard.mark(filter = HistoryFilter.MODE)
-        } else if (entryId !in entryIds) {
-            keyboard.mark(entryId = entryIds.first())
+    val position = keyboard.position
+    val entries = historyViewModel.filteredAndSortedGames().map { HistoryPosition.Entry(it.id) }
+
+    if (position is HistoryPosition.Entry && position !in entries) {
+        if (entries.isEmpty()) {
+            keyboard.position = HistoryPosition.Filter(HistoryFilter.MODE)
+        } else {
+            keyboard.position = entries.first()
         }
     }
 }

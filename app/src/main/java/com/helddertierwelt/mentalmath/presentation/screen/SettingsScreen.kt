@@ -67,7 +67,7 @@ import com.helddertierwelt.mentalmath.presentation.component.settings.SettingsTo
 import com.helddertierwelt.mentalmath.presentation.component.settings.StartButton
 import com.helddertierwelt.mentalmath.presentation.component.settings.menu.MenuSideSheet
 import com.helddertierwelt.mentalmath.presentation.component.settings.score.ScoreSideSheet
-import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsRow
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberSettingsKeyboard
 import com.helddertierwelt.mentalmath.presentation.keyboard.settingsKeyboardInput
@@ -190,7 +190,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .keyboardCursor(keyboard.row == SettingsRow.MODE),
+                            .keyboardCursor(keyboard.position == SettingsPosition.MODE),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         ModeButton(
@@ -225,7 +225,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .keyboardCursor(keyboard.row == SettingsRow.ADDITION),
+                            .keyboardCursor(keyboard.position == SettingsPosition.ADDITION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -256,7 +256,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .keyboardCursor(keyboard.row == SettingsRow.SUBTRACTION),
+                            .keyboardCursor(keyboard.position == SettingsPosition.SUBTRACTION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -287,7 +287,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .keyboardCursor(keyboard.row == SettingsRow.MULTIPLICATION),
+                            .keyboardCursor(keyboard.position == SettingsPosition.MULTIPLICATION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -318,7 +318,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .keyboardCursor(keyboard.row == SettingsRow.DIVISION),
+                            .keyboardCursor(keyboard.position == SettingsPosition.DIVISION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -353,7 +353,7 @@ fun SettingsScreen(
                                 settingsState.isMultiplicationEnabled ||
                                 settingsState.isDivisionEnabled,
                         isClicked = isStartButtonClicked,
-                        modifier = Modifier.keyboardCursor(keyboard.row == SettingsRow.START),
+                        modifier = Modifier.keyboardCursor(keyboard.position == SettingsPosition.START),
                     )
                 }
                 ScoreSideSheet(

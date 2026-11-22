@@ -39,7 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
-import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryKeyboard
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -79,7 +79,7 @@ fun HistoryTopBar(
             Row(
                 modifier = Modifier
                     .padding(16.dp)
-                    .keyboardCursor(keyboard.button == HistoryButton.SORT)
+                    .keyboardCursor(keyboard.position == HistoryPosition.SortButton)
                     .clip(RoundedCornerShape(dimens.components.cornerRadius))
                     .clickable { onClick() },
             ) {

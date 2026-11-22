@@ -18,43 +18,31 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.keyboard
 
-import android.os.Build
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.GameLimits
-import com.helddertierwelt.mentalmath.domain.settings.SettingsGroup
+import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 
-enum class SettingsRow {
-    MENU, SCORE, MODE, ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION, START
-}
-
-enum class MenuEntry {
-    LOGO, SHARE_GAME, RANDOM_GAME, HISTORY,
-    GAME_SETTINGS, FORM, INPUT_DIRECTION, INPUT_MODE,
-    APP_SETTINGS, THEME, SOUND, VIBRATION, NOTIFICATION, LANGUAGE,
-    SUPPORT, FEEDBACK, RECOMMEND, DONATE,
-    ABOUT, RESET
+enum class SettingsPosition {
+    MENU_BUTTON, SCORE_BUTTON, MODE, ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION, START
 }
 
 class SettingsKeyboard {
-    var row by mutableStateOf<SettingsRow?>(null)
+    var position by mutableStateOf<SettingsPosition?>(null)
     var menuEntry by mutableStateOf<MenuEntry?>(null)
     var scoreIndex by mutableStateOf<Int?>(null)
     val menuActions = mutableMapOf<MenuEntry, () -> Unit>()
     val scoreActions = mutableMapOf<Int, () -> Unit>()
-    var isHoldBlocked = false
 
     fun hideCursor() {
-        row = null
+        position = null
         menuEntry = null
         scoreIndex = null
     }
@@ -65,171 +53,132 @@ fun rememberSettingsKeyboard(): SettingsKeyboard {
     return remember { SettingsKeyboard() }
 }
 
-fun Modifier.menuEntry(keyboard: SettingsKeyboard, entry: MenuEntry, onConfirm: () -> Unit): Modifier = composed {
-    SideEffect {
-        keyboard.menuActions[entry] = onConfirm
-    }
-    Modifier.keyboardCursor(keyboard.menuEntry == entry)
-}
-
-fun Modifier.scoreEntry(keyboard: SettingsKeyboard, index: Int, onConfirm: () -> Unit): Modifier = composed {
-    SideEffect {
-        keyboard.scoreActions[index] = onConfirm
-    }
-    Modifier.keyboardCursor(keyboard.scoreIndex == index)
-}
-
 fun Modifier.settingsKeyboardInput(
     keyboard: SettingsKeyboard,
     settingsViewModel: SettingsViewModel,
     onStartGame: () -> Unit,
-): Modifier = keyboardInput(onTouch = { keyboard.hideCursor() }) { key, event ->
-    val settingsState = settingsViewModel.settingsState.value
-    val isScoreAvailable = settingsState.gameMode != GameMode.TRAINING && settingsViewModel.hasGamesWithScore.value
-    val isRepeat = event.nativeKeyEvent.repeatCount > 0
-
-    if (!isRepeat) {
-        keyboard.isHoldBlocked = false
-    }
-
-    if (!keyboard.isHoldBlocked) {
+): Modifier = onNavigationKey(
+    onTouch = { keyboard.hideCursor() },
+    isCursorVisible = {
         if (settingsViewModel.isMenuOpen.value) {
-            onMenuKey(key, keyboard, settingsViewModel, isScoreAvailable)
+            keyboard.menuEntry != null
         } else if (settingsViewModel.isScoreOpen.value) {
-            onScoreKey(key, keyboard, settingsViewModel)
+            keyboard.scoreIndex != null
         } else {
-            onSettingsKey(key, keyboard, settingsViewModel, isScoreAvailable, onStartGame)
+            keyboard.position != null
         }
+    },
+    showCursor = {
+        if (settingsViewModel.isMenuOpen.value) {
+            keyboard.menuEntry = MenuEntry.LOGO
+        } else if (settingsViewModel.isScoreOpen.value) {
+            keyboard.scoreIndex = settingsViewModel.bestGameScores.value.indices.firstOrNull()
+        } else {
+            keyboard.position = SettingsPosition.MODE
+        }
+    },
+) { key ->
+    if (settingsViewModel.isMenuOpen.value) {
+        onMenuKey(key, keyboard, settingsViewModel)
+    } else if (settingsViewModel.isScoreOpen.value) {
+        onScoreKey(key, keyboard, settingsViewModel)
+    } else {
+        onSettingsKey(key, keyboard, settingsViewModel, onStartGame)
     }
 }
 
 private fun onSettingsKey(
-    key: KeyboardKey,
+    key: NavigationKey,
     keyboard: SettingsKeyboard,
     settingsViewModel: SettingsViewModel,
-    isScoreAvailable: Boolean,
     onStartGame: () -> Unit,
 ) {
     val settingsState = settingsViewModel.settingsState.value
-    val row = keyboard.row
-    val verticalRows = listOf(
-        SettingsRow.MENU,
-        SettingsRow.MODE,
-        SettingsRow.ADDITION,
-        SettingsRow.SUBTRACTION,
-        SettingsRow.MULTIPLICATION,
-        SettingsRow.DIVISION,
-        SettingsRow.START
-    )
-    val verticalRow = if (row == SettingsRow.SCORE) SettingsRow.MENU else row
-    val isNavigationKey = key in listOf(KeyboardKey.UP, KeyboardKey.DOWN, KeyboardKey.LEFT, KeyboardKey.RIGHT, KeyboardKey.CONFIRM)
-
-    if (isNavigationKey && row == null) {
-        keyboard.row = SettingsRow.MODE
-        return
-    }
+    val position = keyboard.position
 
     when (key) {
-        KeyboardKey.UP -> keyboard.row = verticalRows.moveCursor(verticalRow, -1)
-        KeyboardKey.DOWN -> keyboard.row = verticalRows.moveCursor(verticalRow, 1)
+        NavigationKey.UP, NavigationKey.DOWN -> {
+            val positionsTopToBottom = listOf(
+                SettingsPosition.MENU_BUTTON,
+                SettingsPosition.MODE,
+                SettingsPosition.ADDITION,
+                SettingsPosition.SUBTRACTION,
+                SettingsPosition.MULTIPLICATION,
+                SettingsPosition.DIVISION,
+                SettingsPosition.START
+            )
+            val positionInList = if (position == SettingsPosition.SCORE_BUTTON) SettingsPosition.MENU_BUTTON else position
+            val step = if (key == NavigationKey.UP) -1 else 1
+            if (positionInList != null) {
+                keyboard.position = positionsTopToBottom.moveCursor(positionInList, step)
+            }
+        }
 
-        KeyboardKey.CONFIRM -> {
-            when (row) {
-                SettingsRow.MENU -> toggleMenu(keyboard, settingsViewModel)
-                SettingsRow.SCORE -> toggleScore(keyboard, settingsViewModel, isScoreAvailable)
-                SettingsRow.MODE -> settingsViewModel.setGameMode(settingsState.gameMode.next())
-                SettingsRow.ADDITION -> settingsViewModel.toggleAddition()
-                SettingsRow.SUBTRACTION -> settingsViewModel.toggleSubtraction()
-                SettingsRow.MULTIPLICATION -> settingsViewModel.toggleMultiplication()
-                SettingsRow.DIVISION -> settingsViewModel.toggleDivide()
-                SettingsRow.START -> startGame(settingsViewModel, onStartGame)
+        NavigationKey.LEFT, NavigationKey.RIGHT -> {
+            val isLeft = key == NavigationKey.LEFT
+            when (position) {
+                SettingsPosition.MENU_BUTTON -> keyboard.position = SettingsPosition.SCORE_BUTTON
+                SettingsPosition.SCORE_BUTTON -> keyboard.position = SettingsPosition.MENU_BUTTON
+                SettingsPosition.MODE -> {
+                    val limits = GameLimits.MODE_LIMIT_RANGE.toList()
+                    val step = if (isLeft) -1 else 1
+                    settingsViewModel.updateLimit(limits.moveCursor(settingsState.limit, step))
+                    settingsViewModel.checkForGamesWithScore()
+                }
+                SettingsPosition.ADDITION -> moveRangeHandle(Operation.ADDITION, isLeft, settingsViewModel)
+                SettingsPosition.SUBTRACTION -> moveRangeHandle(Operation.SUBTRACTION, isLeft, settingsViewModel)
+                SettingsPosition.MULTIPLICATION -> moveRangeHandle(Operation.MULTIPLICATION, isLeft, settingsViewModel)
+                SettingsPosition.DIVISION -> moveRangeHandle(Operation.DIVISION, isLeft, settingsViewModel)
+                SettingsPosition.START, null -> {}
+            }
+        }
+
+        NavigationKey.CONFIRM -> {
+            when (position) {
+                SettingsPosition.MENU_BUTTON -> toggleMenu(keyboard, settingsViewModel)
+                SettingsPosition.SCORE_BUTTON -> toggleScore(keyboard, settingsViewModel)
+                SettingsPosition.MODE -> {
+                    settingsViewModel.setGameMode(settingsState.gameMode.next())
+                    settingsViewModel.checkForGamesWithScore()
+                }
+                SettingsPosition.ADDITION -> toggleOperation(Operation.ADDITION, settingsViewModel)
+                SettingsPosition.SUBTRACTION -> toggleOperation(Operation.SUBTRACTION, settingsViewModel)
+                SettingsPosition.MULTIPLICATION -> toggleOperation(Operation.MULTIPLICATION, settingsViewModel)
+                SettingsPosition.DIVISION -> toggleOperation(Operation.DIVISION, settingsViewModel)
+                SettingsPosition.START -> startGame(settingsViewModel, onStartGame)
                 null -> {}
             }
-            settingsViewModel.checkForGamesWithScore()
         }
 
-        KeyboardKey.LEFT -> {
-            when (row) {
-                SettingsRow.MENU -> keyboard.row = SettingsRow.SCORE
-                SettingsRow.SCORE -> keyboard.row = SettingsRow.MENU
-                SettingsRow.MODE -> {
-                    val limitRange = GameLimits.MODE_LIMIT_RANGE
-                    if (settingsState.limit == limitRange.first) {
-                        settingsViewModel.updateLimit(limitRange.last)
-                    } else {
-                        settingsViewModel.updateLimit(settingsState.limit - 1)
-                    }
-                }
-                SettingsRow.ADDITION -> if (settingsState.isAdditionEnabled) {
-                    settingsViewModel.updatePlusRange(lowerStart(settingsState.additionRange))
-                }
-                SettingsRow.SUBTRACTION -> if (settingsState.isSubtractionEnabled) {
-                    settingsViewModel.updateMinusRange(lowerStart(settingsState.subtractionRange))
-                }
-                SettingsRow.MULTIPLICATION -> if (settingsState.isMultiplicationEnabled) {
-                    settingsViewModel.updateMultiplyRange(lowerStart(settingsState.multiplicationRange))
-                }
-                SettingsRow.DIVISION -> if (settingsState.isDivisionEnabled) {
-                    settingsViewModel.updateDivideRange(lowerStart(settingsState.divisionRange))
-                }
-                SettingsRow.START, null -> {}
-            }
-            settingsViewModel.checkForGamesWithScore()
-        }
+        NavigationKey.ADDITION -> toggleOperation(Operation.ADDITION, settingsViewModel)
+        NavigationKey.SUBTRACTION -> toggleOperation(Operation.SUBTRACTION, settingsViewModel)
+        NavigationKey.MULTIPLICATION -> toggleOperation(Operation.MULTIPLICATION, settingsViewModel)
+        NavigationKey.DIVISION -> toggleOperation(Operation.DIVISION, settingsViewModel)
+        NavigationKey.ENTER -> startGame(settingsViewModel, onStartGame)
+        NavigationKey.LEFT_TOP_BUTTON -> toggleMenu(keyboard, settingsViewModel)
+        NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel)
+        NavigationKey.BACK -> {}
+    }
+}
 
-        KeyboardKey.RIGHT -> {
-            when (row) {
-                SettingsRow.MENU -> keyboard.row = SettingsRow.SCORE
-                SettingsRow.SCORE -> keyboard.row = SettingsRow.MENU
-                SettingsRow.MODE -> {
-                    val limitRange = GameLimits.MODE_LIMIT_RANGE
-                    if (settingsState.limit == limitRange.last) {
-                        settingsViewModel.updateLimit(limitRange.first)
-                    } else {
-                        settingsViewModel.updateLimit(settingsState.limit + 1)
-                    }
-                }
-                SettingsRow.ADDITION -> if (settingsState.isAdditionEnabled) {
-                    settingsViewModel.updatePlusRange(raiseEnd(settingsState.additionRange))
-                }
-                SettingsRow.SUBTRACTION -> if (settingsState.isSubtractionEnabled) {
-                    settingsViewModel.updateMinusRange(raiseEnd(settingsState.subtractionRange))
-                }
-                SettingsRow.MULTIPLICATION -> if (settingsState.isMultiplicationEnabled) {
-                    settingsViewModel.updateMultiplyRange(raiseEnd(settingsState.multiplicationRange))
-                }
-                SettingsRow.DIVISION -> if (settingsState.isDivisionEnabled) {
-                    settingsViewModel.updateDivideRange(raiseEnd(settingsState.divisionRange))
-                }
-                SettingsRow.START, null -> {}
-            }
-            settingsViewModel.checkForGamesWithScore()
-        }
+fun toggleMenu(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
+    settingsViewModel.playFeedback(FeedbackType.TAP)
+    settingsViewModel.toggleMenuOpen()
+    keyboard.hideCursor()
+}
 
-        KeyboardKey.ADDITION -> {
-            settingsViewModel.toggleAddition()
-            settingsViewModel.checkForGamesWithScore()
-        }
+fun toggleScore(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
+    val isScoreOpen = settingsViewModel.isScoreOpen.value
+    val isTraining = settingsViewModel.settingsState.value.gameMode == GameMode.TRAINING
+    val hasScores = !isTraining && settingsViewModel.hasGamesWithScore.value
 
-        KeyboardKey.SUBTRACTION -> {
-            settingsViewModel.toggleSubtraction()
-            settingsViewModel.checkForGamesWithScore()
+    if (isScoreOpen || hasScores) {
+        settingsViewModel.playFeedback(FeedbackType.TAP)
+        if (!isScoreOpen) {
+            settingsViewModel.loadBestGameScores()
         }
-
-        KeyboardKey.MULTIPLICATION -> {
-            settingsViewModel.toggleMultiplication()
-            settingsViewModel.checkForGamesWithScore()
-        }
-
-        KeyboardKey.DIVISION -> {
-            settingsViewModel.toggleDivide()
-            settingsViewModel.checkForGamesWithScore()
-        }
-
-        KeyboardKey.ENTER -> startGame(settingsViewModel, onStartGame)
-        KeyboardKey.MENU -> toggleMenu(keyboard, settingsViewModel)
-        KeyboardKey.SCORE -> toggleScore(keyboard, settingsViewModel, isScoreAvailable)
-        else -> {}
+        settingsViewModel.toggleScoreOpen()
+        keyboard.hideCursor()
     }
 }
 
@@ -239,136 +188,41 @@ private fun startGame(settingsViewModel: SettingsViewModel, onStartGame: () -> U
     }
 }
 
-private fun toggleMenu(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
-    settingsViewModel.playFeedback(FeedbackType.TAP)
-    settingsViewModel.toggleMenuOpen()
-    keyboard.hideCursor()
+private fun toggleOperation(operation: Operation, settingsViewModel: SettingsViewModel) {
+    when (operation) {
+        Operation.ADDITION -> settingsViewModel.toggleAddition()
+        Operation.SUBTRACTION -> settingsViewModel.toggleSubtraction()
+        Operation.MULTIPLICATION -> settingsViewModel.toggleMultiplication()
+        Operation.DIVISION -> settingsViewModel.toggleDivide()
+    }
+    settingsViewModel.checkForGamesWithScore()
 }
 
-private fun toggleScore(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel, isScoreAvailable: Boolean) {
-    if (isScoreAvailable) {
-        settingsViewModel.playFeedback(FeedbackType.TAP)
-        if (!settingsViewModel.isScoreOpen.value) {
-            settingsViewModel.loadBestGameScores()
+private fun moveRangeHandle(operation: Operation, isLeftHandle: Boolean, settingsViewModel: SettingsViewModel) {
+    val settingsState = settingsViewModel.settingsState.value
+    when (operation) {
+        Operation.ADDITION -> if (settingsState.isAdditionEnabled) {
+            settingsViewModel.updatePlusRange(moveHandleOutward(settingsState.additionRange, isLeftHandle))
         }
-        settingsViewModel.toggleScoreOpen()
-        keyboard.hideCursor()
+        Operation.SUBTRACTION -> if (settingsState.isSubtractionEnabled) {
+            settingsViewModel.updateMinusRange(moveHandleOutward(settingsState.subtractionRange, isLeftHandle))
+        }
+        Operation.MULTIPLICATION -> if (settingsState.isMultiplicationEnabled) {
+            settingsViewModel.updateMultiplyRange(moveHandleOutward(settingsState.multiplicationRange, isLeftHandle))
+        }
+        Operation.DIVISION -> if (settingsState.isDivisionEnabled) {
+            settingsViewModel.updateDivideRange(moveHandleOutward(settingsState.divisionRange, isLeftHandle))
+        }
     }
+    settingsViewModel.checkForGamesWithScore()
 }
 
-private fun onMenuKey(
-    key: KeyboardKey,
-    keyboard: SettingsKeyboard,
-    settingsViewModel: SettingsViewModel,
-    isScoreAvailable: Boolean,
-) {
-    val entries = menuEntries(settingsViewModel.expandedGroup.value)
-
-    when (key) {
-        KeyboardKey.UP -> keyboard.menuEntry = entries.moveCursor(keyboard.menuEntry, -1)
-        KeyboardKey.DOWN -> keyboard.menuEntry = entries.moveCursor(keyboard.menuEntry, 1)
-        KeyboardKey.LEFT, KeyboardKey.RIGHT -> {
-            toggleMenu(keyboard, settingsViewModel)
-            keyboard.isHoldBlocked = true
-        }
-
-        KeyboardKey.CONFIRM -> {
-            val entry = keyboard.menuEntry
-            if (entry == null) {
-                keyboard.menuEntry = entries.first()
-            } else {
-                keyboard.menuActions[entry]?.invoke()
-            }
-        }
-
-        KeyboardKey.MENU, KeyboardKey.BACK -> toggleMenu(keyboard, settingsViewModel)
-        KeyboardKey.SCORE -> toggleScore(keyboard, settingsViewModel, isScoreAvailable)
-
-        else -> {}
-    }
-}
-
-private fun onScoreKey(
-    key: KeyboardKey,
-    keyboard: SettingsKeyboard,
-    settingsViewModel: SettingsViewModel,
-) {
-    val scoreIndices = settingsViewModel.bestGameScores.value.indices.toList()
-
-    when (key) {
-        KeyboardKey.UP -> {
-            if (scoreIndices.isNotEmpty()) {
-                keyboard.scoreIndex = scoreIndices.moveCursor(keyboard.scoreIndex, -1)
-            }
-        }
-
-        KeyboardKey.DOWN -> {
-            if (scoreIndices.isNotEmpty()) {
-                keyboard.scoreIndex = scoreIndices.moveCursor(keyboard.scoreIndex, 1)
-            }
-        }
-
-        KeyboardKey.LEFT, KeyboardKey.RIGHT -> {
-            toggleScore(keyboard, settingsViewModel, isScoreAvailable = true)
-            keyboard.isHoldBlocked = true
-        }
-
-        KeyboardKey.CONFIRM -> {
-            val index = keyboard.scoreIndex
-            if (index == null) {
-                if (scoreIndices.isNotEmpty()) {
-                    keyboard.scoreIndex = scoreIndices.first()
-                }
-            } else {
-                keyboard.scoreActions[index]?.invoke()
-            }
-        }
-
-        KeyboardKey.SCORE, KeyboardKey.BACK -> toggleScore(keyboard, settingsViewModel, isScoreAvailable = true)
-        KeyboardKey.MENU -> toggleMenu(keyboard, settingsViewModel)
-
-        else -> {}
-    }
-}
-
-private fun menuEntries(expandedGroup: SettingsGroup?): List<MenuEntry> {
-    val entries = mutableListOf(
-        MenuEntry.LOGO,
-        MenuEntry.SHARE_GAME,
-        MenuEntry.RANDOM_GAME,
-        MenuEntry.HISTORY,
-        MenuEntry.GAME_SETTINGS
-    )
-    if (expandedGroup == SettingsGroup.GAME) {
-        entries += listOf(MenuEntry.FORM, MenuEntry.INPUT_DIRECTION, MenuEntry.INPUT_MODE)
-    }
-    entries += MenuEntry.APP_SETTINGS
-    if (expandedGroup == SettingsGroup.APP) {
-        entries += listOf(MenuEntry.THEME, MenuEntry.SOUND, MenuEntry.VIBRATION, MenuEntry.NOTIFICATION)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            entries += MenuEntry.LANGUAGE
-        }
-    }
-    entries += MenuEntry.SUPPORT
-    if (expandedGroup == SettingsGroup.SUPPORT) {
-        entries += listOf(MenuEntry.FEEDBACK, MenuEntry.RECOMMEND, MenuEntry.DONATE)
-    }
-    entries += listOf(MenuEntry.ABOUT, MenuEntry.RESET)
-    return entries
-}
-
-private fun lowerStart(range: IntRange): IntRange {
-    return if (range.first == 1) {
-        range.last..range.last
+private fun moveHandleOutward(range: IntRange, isLeftHandle: Boolean): IntRange {
+    val lowest = 1
+    val highest = 9
+    return if (isLeftHandle) {
+        if (range.first == lowest) range.last..range.last else (range.first - 1)..range.last
     } else {
-        (range.first - 1)..range.last
-    }
-}
-
-private fun raiseEnd(range: IntRange): IntRange {
-    return if (range.last == 9) {
-        range.first..range.first
-    } else {
-        range.first..(range.last + 1)
+        if (range.last == highest) range.first..range.first else range.first..(range.last + 1)
     }
 }

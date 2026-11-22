@@ -29,23 +29,22 @@ fun Modifier.gameKeyboardInput(
     onToggleInputDirection: () -> Unit,
     onToggleFormMode: () -> Unit,
     onClose: () -> Unit,
-): Modifier = keyboardInput(isGame = true) { key, event ->
+): Modifier = onGameKey { key ->
     val gameState = gameViewModel.gameState.value
     val isInputLocked = gameState.isShowingSolution || gameState.memoryPhase == MemoryPhase.FIRST_OPERAND
 
     when (key) {
-        KeyboardKey.DIGIT -> {
-            val digit = event.digit()
-            if (digit != null && !isInputLocked) {
+        is GameKey.Digit -> {
+            if (!isInputLocked) {
                 gameViewModel.playFeedback(FeedbackType.NUMPAD)
                 when (gameState.inputDirectionMode) {
-                    InputDirectionMode.LEFT_TO_RIGHT -> gameViewModel.addLastDigit(digit)
-                    InputDirectionMode.RIGHT_TO_LEFT -> gameViewModel.addFirstDigit(digit)
+                    InputDirectionMode.LEFT_TO_RIGHT -> gameViewModel.addLastDigit(key.value)
+                    InputDirectionMode.RIGHT_TO_LEFT -> gameViewModel.addFirstDigit(key.value)
                 }
             }
         }
 
-        KeyboardKey.DELETE -> {
+        GameKey.Delete -> {
             if (!isInputLocked) {
                 gameViewModel.playFeedback(FeedbackType.BACKSPACE)
                 when (gameState.inputDirectionMode) {
@@ -55,15 +54,14 @@ fun Modifier.gameKeyboardInput(
             }
         }
 
-        KeyboardKey.ENTER -> {
+        GameKey.Submit -> {
             if (!gameViewModel.disableEnterButton.value) {
                 gameViewModel.onEnter()
             }
         }
 
-        KeyboardKey.DIVISION -> onToggleInputDirection()
-        KeyboardKey.MULTIPLICATION -> onToggleFormMode()
-        KeyboardKey.BACK -> onClose()
-        else -> {}
+        GameKey.ToggleDirection -> onToggleInputDirection()
+        GameKey.ToggleLayout -> onToggleFormMode()
+        GameKey.Quit -> onClose()
     }
 }

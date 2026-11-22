@@ -38,7 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
-import com.helddertierwelt.mentalmath.presentation.keyboard.ResultButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.ResultKeyboard
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -76,7 +76,7 @@ fun ResultTopBar(
                     onClick = onShareClick,
                     modifier = Modifier
                         .padding(end = 16.dp)
-                        .keyboardCursor(keyboard.button == ResultButton.SHARE)
+                        .keyboardCursor(keyboard.position == ResultPosition.SHARE)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.share_24dp),

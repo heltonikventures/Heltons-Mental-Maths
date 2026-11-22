@@ -50,7 +50,7 @@ import com.helddertierwelt.mentalmath.presentation.component.history.HistoryDone
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryEntriesCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryHeadCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryTopBar
-import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.historyKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberHistoryKeyboard
@@ -157,7 +157,7 @@ fun HistoryScreen(
                     Spacer(modifier = Modifier.height(24.dp))
                     HistoryDoneButton(
                         buttonTextId = R.string.done,
-                        modifier = Modifier.keyboardCursor(keyboard.button == HistoryButton.DONE),
+                        modifier = Modifier.keyboardCursor(keyboard.position == HistoryPosition.DoneButton),
                         onClick = { finishHistory() }
                     )
                 }

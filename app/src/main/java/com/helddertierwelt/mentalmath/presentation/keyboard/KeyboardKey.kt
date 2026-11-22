@@ -18,134 +18,63 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.keyboard
 
-import androidx.compose.foundation.focusable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 
-enum class KeyboardKey {
-    UP, DOWN, LEFT, RIGHT, CONFIRM, ENTER, BACK, MENU, SCORE,
-    ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION, DIGIT, DELETE
+enum class NavigationKey {
+    UP, DOWN, LEFT, RIGHT, CONFIRM, ENTER, BACK,
+    LEFT_TOP_BUTTON, RIGHT_TOP_BUTTON,
+    ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION
 }
 
-fun Modifier.keyboardInput(
-    isGame: Boolean = false,
-    onTouch: () -> Unit = {},
-    onKey: (KeyboardKey, KeyEvent) -> Unit,
-): Modifier = composed {
-    val focusRequester = remember { FocusRequester() }
-
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-
-    Modifier
-        .pointerInput(Unit) {
-            awaitPointerEventScope {
-                while (true) {
-                    val event = awaitPointerEvent(PointerEventPass.Initial)
-                    if (event.type == PointerEventType.Press) {
-                        onTouch()
-                    }
-                }
-            }
-        }
-        .focusRequester(focusRequester)
-        .focusable()
-        .onPreviewKeyEvent { event ->
-            val keyboardKey = if (isGame) event.toGameKey() else event.toNavigationKey()
-            val repeatableKeys = if (isGame) {
-                listOf(KeyboardKey.DELETE)
-            } else {
-                listOf(KeyboardKey.UP, KeyboardKey.DOWN, KeyboardKey.LEFT, KeyboardKey.RIGHT)
-            }
-            val isRepeat = event.nativeKeyEvent.repeatCount > 0
-            if (keyboardKey != null && event.type == KeyEventType.KeyDown && (!isRepeat || keyboardKey in repeatableKeys)) {
-                onKey(keyboardKey, event)
-            }
-            keyboardKey != null || event.key == Key.Tab
-        }
+sealed interface GameKey {
+    data class Digit(val value: Int) : GameKey
+    data object Delete : GameKey
+    data object Submit : GameKey
+    data object ToggleDirection : GameKey
+    data object ToggleLayout : GameKey
+    data object Quit : GameKey
 }
 
-fun <T> List<T>.moveCursor(current: T?, step: Int): T {
-    val index = indexOf(current)
-    if (index == -1) {
-        return first()
-    }
-    return this[(index + step + size) % size]
-}
-
-fun KeyEvent.digit(): Int? {
-    return when (key) {
-        Key.Zero, Key.NumPad0 -> 0
-        Key.One, Key.NumPad1 -> 1
-        Key.Two, Key.NumPad2 -> 2
-        Key.Three, Key.NumPad3 -> 3
-        Key.Four, Key.NumPad4 -> 4
-        Key.Five, Key.NumPad5 -> 5
-        Key.Six, Key.NumPad6 -> 6
-        Key.Seven, Key.NumPad7 -> 7
-        Key.Eight, Key.NumPad8 -> 8
-        Key.Nine, Key.NumPad9 -> 9
-        else -> null
-    }
-}
-
-private fun KeyEvent.toOperationKey(): KeyboardKey? {
+fun KeyEvent.toNavigationKey(): NavigationKey? {
     val character = nativeKeyEvent.unicodeChar.toChar()
     return when {
-        character == '+' || key == Key.NumPadAdd -> KeyboardKey.ADDITION
-        character == '-' || key == Key.NumPadSubtract -> KeyboardKey.SUBTRACTION
-        character == '*' || key == Key.NumPadMultiply -> KeyboardKey.MULTIPLICATION
-        character == '/' || key == Key.NumPadDivide -> KeyboardKey.DIVISION
+        character == '+' || key == Key.NumPadAdd -> NavigationKey.ADDITION
+        character == '-' || key == Key.NumPadSubtract -> NavigationKey.SUBTRACTION
+        character == '*' || key == Key.NumPadMultiply -> NavigationKey.MULTIPLICATION
+        character == '/' || key == Key.NumPadDivide -> NavigationKey.DIVISION
+        key == Key.NumPad8 || key == Key.Eight || key == Key.W -> NavigationKey.UP
+        key == Key.NumPad2 || key == Key.Two || key == Key.S -> NavigationKey.DOWN
+        key == Key.NumPad4 || key == Key.Four || key == Key.A -> NavigationKey.LEFT
+        key == Key.NumPad6 || key == Key.Six || key == Key.D -> NavigationKey.RIGHT
+        key == Key.NumPad5 || key == Key.Five || key == Key.Spacebar -> NavigationKey.CONFIRM
+        key == Key.NumPad7 || key == Key.Seven || key == Key.Q -> NavigationKey.LEFT_TOP_BUTTON
+        key == Key.NumPad9 || key == Key.Nine || key == Key.E -> NavigationKey.RIGHT_TOP_BUTTON
+        key == Key.Enter || key == Key.NumPadEnter -> NavigationKey.ENTER
+        key == Key.Escape -> NavigationKey.BACK
         else -> null
     }
 }
 
-private fun KeyEvent.toNavigationKey(): KeyboardKey? {
-    return toOperationKey() ?: when (key) {
-        Key.NumPad8, Key.Eight, Key.W -> KeyboardKey.UP
-        Key.NumPad2, Key.Two, Key.S -> KeyboardKey.DOWN
-        Key.NumPad4, Key.Four, Key.A -> KeyboardKey.LEFT
-        Key.NumPad6, Key.Six, Key.D -> KeyboardKey.RIGHT
-        Key.NumPad5, Key.Five, Key.Spacebar -> KeyboardKey.CONFIRM
-        Key.NumPad7, Key.Seven, Key.Q -> KeyboardKey.MENU
-        Key.NumPad9, Key.Nine, Key.E -> KeyboardKey.SCORE
-        Key.Enter, Key.NumPadEnter -> KeyboardKey.ENTER
-        Key.Escape -> KeyboardKey.BACK
-        else -> null
-    }
-}
-
-private fun KeyEvent.toGameKey(): KeyboardKey? {
-    val operationKey = toOperationKey()
-    if (operationKey == KeyboardKey.SUBTRACTION) {
-        return KeyboardKey.DELETE
-    }
-    if (operationKey != null) {
-        return operationKey
-    }
-    if (digit() != null) {
-        return KeyboardKey.DIGIT
-    }
-    return when (key) {
-        Key.Backspace, Key.Delete -> KeyboardKey.DELETE
-        Key.Spacebar -> KeyboardKey.DIVISION
-        Key.Tab -> KeyboardKey.MULTIPLICATION
-        Key.Enter, Key.NumPadEnter -> KeyboardKey.ENTER
-        Key.Escape -> KeyboardKey.BACK
+fun KeyEvent.toGameKey(): GameKey? {
+    val character = nativeKeyEvent.unicodeChar.toChar()
+    return when {
+        character == '/' || key == Key.NumPadDivide || key == Key.Spacebar -> GameKey.ToggleDirection
+        character == '*' || key == Key.NumPadMultiply || key == Key.Tab -> GameKey.ToggleLayout
+        character == '-' || key == Key.NumPadSubtract || key == Key.Backspace || key == Key.Delete -> GameKey.Delete
+        key == Key.Zero || key == Key.NumPad0 -> GameKey.Digit(0)
+        key == Key.One || key == Key.NumPad1 -> GameKey.Digit(1)
+        key == Key.Two || key == Key.NumPad2 -> GameKey.Digit(2)
+        key == Key.Three || key == Key.NumPad3 -> GameKey.Digit(3)
+        key == Key.Four || key == Key.NumPad4 -> GameKey.Digit(4)
+        key == Key.Five || key == Key.NumPad5 -> GameKey.Digit(5)
+        key == Key.Six || key == Key.NumPad6 -> GameKey.Digit(6)
+        key == Key.Seven || key == Key.NumPad7 -> GameKey.Digit(7)
+        key == Key.Eight || key == Key.NumPad8 -> GameKey.Digit(8)
+        key == Key.Nine || key == Key.NumPad9 -> GameKey.Digit(9)
+        key == Key.Enter || key == Key.NumPadEnter -> GameKey.Submit
+        key == Key.Escape -> GameKey.Quit
         else -> null
     }
 }

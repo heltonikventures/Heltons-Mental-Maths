@@ -47,6 +47,7 @@ import com.helddertierwelt.mentalmath.presentation.component.result.summary.form
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatRange
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
 import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
@@ -115,7 +116,7 @@ fun HistoryEntriesCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp)
-                            .keyboardCursor(keyboard.markedEntryId(gameRecords) == game.id)
+                            .keyboardCursor(keyboard.position == HistoryPosition.Entry(game.id))
                             .clip(RoundedCornerShape(dimens.components.cornerRadius))
                             .clickable(enabled = isEnabled) { onClick(game.id) }
                     ) {

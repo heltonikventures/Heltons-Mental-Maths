@@ -79,7 +79,7 @@ import com.helddertierwelt.mentalmath.presentation.component.result.ResultTopBar
 import com.helddertierwelt.mentalmath.presentation.component.result.problems.ProblemsCard
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.SummaryCard
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
-import com.helddertierwelt.mentalmath.presentation.keyboard.ResultButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberResultKeyboard
 import com.helddertierwelt.mentalmath.presentation.keyboard.resultKeyboardInput
@@ -274,7 +274,7 @@ fun ResultScreen(
                     Spacer(modifier = Modifier.height(24.dp))
                     DoneButton(
                         buttonTextId = R.string.done,
-                        modifier = Modifier.keyboardCursor(keyboard.button == ResultButton.DONE),
+                        modifier = Modifier.keyboardCursor(keyboard.position == ResultPosition.DONE),
                         onClick = { finishResult() }
                     )
                 }

@@ -60,3 +60,8 @@ fun Modifier.keyboardCursor(isVisible: Boolean): Modifier = composed {
             }
         }
 }
+
+fun <T> List<T>.moveCursor(current: T, step: Int): T {
+    val index = indexOf(current)
+    return this[(index + step + size) % size]
+}

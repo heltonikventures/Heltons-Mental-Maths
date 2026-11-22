@@ -33,12 +33,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
-enum class ResultButton {
-    SHARE, DONATION, DONE
+enum class ResultPosition {
+    SHARE, LIST, DONATION, DONE
 }
 
 class ResultKeyboard {
-    var button by mutableStateOf<ResultButton?>(null)
+    var position by mutableStateOf(ResultPosition.LIST)
     var donationAction: (() -> Unit)? = null
 }
 
@@ -51,7 +51,7 @@ fun Modifier.donationEntry(keyboard: ResultKeyboard, onConfirm: () -> Unit): Mod
     SideEffect {
         keyboard.donationAction = onConfirm
     }
-    Modifier.keyboardCursor(keyboard.button == ResultButton.DONATION)
+    Modifier.keyboardCursor(keyboard.position == ResultPosition.DONATION)
 }
 
 fun Modifier.resultKeyboardInput(
@@ -64,74 +64,59 @@ fun Modifier.resultKeyboardInput(
     val coroutineScope = rememberCoroutineScope()
     val scrollStep = with(LocalDensity.current) { 96.dp.toPx() }
 
-    Modifier.keyboardInput(onTouch = { keyboard.button = null }) { key, _ ->
-        val hasDonation = keyboard.donationAction != null
+    Modifier.onNavigationKey(onTouch = { keyboard.position = ResultPosition.LIST }) { key ->
+        val position = keyboard.position
+        val positionsTopToBottom = mutableListOf<ResultPosition>()
+        if (isShareAvailable) {
+            positionsTopToBottom += ResultPosition.SHARE
+        }
+        positionsTopToBottom += ResultPosition.LIST
+        if (keyboard.donationAction != null) {
+            positionsTopToBottom += ResultPosition.DONATION
+        }
+        positionsTopToBottom += ResultPosition.DONE
 
         when (key) {
-            KeyboardKey.UP -> {
-                when (keyboard.button) {
-                    ResultButton.SHARE -> keyboard.button = ResultButton.DONE
-                    ResultButton.DONATION -> keyboard.button = null
-                    ResultButton.DONE -> {
-                        if (hasDonation) {
-                            keyboard.button = ResultButton.DONATION
-                        } else {
-                            keyboard.button = null
-                        }
-                    }
-                    null -> {
-                        if (scrollState.canScrollBackward) {
-                            coroutineScope.launch { scrollState.animateScrollBy(-scrollStep) }
-                        } else if (isShareAvailable) {
-                            keyboard.button = ResultButton.SHARE
-                        } else {
-                            keyboard.button = ResultButton.DONE
-                        }
-                    }
+            NavigationKey.UP -> {
+                if (position == ResultPosition.LIST && scrollState.canScrollBackward) {
+                    coroutineScope.launch { scrollState.animateScrollBy(-scrollStep) }
+                } else {
+                    keyboard.position = positionsTopToBottom.moveCursor(position, -1)
                 }
             }
 
-            KeyboardKey.DOWN -> {
-                when (keyboard.button) {
-                    ResultButton.SHARE -> keyboard.button = null
-                    ResultButton.DONATION -> keyboard.button = ResultButton.DONE
-                    ResultButton.DONE -> {
-                        if (isShareAvailable) {
-                            keyboard.button = ResultButton.SHARE
-                        } else {
-                            keyboard.button = null
-                        }
-                    }
-                    null -> {
-                        if (scrollState.canScrollForward) {
-                            coroutineScope.launch { scrollState.animateScrollBy(scrollStep) }
-                        } else if (hasDonation) {
-                            keyboard.button = ResultButton.DONATION
-                        } else {
-                            keyboard.button = ResultButton.DONE
-                        }
-                    }
+            NavigationKey.DOWN -> {
+                if (position == ResultPosition.LIST && scrollState.canScrollForward) {
+                    coroutineScope.launch { scrollState.animateScrollBy(scrollStep) }
+                } else {
+                    keyboard.position = positionsTopToBottom.moveCursor(position, 1)
                 }
             }
 
-            KeyboardKey.CONFIRM -> {
-                when (keyboard.button) {
-                    ResultButton.SHARE -> onShare()
-                    ResultButton.DONATION -> keyboard.donationAction?.invoke()
-                    ResultButton.DONE -> onDone()
-                    null -> {}
+            NavigationKey.CONFIRM -> {
+                when (position) {
+                    ResultPosition.SHARE -> onShare()
+                    ResultPosition.DONATION -> keyboard.donationAction?.invoke()
+                    ResultPosition.DONE -> onDone()
+                    ResultPosition.LIST -> {}
                 }
             }
 
-            KeyboardKey.ENTER, KeyboardKey.BACK -> onDone()
-
-            KeyboardKey.SCORE -> {
+            NavigationKey.RIGHT_TOP_BUTTON -> {
                 if (isShareAvailable) {
                     onShare()
                 }
             }
 
-            else -> {}
+            NavigationKey.ENTER, NavigationKey.BACK -> onDone()
+
+            NavigationKey.LEFT,
+            NavigationKey.RIGHT,
+            NavigationKey.LEFT_TOP_BUTTON,
+            NavigationKey.ADDITION,
+            NavigationKey.SUBTRACTION,
+            NavigationKey.MULTIPLICATION,
+            NavigationKey.DIVISION -> {}
         }
     }
 }
