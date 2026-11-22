@@ -67,7 +67,7 @@ fun ScoreList(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(end = 12.dp, top= 8.dp, bottom = 8.dp)
+                    .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
                     .scoreEntry(keyboard, index) {
                         if (isEnabled) {
                             onClick(gameScore)
