@@ -56,7 +56,7 @@ Display math problems horizontally or vertically. Set the input direction to lef
 Choose sound and vibration for clearer, more immediate responses during games. Both options can be enabled or disabled independently. Vibration may depend on your device or system settings.
 
 #### Keyboard Support
-You can control the app entirely with a hardware keyboard for quick and easy navigation and input. The [controls](https://codeberg.org/Mental-Math/MentalMath/src/branch/main/KEYBOARD.md) are designed for the numpad, but every action also works without one.
+You can control the app entirely with a hardware keyboard for quick and easy navigation and input. The [controls](#keyboard-controls) are designed for the numpad, but every action also works without one.
 
 #### Clean Design
 A simple and minimalist app design with no unnecessary elements or distractions, designed to keep your focus fully on mental math training. Supports both light and dark modes.
@@ -79,6 +79,47 @@ A simple and minimalist app design with no unnecessary elements or distractions,
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/11.png" alt="Main Screen" width="30%">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png" alt="Main Screen" width="30%">
 </p>
+
+## Keyboard Controls
+There are two key layouts, one for the numpad and one for keyboards without it, which can be mixed freely. The game screen has its own controls, because the digit keys are needed for your answers there.
+
+<table>
+<tr>
+<td valign="top">
+
+#### Navigation
+
+| Action | Numpad | Alternative |
+|---|---|---|
+| Move cursor | 8 / 2 / 4 / 6 | WASD |
+| Activate selected element | 5 | Space |
+| Left button in the top bar | 7 | Q |
+| Right button in the top bar | 9 | E |
+| Start, Done, Confirm | Enter | Enter |
+| Back, Close, Cancel | Esc | Esc |
+| Toggle an operation | + − * / | + − * / |
+
+</td>
+<td valign="top">
+
+#### Game Screen
+
+| Action | Numpad | Alternative |
+|---|---|---|
+| Enter a digit | 0–9 | 0–9 (number row) |
+| Delete a digit | − | Backspace, Delete |
+| Submit, Skip, Continue | Enter | Enter |
+| Switch input direction | / | Space |
+| Switch problem layout | * | Tab |
+| Quit / Finish Game | Esc | Esc |
+
+</td>
+</tr>
+</table>
+
+• On a difficulty slider, 4 moves the left handle to the left and 6 the right handle to the right. Past its end, a handle jumps to the other one, so every range can be set. 5 toggles the operation.  
+• The cursor appears with the first navigation key and disappears on touch. Holding a key keeps it moving, and at the end it continues from the other end.  
+• In the history, 7 / Q switches the mode filter on the far left instead, since there is no left button.  
 
 ## Certificate Verification
 To verify the APK’s authenticity, compare the SHA-256 fingerprint of its signing certificate with the values below. A matching fingerprint confirms that the APK was signed with an official developer key.
