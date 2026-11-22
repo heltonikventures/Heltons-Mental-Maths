@@ -118,7 +118,7 @@ There are two key layouts, one for the numpad and one for keyboards without it, 
 </table>
 
 • The cursor appears with the first navigation key and disappears on touch. Holding a key keeps it moving, and at the end it continues from the other end.  
-• On a difficulty slider, 4 moves the left handle to the left and 6 the right handle to the right. Past its end, a handle jumps to the other one, so every range can be set. 5 toggles the operation.  
+• On a difficulty slider, 4 / A moves the left handle to the left and 6 / D the right handle to the right. Past its end, a handle jumps to the other one, so every range can be set. 5 / Space toggles the operation.  
 • In the history, 7 / Q switches the mode filter on the far left instead, since there is no left button.  
 
 ## Certificate Verification
