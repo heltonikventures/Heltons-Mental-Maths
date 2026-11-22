@@ -1,10 +1,11 @@
 - New Training Mode: train as long as you want with 0 to 3 or unlimited retries. If you can't solve a problem, the solution is shown
 - New Memory Mode: the numbers appear one after the other, then disappear. Solve the problem from memory with 3 lives
+- Keyboard Support: the whole app can be controlled with a hardware keyboard. Controls can be found on the website (“About” in the menu)
 - History Filter: tap the icons at the top to filter by game mode and operations
-- Linked games can no longer be replayed after closing the app
-- Games now continue with the same problems after the app process was killed in the background (rare but possible)
 - Donation hint: a short line below the problems on the result screen and a thank-you pop-up every 50 completed games
 - Sound is now enabled by default for new installations
+- Linked games can no longer be replayed after closing the app
+- Games now continue with the same problems after the app process was killed in the background (rare but possible)
 - Buttons, titles and dialogs now always use the app font Roboto instead of the system font of the device
 - Made pressed buttons more visible in light mode
 - Major refactoring of the internal game logic
