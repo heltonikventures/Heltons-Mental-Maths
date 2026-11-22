@@ -18,6 +18,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.keyboard
 
+import android.widget.Toast
 import androidx.compose.foundation.focusable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -34,30 +35,44 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.helddertierwelt.mentalmath.R
+
+private var isKeyboardControlsToastShown = false
 
 fun Modifier.onNavigationKey(
     onTouch: () -> Unit,
     isCursorVisible: () -> Boolean = { true },
     showCursor: () -> Unit = {},
     onKey: (NavigationKey) -> Unit,
-): Modifier = keyboardInput(onTouch) { event ->
-    val key = event.toNavigationKey()
-    val directionKeys = listOf(NavigationKey.UP, NavigationKey.DOWN, NavigationKey.LEFT, NavigationKey.RIGHT)
-    val cursorKeys = directionKeys + NavigationKey.CONFIRM
-    val isFirstPress = event.nativeKeyEvent.repeatCount == 0
+): Modifier = composed {
+    val context = LocalContext.current
+    val keyboardControlsToastText = stringResource(R.string.keyboard_controls_toast_text)
 
-    if (key != null && event.type == KeyEventType.KeyDown) {
-        if (key in cursorKeys && !isCursorVisible()) {
-            if (isFirstPress) {
-                showCursor()
+    keyboardInput(onTouch) { event ->
+        val key = event.toNavigationKey()
+        val directionKeys = listOf(NavigationKey.UP, NavigationKey.DOWN, NavigationKey.LEFT, NavigationKey.RIGHT)
+        val cursorKeys = directionKeys + NavigationKey.CONFIRM
+        val isFirstPress = event.nativeKeyEvent.repeatCount == 0
+
+        if (key != null && event.type == KeyEventType.KeyDown) {
+            if (key in cursorKeys && !isCursorVisible()) {
+                if (isFirstPress) {
+                    showCursor()
+                    if (!isKeyboardControlsToastShown) {
+                        isKeyboardControlsToastShown = true
+                        Toast.makeText(context, keyboardControlsToastText, Toast.LENGTH_LONG).show()
+                    }
+                }
+            } else if (isFirstPress || key in directionKeys) {
+                onKey(key)
             }
-        } else if (isFirstPress || key in directionKeys) {
-            onKey(key)
         }
-    }
 
-    val preventsSystemFocusNavigation = event.key == Key.Tab
-    key != null || preventsSystemFocusNavigation
+        val preventsSystemFocusNavigation = event.key == Key.Tab
+        key != null || preventsSystemFocusNavigation
+    }
 }
 
 fun Modifier.onGameKey(onKey: (GameKey) -> Unit): Modifier = keyboardInput(onTouch = {}) { event ->

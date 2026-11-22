@@ -41,6 +41,7 @@
     <string name="no_browser">Nijedna aplikacija nije dostupna za otvaranje ovog linka.</string>
     <string name="no_share">Nijedna aplikacija nije dostupna za deljenje ovog sadržaja.</string>
     <string name="no_app_store">Nijedna prodavnica aplikacija nije dostupna za otvaranje ove stranice.</string>
+    <string name="keyboard_controls_toast_text">Upravljanje tastaturom: pogledaj „O aplikaciji” u meniju.</string>
     <string name="no_mail">Nijedna aplikacija nije dostupna za slanje imejlova.</string>
     <string name="game_settings">Postavke igre</string>
     <string name="app_settings">Postavke aplikacije</string>

@@ -41,6 +41,7 @@
     <string name="no_browser">Keine App verfügbar, um diesen Link zu öffnen.</string>
     <string name="no_share">Keine App verfügbar, um diesen Inhalt zu teilen.</string>
     <string name="no_app_store">Kein App Store verfügbar, um diese Seite zu öffnen.</string>
+    <string name="keyboard_controls_toast_text">Tastatursteuerung: siehe „Über die App“ im Menü.</string>
     <string name="no_mail">Keine App verfügbar, um E-Mails zu senden.</string>
     <string name="game_settings">Spiel Einstellungen</string>
     <string name="app_settings">App Einstellungen</string>

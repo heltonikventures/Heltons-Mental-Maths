@@ -91,6 +91,7 @@ Thank you for contributing!
     <string name="no_browser">No app available to open this link.</string>
     <string name="no_share">No app available to share this content.</string>
     <string name="no_app_store">No app store available to open this page.</string>
+    <string name="keyboard_controls_toast_text">Keyboard controls: see About in the menu.</string>
     <string name="no_mail">No app available to send emails.</string>
     <string name="game_settings">Game Settings</string>
     <string name="app_settings">App Settings</string>

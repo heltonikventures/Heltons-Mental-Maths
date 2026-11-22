@@ -41,6 +41,7 @@
     <string name="no_browser">لا يوجد تطبيق متاح لفتح هذا الرابط.</string>
     <string name="no_share">لا يوجد تطبيق متاح لمشاركة هذا المحتوى.</string>
     <string name="no_app_store">لا توجد سوق تطبيقات متاحة لفتح هذه الصفحة.</string>
+    <string name="keyboard_controls_toast_text">التحكم بلوحة المفاتيح: انظر «حول التطبيق» في القائمة.</string>
     <string name="no_mail">لا يوجد تطبيق متاح لإرسال رسائل البريد الإلكتروني.</string>
     <string name="game_settings">إعدادات اللعبة</string>
     <string name="app_settings">إعدادات التطبيق</string>

@@ -41,6 +41,7 @@
     <string name="no_browser">Nincs elérhető alkalmazás a hivatkozás megnyitásához.</string>
     <string name="no_share">Nincs elérhető alkalmazás a tartalom megosztásához.</string>
     <string name="no_app_store">Nincs elérhető alkalmazásbolt az oldal megnyitásához.</string>
+    <string name="keyboard_controls_toast_text">Billentyűzetes vezérlés: lásd a „Rólunk” pontot a menüben.</string>
     <string name="no_mail">Nincs elérhető alkalmazás e-mailek küldéséhez.</string>
     <string name="game_settings">Játékbeállítások</string>
     <string name="app_settings">Alkalmazásbeállítások</string>

@@ -32,6 +32,7 @@
     <string name="recommend">Rekomendasi</string>
     <string name="donate">Donasi</string>
     <string name="reset_app">Reset App</string>
+    <string name="keyboard_controls_toast_text">Kontrol keyboard: lihat “Tentang” di menu.</string>
     <!-- Settings Screen: Leaderboard -->
     <!-- Game Screen -->
     <string name="rtl_toast">Tombol Kanan-Kiri</string>

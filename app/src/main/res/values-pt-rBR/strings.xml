@@ -41,6 +41,7 @@
     <string name="no_browser">Nenhum app disponível para abrir o link.</string>
     <string name="no_share">Nenhum app disponível para compartilhar este conteúdo.</string>
     <string name="no_app_store">Nenhuma loja de aplicativos para abrir esta página.</string>
+    <string name="keyboard_controls_toast_text">Controles do teclado: veja “Sobre” no menu.</string>
     <string name="no_mail">Nenhum app disponível para enviar emails.</string>
     <string name="game_settings">Configurações do Jogo</string>
     <string name="app_settings">Configurações do App</string>

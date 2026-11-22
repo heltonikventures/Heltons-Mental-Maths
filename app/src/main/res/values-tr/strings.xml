@@ -41,6 +41,7 @@
     <string name="no_browser">Bu bağlantıyı açacak bir uygulama yok.</string>
     <string name="no_share">Bu içeriği paylaşacak bir uygulama yok.</string>
     <string name="no_app_store">Bu sayfayı açacak bir uygulama mağazası yok.</string>
+    <string name="keyboard_controls_toast_text">Klavye kontrolleri: menüdeki “Hakkında” bölümüne bak.</string>
     <string name="no_mail">E-posta gönderecek bir uygulama yok.</string>
     <string name="game_settings">Oyun Ayarları</string>
     <string name="app_settings">Uygulama Ayarları</string>

@@ -41,6 +41,7 @@
     <string name="no_browser">এই লিঙ্কটি খোলার জন্য কোনো অ্যাপ নেই।</string>
     <string name="no_share">এই কন্টেন্ট শেয়ার করার জন্য কোনো অ্যাপ নেই।</string>
     <string name="no_app_store">এই পেজটি খোলার জন্য কোনো অ্যাপ স্টোর নেই।</string>
+    <string name="keyboard_controls_toast_text">কীবোর্ড নিয়ন্ত্রণ: মেনুতে “সম্পর্কে” দেখুন।</string>
     <string name="no_mail">ইমেল পাঠানোর জন্য কোনো অ্যাপ নেই।</string>
     <string name="game_settings">গেমের সেটিংস</string>
     <string name="app_settings">অ্যাপের সেটিংস</string>

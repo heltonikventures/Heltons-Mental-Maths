@@ -38,6 +38,7 @@
     <string name="unknown_error">Objevila se neočekávaná chyba.</string>
     <string name="no_browser">Nenalezena žádná aplikace pro otevření odkazu.</string>
     <string name="no_share">Nenalezena žádná aplikace pro otevření tohoto obsahu.</string>
+    <string name="keyboard_controls_toast_text">Ovládání klávesnicí: viz „Zjistit více“ v nabídce.</string>
     <string name="game_settings">Nastavení hry</string>
     <string name="app_settings">Nastavení aplikace</string>
     <string name="support">Podpořit</string>
