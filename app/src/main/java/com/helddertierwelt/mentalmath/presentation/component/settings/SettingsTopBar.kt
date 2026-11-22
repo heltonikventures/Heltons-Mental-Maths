@@ -33,6 +33,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsRow
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,6 +46,7 @@ fun SettingsTopBar(
     scoreEnabled: Boolean,
     isGreyedOut: Boolean,
     isScoreUnavailable: Boolean,
+    keyboard: SettingsKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     TopAppBar(
@@ -56,7 +60,9 @@ fun SettingsTopBar(
         navigationIcon = {
             IconButton(
                 onClick = onMenuClick,
-                modifier = Modifier.padding(start = 16.dp)
+                modifier = Modifier
+                    .padding(start = 16.dp)
+                    .keyboardCursor(keyboard.row == SettingsRow.MENU)
             ) {
                 Icon(
                     painterResource(R.drawable.menu_24dp),
@@ -70,7 +76,9 @@ fun SettingsTopBar(
             IconButton(
                 enabled = scoreEnabled,
                 onClick = onScoreClick,
-                modifier = Modifier.padding(end = 16.dp)
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .keyboardCursor(keyboard.row == SettingsRow.SCORE)
             ) {
                 Icon(
                     painterResource(if (isScoreUnavailable) R.drawable.leaderboard_off_24dp else R.drawable.leaderboard_24dp),

@@ -41,7 +41,8 @@ import com.helddertierwelt.mentalmath.presentation.theme.green
 fun StartButton(
     onClick: () -> Unit,
     isEnabled: Boolean,
-    isClicked: Boolean
+    isClicked: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val dimens = MentalMathTheme.dimens
     Button(
@@ -57,7 +58,7 @@ fun StartButton(
                 alpha = 0.38f
             ),
         ),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(dimens.components.button)
     ) {

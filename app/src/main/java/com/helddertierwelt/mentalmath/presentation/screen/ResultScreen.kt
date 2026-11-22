@@ -63,22 +63,26 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGamePopUpInfo
-import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.MemoryCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.SurvivalCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.TrainingCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.result.DoneButton
-import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.result.ResultTopBar
 import com.helddertierwelt.mentalmath.presentation.component.result.problems.ProblemsCard
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.SummaryCard
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
+import com.helddertierwelt.mentalmath.presentation.keyboard.rememberResultKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.resultKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import kotlinx.coroutines.launch
 import java.io.File
@@ -97,6 +101,7 @@ fun ResultScreen(
     val resultViewModel: ResultViewModel = hiltViewModel(viewModelStoreOwner)
 
     // variables
+    val keyboard = rememberResultKeyboard()
     val shareChallengeText = stringResource(R.string.share_challenge)
     var statsCardCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var hasCapturedCoordinates by remember { mutableStateOf(false) }
@@ -184,32 +189,47 @@ fun ResultScreen(
         }
     }
 
+    fun shareChallenge() {
+        resultViewModel.playFeedback(FeedbackType.TAP)
+        coroutineScope.launch {
+            scrollState.animateScrollTo(0)
+            val bitmap = captureSettingsCardBitmap()
+            if (bitmap != null) {
+                shareResult(
+                    context,
+                    bitmap,
+                    AppLocale.format(
+                        shareChallengeText,
+                        formatScore(resultGameRecord.activeScore),
+                        resultGameRecord.seed,
+                        createLink()
+                    )
+                )
+            } else {
+                Log.e("StatisticsScreen", "Bitmap could not be captured")
+            }
+        }
+    }
+
+    fun finishResult() {
+        resultViewModel.playFeedback(FeedbackType.TAP)
+        navigateBack()
+    }
+
     Scaffold(
+        modifier = Modifier.resultKeyboardInput(
+            keyboard = keyboard,
+            scrollState = scrollState,
+            isShareAvailable = resultGameRecord.gameMode != GameMode.TRAINING,
+            onDone = { finishResult() },
+            onShare = { shareChallenge() },
+        ),
         topBar = {
             ResultTopBar(
                 R.string.result,
                 showShare = resultGameRecord.gameMode != GameMode.TRAINING,
-                onShareClick = {
-                    resultViewModel.playFeedback(FeedbackType.TAP)
-                    coroutineScope.launch {
-                        scrollState.animateScrollTo(0)
-                        val bitmap = captureSettingsCardBitmap()
-                        if (bitmap != null) {
-                            shareResult(
-                                context,
-                                bitmap,
-                                AppLocale.format(
-                                    shareChallengeText,
-                                    formatScore(resultGameRecord.activeScore),
-                                    resultGameRecord.seed,
-                                    createLink()
-                                )
-                            )
-                        } else {
-                            Log.e("StatisticsScreen", "Bitmap could not be captured")
-                        }
-                    }
-                }
+                onShareClick = { shareChallenge() },
+                keyboard = keyboard,
             )
         },
         content = { padding ->
@@ -247,17 +267,15 @@ fun ResultScreen(
                         ProblemsCard(
                             solvedProblems = resultGameRecord.solvedProblems,
                             gameMode = resultGameRecord.gameMode,
-                            modeLimit = resultGameRecord.modeLimit
+                            modeLimit = resultGameRecord.modeLimit,
+                            keyboard = keyboard,
                         )
                     }
                     Spacer(modifier = Modifier.height(24.dp))
                     DoneButton(
                         buttonTextId = R.string.done,
-                        modifier = Modifier,
-                        onClick = {
-                            resultViewModel.playFeedback(FeedbackType.TAP)
-                            navigateBack()
-                        }
+                        modifier = Modifier.keyboardCursor(keyboard.button == ResultButton.DONE),
+                        onClick = { finishResult() }
                     )
                 }
             }

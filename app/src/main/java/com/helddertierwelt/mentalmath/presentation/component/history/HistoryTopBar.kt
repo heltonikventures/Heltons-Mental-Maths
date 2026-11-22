@@ -39,14 +39,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryTopBar(
     titleId: Int,
-    onClick: (SortMode) -> Unit,
-    currentSortMode: SortMode
+    onClick: () -> Unit,
+    currentSortMode: SortMode,
+    keyboard: HistoryKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     val modeIconPairs = listOf(
@@ -75,11 +79,9 @@ fun HistoryTopBar(
             Row(
                 modifier = Modifier
                     .padding(16.dp)
+                    .keyboardCursor(keyboard.button == HistoryButton.SORT)
                     .clip(RoundedCornerShape(dimens.components.cornerRadius))
-                    .clickable {
-                        val nextIndex = (currentIndex + 1) % modes.size
-                        onClick(modes[nextIndex])
-                    },
+                    .clickable { onClick() },
             ) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(

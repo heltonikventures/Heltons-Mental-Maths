@@ -44,6 +44,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.menuEntry
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
@@ -52,6 +55,8 @@ fun ExpandableMenuGroup(
     iconResId: Int,
     isExpanded: Boolean,
     onToggle: () -> Unit,
+    keyboard: SettingsKeyboard,
+    entry: MenuEntry,
     content: @Composable () -> Unit,
     color: Color = MaterialTheme.colorScheme.onPrimary,
 ) {
@@ -63,6 +68,7 @@ fun ExpandableMenuGroup(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 8.dp)
+                .menuEntry(keyboard, entry, onToggle)
                 .clip(RoundedCornerShape(dimens.components.cornerRadius))
                 .clickable(onClick = onToggle)
                 .animateContentSize(),

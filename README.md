@@ -55,6 +55,9 @@ Display math problems horizontally or vertically. Set the input direction to lef
 #### Sound & Vibration
 Choose sound and vibration for clearer, more immediate responses during games. Both options can be enabled or disabled independently. Vibration may depend on your device or system settings.
 
+#### Keyboard Support
+You can control the app entirely with a hardware keyboard for quick and easy navigation and input. The [controls](https://codeberg.org/Mental-Math/MentalMath/src/branch/main/KEYBOARD.md) are designed for the numpad, but every action also works without one.
+
 #### Clean Design
 A simple and minimalist app design with no unnecessary elements or distractions, designed to keep your focus fully on mental math training. Supports both light and dark modes.
 

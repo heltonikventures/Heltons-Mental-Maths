@@ -38,6 +38,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.menuEntry
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
@@ -45,6 +48,8 @@ fun ActionRow(
     @DrawableRes iconResId: Int,
     contentDescription: String,
     text: String,
+    keyboard: SettingsKeyboard,
+    entry: MenuEntry,
     color: Color = MaterialTheme.colorScheme.onPrimary,
     isEnabled: Boolean = true,
     onClick: () -> Unit
@@ -54,6 +59,11 @@ fun ActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 8.dp)
+            .menuEntry(keyboard, entry) {
+                if (isEnabled) {
+                    onClick()
+                }
+            }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable(
                 enabled = isEnabled,

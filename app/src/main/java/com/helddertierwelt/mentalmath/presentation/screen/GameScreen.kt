@@ -67,6 +67,7 @@ import com.helddertierwelt.mentalmath.presentation.component.game.ProblemInput
 import com.helddertierwelt.mentalmath.presentation.component.game.QuickToastHost
 import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.component.popup.QuitGamePopUp
+import com.helddertierwelt.mentalmath.presentation.keyboard.gameKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 import com.helddertierwelt.mentalmath.presentation.viewmodel.GameViewModel
@@ -102,6 +103,37 @@ fun GameScreen(
     val ltrMessage = stringResource(R.string.ltr_toast)
     val horizontalLayoutMessage = stringResource(R.string.horizontal_toast)
     val verticalLayoutMessage = stringResource(R.string.vertical_toast)
+
+    fun closeGame() {
+        if (gameState.gameMode == GameMode.TRAINING && gameState.totalAnswers > 0) {
+            gameViewModel.playFeedback(FeedbackType.TAP)
+            gameViewModel.endGame()
+        } else {
+            gameViewModel.cancelGame()
+            navController.navigate("settings") {
+                popUpTo(0) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
+
+    fun toggleInputDirection() {
+        val inputDirectionModeUpdated = gameViewModel.toggleInputDirection()
+        val message = when (inputDirectionModeUpdated) {
+            InputDirectionMode.RIGHT_TO_LEFT -> rtlMessage
+            InputDirectionMode.LEFT_TO_RIGHT -> ltrMessage
+        }
+        toastEvent = ToastEvent(message)
+    }
+
+    fun toggleFormMode() {
+        val formModeUpdated = gameViewModel.toggleFormMode()
+        val message = when (formModeUpdated) {
+            FormMode.VERTICAL -> verticalLayoutMessage
+            FormMode.HORIZONTAL -> horizontalLayoutMessage
+        }
+        toastEvent = ToastEvent(message)
+    }
 
     LaunchedEffect(Unit) {
         gameViewModel.startTimerIfNeeded()
@@ -141,23 +173,18 @@ fun GameScreen(
     }
 
     Scaffold(
+        modifier = Modifier.gameKeyboardInput(
+            gameViewModel = gameViewModel,
+            onToggleInputDirection = { toggleInputDirection() },
+            onToggleFormMode = { toggleFormMode() },
+            onClose = { closeGame() },
+        ),
         topBar = {
             Column {
                 GameTopBar(
                     gameState = gameState,
                     isProblemHidden = hideOperand1 && hideOperand2,
-                    onClose = {
-                        if (gameState.gameMode == GameMode.TRAINING && gameState.totalAnswers > 0) {
-                            gameViewModel.playFeedback(FeedbackType.TAP)
-                            gameViewModel.endGame()
-                        } else {
-                            gameViewModel.cancelGame()
-                            navController.navigate("settings") {
-                                popUpTo(0) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        }
-                    },
+                    onClose = { closeGame() },
                 )
                 LinearProgressIndicator(
                     // the collected state is passed, otherwise compose could keep the lambda and not redraw the bar
@@ -216,22 +243,8 @@ fun GameScreen(
                                     problemStatus = gameState.problemStatus,
                                     inputDirectionMode = inputDirectionMode,
                                     formMode = formMode,
-                                    onInputClick = {
-                                        val inputDirectionModeUpdated = gameViewModel.toggleInputDirection()
-                                        val message = when (inputDirectionModeUpdated) {
-                                            InputDirectionMode.RIGHT_TO_LEFT -> rtlMessage
-                                            InputDirectionMode.LEFT_TO_RIGHT -> ltrMessage
-                                        }
-                                        toastEvent = ToastEvent(message)
-                                    },
-                                    onProblemClick = {
-                                        val formModeUpdated = gameViewModel.toggleFormMode()
-                                        val message = when (formModeUpdated) {
-                                            FormMode.VERTICAL -> verticalLayoutMessage
-                                            FormMode.HORIZONTAL -> horizontalLayoutMessage
-                                        }
-                                        toastEvent = ToastEvent(message)
-                                    }
+                                    onInputClick = { toggleInputDirection() },
+                                    onProblemClick = { toggleFormMode() }
                                 )
                             }
                         }

@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
@@ -43,12 +44,14 @@ fun FilterIcon(
     iconId: Int,
     tint: Color,
     isMarked: Boolean,
+    hasKeyboardCursor: Boolean,
     onClick: () -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
+            .keyboardCursor(hasKeyboardCursor)
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable { onClick() }
             .padding(6.dp)

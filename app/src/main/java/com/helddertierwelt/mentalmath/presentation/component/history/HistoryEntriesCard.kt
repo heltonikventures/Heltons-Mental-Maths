@@ -46,48 +46,19 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatPercentage
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatRange
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
 fun HistoryEntriesCard(
     gameRecords: List<GameRecord>,
+    hasGames: Boolean,
     onClick: (Int) -> Unit,
+    keyboard: HistoryKeyboard,
     isEnabled: Boolean = true,
-    currentSortMode: SortMode,
-    modeFilter: GameMode?,
-    operationFilter: Set<Operation>,
 ) {
     val dimens = MentalMathTheme.dimens
-    fun sortGameRecords(records: List<GameRecord>, ascending: Boolean): List<GameRecord> {
-        val descending = records.sortedWith(
-            compareBy<GameRecord> { it.gameMode }
-                .thenByDescending { it.modeLimit }
-                .thenByDescending { it.additionRangeEnd }
-                .thenByDescending { it.additionRangeStart }
-                .thenByDescending { it.subtractionRangeEnd }
-                .thenByDescending { it.subtractionRangeStart }
-                .thenByDescending { it.multiplicationRangeEnd }
-                .thenByDescending { it.multiplicationRangeStart }
-                .thenByDescending { it.divisionRangeEnd }
-                .thenByDescending { it.divisionRangeStart }
-                .thenByDescending { it.activeScore }
-        )
-        return if (ascending) descending.asReversed() else descending
-    }
-
-    val filteredGameRecords = gameRecords.filter { game ->
-        val activeOperations = Operation.entries.filter { game.rangeOf(it) != null }.toSet()
-        val modeMatches = modeFilter == null || game.gameMode == modeFilter
-        val operationsMatch = operationFilter.isEmpty() || activeOperations == operationFilter
-        modeMatches && operationsMatch
-    }
-
-    val gameRecordsForHistory = when (currentSortMode) {
-        SortMode.TIME_DESCENDING -> filteredGameRecords
-        SortMode.TIME_ASCENDING -> filteredGameRecords.asReversed()
-        SortMode.SETTINGS_DESCENDING -> sortGameRecords(filteredGameRecords, ascending = false)
-        SortMode.SETTINGS_ASCENDING -> sortGameRecords(filteredGameRecords, ascending = true)
-    }
     Card(
         shape = RoundedCornerShape(bottomStart = dimens.components.cardCornerRadius, bottomEnd = dimens.components.cardCornerRadius),
         modifier = Modifier.fillMaxWidth(),
@@ -97,8 +68,8 @@ fun HistoryEntriesCard(
         )
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (gameRecordsForHistory.isEmpty()) {
-                val emptyTextId = if (gameRecords.isEmpty()) R.string.no_games else R.string.no_matching_games
+            if (gameRecords.isEmpty()) {
+                val emptyTextId = if (hasGames) R.string.no_matching_games else R.string.no_games
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -113,7 +84,7 @@ fun HistoryEntriesCard(
                     )
                 }
             } else {
-                gameRecordsForHistory.forEachIndexed { index, game ->
+                gameRecords.forEachIndexed { index, game ->
                     val limit = when (game.gameMode) {
                         GameMode.PROBLEMS -> "${game.modeLimit * GameLimits.PROBLEMS_PER_LIMIT}"
                         GameMode.TIMED -> "${game.modeLimit * GameLimits.TIMED_MINUTES_PER_LIMIT}:00"
@@ -144,6 +115,7 @@ fun HistoryEntriesCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .keyboardCursor(keyboard.markedEntryId(gameRecords) == game.id)
                             .clip(RoundedCornerShape(dimens.components.cornerRadius))
                             .clickable(enabled = isEnabled) { onClick(game.id) }
                     ) {

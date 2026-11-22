@@ -50,6 +50,10 @@ import com.helddertierwelt.mentalmath.presentation.component.history.HistoryDone
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryEntriesCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryHeadCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryTopBar
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.historyKeyboardInput
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
+import com.helddertierwelt.mentalmath.presentation.keyboard.rememberHistoryKeyboard
 import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 
@@ -69,6 +73,7 @@ fun HistoryScreen(
     val isEntryClicked = historyViewModel.isEntryClicked.collectAsState().value
     val modeFilter = historyViewModel.modeFilter.collectAsState().value
     val operationFilter = historyViewModel.operationFilter.collectAsState().value
+    val filteredAndSortedGames = historyViewModel.filteredAndSortedGames()
 
     fun navigateBack() {
         navController.navigate("settings") {
@@ -77,19 +82,40 @@ fun HistoryScreen(
         }
     }
 
+    fun openEntry(gameRecordId: Int) {
+        historyViewModel.playFeedback(FeedbackType.TAP)
+        historyViewModel.setIsEntryClicked(true)
+        resultViewModel.setNavigatedFromHistory(true)
+        resultViewModel.setLoadedGameRecord(gameRecordId)
+        resultViewModel.setShowLoadedGameRecord(true)
+        resultViewModel.closeAllPopUps()
+        navController.navigate("result")
+    }
+
+    fun finishHistory() {
+        historyViewModel.playFeedback(FeedbackType.TAP)
+        navigateBack()
+    }
+
+    val keyboard = rememberHistoryKeyboard()
+
     LaunchedEffect(Unit) {
         historyViewModel.setIsEntryClicked(false)
     }
 
     Scaffold(
+        modifier = Modifier.historyKeyboardInput(
+            keyboard = keyboard,
+            historyViewModel = historyViewModel,
+            onOpenEntry = { openEntry(it) },
+            onDone = { finishHistory() },
+        ),
         topBar = {
             HistoryTopBar(
                 R.string.history,
-                onClick = {
-                    historyViewModel.playFeedback(FeedbackType.TAP)
-                    historyViewModel.setSortMode(it)
-                },
-                currentSortMode = currentSortMode
+                onClick = { historyViewModel.selectNextSortMode() },
+                currentSortMode = currentSortMode,
+                keyboard = keyboard,
             )
         },
         content = { padding ->
@@ -107,18 +133,9 @@ fun HistoryScreen(
                     HistoryHeadCard(
                         modeFilter = modeFilter,
                         operationFilter = operationFilter,
-                        onModeClick = {
-                            historyViewModel.playFeedback(FeedbackType.TAP)
-                            historyViewModel.selectNextModeFilter()
-                        },
-                        onOperationClick = { operation ->
-                            if (operation in operationFilter) {
-                                historyViewModel.playFeedback(FeedbackType.DISABLE)
-                            } else {
-                                historyViewModel.playFeedback(FeedbackType.ENABLE)
-                            }
-                            historyViewModel.toggleOperationFilter(operation)
-                        }
+                        onModeClick = { historyViewModel.selectNextModeFilter() },
+                        onOperationClick = { historyViewModel.toggleOperationFilter(it) },
+                        keyboard = keyboard,
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Column(
@@ -130,30 +147,18 @@ fun HistoryScreen(
                             .weight(1f)
                     ) {
                         HistoryEntriesCard(
-                            gameRecords = allGames,
-                            currentSortMode = currentSortMode,
-                            modeFilter = modeFilter,
-                            operationFilter = operationFilter,
+                            gameRecords = filteredAndSortedGames,
+                            hasGames = allGames.isNotEmpty(),
                             isEnabled = !isEntryClicked,
-                            onClick = { gameRecordId ->
-                                historyViewModel.playFeedback(FeedbackType.TAP)
-                                historyViewModel.setIsEntryClicked(true)
-                                resultViewModel.setNavigatedFromHistory(true)
-                                resultViewModel.setLoadedGameRecord(gameRecordId)
-                                resultViewModel.setShowLoadedGameRecord(true)
-                                resultViewModel.closeAllPopUps()
-                                navController.navigate("result")
-                            }
+                            onClick = { openEntry(it) },
+                            keyboard = keyboard,
                         )
                     }
                     Spacer(modifier = Modifier.height(24.dp))
                     HistoryDoneButton(
                         buttonTextId = R.string.done,
-                        modifier = Modifier,
-                        onClick = {
-                            historyViewModel.playFeedback(FeedbackType.TAP)
-                            navigateBack()
-                        }
+                        modifier = Modifier.keyboardCursor(keyboard.button == HistoryButton.DONE),
+                        onClick = { finishHistory() }
                     )
                 }
             }

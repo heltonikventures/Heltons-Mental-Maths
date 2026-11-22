@@ -42,6 +42,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.menuEntry
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
@@ -51,27 +54,33 @@ fun LogoRow(
     onClickSound: () -> Unit,
     text: String,
     errorMessage: String,
+    keyboard: SettingsKeyboard,
+    entry: MenuEntry,
 ) {
     val dimens = MentalMathTheme.dimens
     val context = LocalContext.current
+
+    fun openLink() {
+        onClickSound()
+        try {
+            context.startActivity(intentProvider())
+        } catch (e: ActivityNotFoundException) {
+            Log.e("IntentRow", "No app found to start activity: ${e.message}")
+            Toast.makeText(
+                context,
+                errorMessage,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
+            .menuEntry(keyboard, entry) { openLink() }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
-            .clickable {
-                onClickSound()
-                try {
-                    context.startActivity(intentProvider())
-                } catch (e: ActivityNotFoundException) {
-                    Log.e("IntentRow", "No app found to start activity: ${e.message}")
-                    Toast.makeText(
-                        context,
-                        errorMessage,
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            },
+            .clickable { openLink() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(modifier = Modifier.width(16.dp))

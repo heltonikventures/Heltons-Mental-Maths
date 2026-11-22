@@ -89,6 +89,8 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.red
 import com.helddertierwelt.mentalmath.presentation.viewmodel.GameViewModel
@@ -99,7 +101,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun MenuSideSheet(
-    navController: NavController
+    navController: NavController,
+    keyboard: SettingsKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     val viewModelStoreOwner = LocalActivity.current as ViewModelStoreOwner
@@ -231,7 +234,9 @@ fun MenuSideSheet(
                             },
                             onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
                             text = " v${BuildConfig.VERSION_NAME}",
-                            errorMessage = stringResource(R.string.no_browser)
+                            errorMessage = stringResource(R.string.no_browser),
+                            keyboard = keyboard,
+                            entry = MenuEntry.LOGO
                         )
 
                         // Share Game Link
@@ -257,7 +262,9 @@ fun MenuSideSheet(
                                 )
                             },
                             onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                            errorMessage = stringResource(R.string.no_share)
+                            errorMessage = stringResource(R.string.no_share),
+                            keyboard = keyboard,
+                            entry = MenuEntry.SHARE_GAME
                         )
 
                         // Random Game
@@ -275,6 +282,8 @@ fun MenuSideSheet(
                             iconResId = R.drawable.casino_24dp,
                             contentDescription = "Random Game",
                             text = stringResource(R.string.random_game),
+                            keyboard = keyboard,
+                            entry = MenuEntry.RANDOM_GAME,
                             isEnabled = !isRandomGameButtonClicked,
                             onClick = { startRandomGame() }
                         )
@@ -292,6 +301,8 @@ fun MenuSideSheet(
                             iconResId = R.drawable.history_24dp,
                             contentDescription = "History",
                             text = stringResource(R.string.history),
+                            keyboard = keyboard,
+                            entry = MenuEntry.HISTORY,
                             onClick = { openHistory() }
                         )
 
@@ -300,10 +311,14 @@ fun MenuSideSheet(
                             iconResId = R.drawable.gamepad_24dp,
                             isExpanded = expandedGroup == SettingsGroup.GAME,
                             onToggle = { settingsViewModel.toggleGroup(SettingsGroup.GAME) },
+                            keyboard = keyboard,
+                            entry = MenuEntry.GAME_SETTINGS,
                             content = {
                                 // Horizontal/Vertical Form
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.formMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.FORM,
                                     onValueChange = { settingsViewModel.setFormMode(it) },
                                     options = listOf(
                                         ToggleOption(
@@ -322,6 +337,8 @@ fun MenuSideSheet(
                                 // Input Method
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.inputDirectionMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.INPUT_DIRECTION,
                                     onValueChange = { settingsViewModel.setInputDirectionMode(it) },
                                     options = listOf(
                                         ToggleOption(
@@ -340,6 +357,8 @@ fun MenuSideSheet(
                                 // Input Layout
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.inputMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.INPUT_MODE,
                                     onValueChange = { settingsViewModel.setInputMode(it) },
                                     options = listOf(
                                         ToggleOption(
@@ -362,10 +381,14 @@ fun MenuSideSheet(
                             iconResId = R.drawable.settings_24dp,
                             isExpanded = expandedGroup == SettingsGroup.APP,
                             onToggle = { settingsViewModel.toggleGroup(SettingsGroup.APP) },
+                            keyboard = keyboard,
+                            entry = MenuEntry.APP_SETTINGS,
                             content = {
                                 // Theme
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.themeMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.THEME,
                                     onValueChange = { settingsViewModel.setThemeMode(it) },
                                     options = listOf(
                                         ToggleOption(
@@ -389,6 +412,8 @@ fun MenuSideSheet(
                                 // Sound
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.soundMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.SOUND,
                                     onValueChange = { settingsViewModel.setSoundMode(it) },
                                     options = listOf(
                                         ToggleOption(
@@ -407,6 +432,8 @@ fun MenuSideSheet(
                                 // Vibration
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.vibrationMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.VIBRATION,
                                     onValueChange = {
                                         settingsViewModel.setVibrationMode(it)
                                         if (it == VibrationMode.VIBRATION_ON) {
@@ -434,6 +461,8 @@ fun MenuSideSheet(
                                 // Notifications
                                 CycleToggleRow(
                                     currentValue = settingsViewModel.settingsState.collectAsState().value.notificationMode,
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.NOTIFICATION,
                                     onValueChange = {
                                         settingsViewModel.playFeedback(FeedbackType.TAP)
                                         if (it == NotificationMode.OFF || settingsViewModel.isPermissionGranted(context)) {
@@ -490,7 +519,9 @@ fun MenuSideSheet(
                                             }
                                         },
                                         onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                                        errorMessage = stringResource(R.string.unknown_error)
+                                        errorMessage = stringResource(R.string.unknown_error),
+                                        keyboard = keyboard,
+                                        entry = MenuEntry.LANGUAGE
                                     )
                                 }
                             }
@@ -501,6 +532,8 @@ fun MenuSideSheet(
                             iconResId = R.drawable.partner_heart_24dp,
                             isExpanded = expandedGroup == SettingsGroup.SUPPORT,
                             onToggle = { settingsViewModel.toggleGroup(SettingsGroup.SUPPORT) },
+                            keyboard = keyboard,
+                            entry = MenuEntry.SUPPORT,
                             content = {
                                 // Feedback Link
                                 IntentRow(
@@ -515,7 +548,9 @@ fun MenuSideSheet(
                                         }
                                     },
                                     onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                                    errorMessage = stringResource(R.string.no_mail)
+                                    errorMessage = stringResource(R.string.no_mail),
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.FEEDBACK
                                 )
 
                                 // Recommendation Link
@@ -530,7 +565,9 @@ fun MenuSideSheet(
                                         )
                                     },
                                     onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                                    errorMessage = stringResource(R.string.no_app_store)
+                                    errorMessage = stringResource(R.string.no_app_store),
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.RECOMMEND
                                 )
 
                                 // Donation Link
@@ -545,7 +582,9 @@ fun MenuSideSheet(
                                         )
                                     },
                                     onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                                    errorMessage = stringResource(R.string.no_browser)
+                                    errorMessage = stringResource(R.string.no_browser),
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.DONATE
                                 )
                             }
                         )
@@ -562,7 +601,9 @@ fun MenuSideSheet(
                                 )
                             },
                             onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
-                            errorMessage = stringResource(R.string.no_browser)
+                            errorMessage = stringResource(R.string.no_browser),
+                            keyboard = keyboard,
+                            entry = MenuEntry.ABOUT
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -602,6 +643,8 @@ fun MenuSideSheet(
                     iconResId = R.drawable.delete_24dp,
                     contentDescription = "Reset",
                     text = stringResource(R.string.reset_app),
+                    keyboard = keyboard,
+                    entry = MenuEntry.RESET,
                     color = red,
                     onClick = {
                         settingsViewModel.playFeedback(FeedbackType.TAP)

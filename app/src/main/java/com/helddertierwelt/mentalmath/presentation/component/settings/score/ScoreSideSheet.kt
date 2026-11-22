@@ -70,6 +70,7 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.yellow
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
@@ -79,6 +80,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun ScoreSideSheet(
     navController: NavController,
+    keyboard: SettingsKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     val viewModelStoreOwner = LocalActivity.current as ViewModelStoreOwner
@@ -204,6 +206,7 @@ fun ScoreSideSheet(
                         gameScores = bestGameScores,
                         lastGameId = lastGameId,
                         isEnabled = !isScoreClicked,
+                        keyboard = keyboard,
                         onClick = { gameRecord ->
                             settingsViewModel.playFeedback(FeedbackType.TAP)
                             settingsViewModel.setIsScoreClicked(true)

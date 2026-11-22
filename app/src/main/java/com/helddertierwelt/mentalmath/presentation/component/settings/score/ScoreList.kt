@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.presentation.component.result.summary.formatScore
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.scoreEntry
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.green
 
@@ -46,6 +48,7 @@ fun ScoreList(
     gameScores: List<GameScore>,
     lastGameId: Int,
     onClick: (GameScore) -> Unit,
+    keyboard: SettingsKeyboard,
     isEnabled: Boolean = true
 ) {
     val dimens = MentalMathTheme.dimens
@@ -65,6 +68,11 @@ fun ScoreList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(end = 12.dp, top= 8.dp, bottom = 8.dp)
+                    .scoreEntry(keyboard, index) {
+                        if (isEnabled) {
+                            onClick(gameScore)
+                        }
+                    }
                     .clip(RoundedCornerShape(dimens.components.cornerRadius))
                     .clickable(enabled = isEnabled) { onClick(gameScore) },
                 verticalAlignment = Alignment.CenterVertically,

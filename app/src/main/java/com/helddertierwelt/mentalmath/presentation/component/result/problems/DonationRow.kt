@@ -47,16 +47,28 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.donationEntry
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.red
 
 @Composable
-fun DonationRow() {
+fun DonationRow(
+    keyboard: ResultKeyboard,
+) {
     val dimens = MentalMathTheme.dimens
     val context = LocalContext.current
     val noBrowser = stringResource(R.string.no_browser)
     val donationHint = stringResource(R.string.donation_hint)
     val support = stringResource(R.string.support)
+
+    fun openDonationPage() {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, "https://ko-fi.com/mental_math".toUri()))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, noBrowser, Toast.LENGTH_LONG).show()
+        }
+    }
 
     Row(
         horizontalArrangement = Arrangement.Center,
@@ -64,14 +76,9 @@ fun DonationRow() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
+            .donationEntry(keyboard) { openDonationPage() }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
-            .clickable {
-                try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://ko-fi.com/mental_math".toUri()))
-                } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(context, noBrowser, Toast.LENGTH_LONG).show()
-                }
-            }
+            .clickable { openDonationPage() }
     ) {
         Icon(
             painter = painterResource(R.drawable.heart_24dp),

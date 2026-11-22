@@ -41,6 +41,7 @@ import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
 import com.helddertierwelt.mentalmath.domain.game.calculateAttempts
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 
@@ -49,6 +50,7 @@ fun ProblemsCard(
     solvedProblems: List<SolvedProblem>,
     gameMode: GameMode,
     modeLimit: Int,
+    keyboard: ResultKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     val attempts = if (gameMode == GameMode.TRAINING) calculateAttempts(solvedProblems, modeLimit) else null
@@ -120,7 +122,7 @@ fun ProblemsCard(
                     )
                 }
             }
-            DonationRow()
+            DonationRow(keyboard = keyboard)
             Spacer(modifier = Modifier.height(8.dp))
         }
     }

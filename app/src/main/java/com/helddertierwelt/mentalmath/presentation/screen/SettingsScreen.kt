@@ -67,6 +67,10 @@ import com.helddertierwelt.mentalmath.presentation.component.settings.SettingsTo
 import com.helddertierwelt.mentalmath.presentation.component.settings.StartButton
 import com.helddertierwelt.mentalmath.presentation.component.settings.menu.MenuSideSheet
 import com.helddertierwelt.mentalmath.presentation.component.settings.score.ScoreSideSheet
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsRow
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
+import com.helddertierwelt.mentalmath.presentation.keyboard.rememberSettingsKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.settingsKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 import com.helddertierwelt.mentalmath.presentation.theme.green
@@ -116,6 +120,23 @@ fun SettingsScreen(
         context.startActivity(intent)
     }
 
+    fun startGame() {
+        settingsViewModel.playFeedback(FeedbackType.START)
+        settingsViewModel.setIsStartButtonClicked(true)
+        resultViewModel.closeAllPopUps()
+        val settings = settingsViewModel.settingsState.value
+        val config = settings.toGameConfig(seed = newSeed())
+        if (config != null) {
+            navController.navigate("game") {
+                popUpTo(0) { inclusive = true }
+                launchSingleTop = true
+            }
+            gameViewModel.startGame(config, settings)
+        }
+    }
+
+    val keyboard = rememberSettingsKeyboard()
+
     LaunchedEffect(isLoaded) {
         if (isLoaded) {
             settingsViewModel.checkForGamesWithScore()
@@ -124,6 +145,11 @@ fun SettingsScreen(
     }
 
     Scaffold(
+        modifier = Modifier.settingsKeyboardInput(
+            keyboard = keyboard,
+            settingsViewModel = settingsViewModel,
+            onStartGame = { startGame() },
+        ),
         topBar = {
             SettingsTopBar(
                 onMenuClick = {
@@ -137,7 +163,8 @@ fun SettingsScreen(
                 },
                 scoreEnabled = !isTraining && hasGamesWithScore && !isSliderActive,
                 isGreyedOut = isTraining || !hasGamesWithScore,
-                isScoreUnavailable = isTraining
+                isScoreUnavailable = isTraining,
+                keyboard = keyboard,
             )
         },
         content = { padding ->
@@ -161,7 +188,9 @@ fun SettingsScreen(
                         lineHeight = dimens.fonts.settingsLabel
                     )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .keyboardCursor(keyboard.row == SettingsRow.MODE),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         ModeButton(
@@ -194,7 +223,9 @@ fun SettingsScreen(
                         lineHeight = dimens.fonts.settingsLabel
                     )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .keyboardCursor(keyboard.row == SettingsRow.ADDITION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -223,7 +254,9 @@ fun SettingsScreen(
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .keyboardCursor(keyboard.row == SettingsRow.SUBTRACTION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -252,7 +285,9 @@ fun SettingsScreen(
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .keyboardCursor(keyboard.row == SettingsRow.MULTIPLICATION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -281,7 +316,9 @@ fun SettingsScreen(
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .keyboardCursor(keyboard.row == SettingsRow.DIVISION),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OperatorButton(
@@ -310,32 +347,22 @@ fun SettingsScreen(
                         )
                     }
                     StartButton(
-                        onClick = {
-                            settingsViewModel.playFeedback(FeedbackType.START)
-                            settingsViewModel.setIsStartButtonClicked(true)
-                            resultViewModel.closeAllPopUps()
-                            val settings = settingsViewModel.settingsState.value
-                            val config = settings.toGameConfig(seed = newSeed())
-                            if (config != null) {
-                                navController.navigate("game") {
-                                    popUpTo(0) { inclusive = true }
-                                    launchSingleTop = true
-                                }
-                                gameViewModel.startGame(config, settings)
-                            }
-                        },
+                        onClick = { startGame() },
                         isEnabled = settingsState.isAdditionEnabled ||
                                 settingsState.isSubtractionEnabled ||
                                 settingsState.isMultiplicationEnabled ||
                                 settingsState.isDivisionEnabled,
-                        isClicked = isStartButtonClicked
+                        isClicked = isStartButtonClicked,
+                        modifier = Modifier.keyboardCursor(keyboard.row == SettingsRow.START),
                     )
                 }
                 ScoreSideSheet(
                     navController = navController,
+                    keyboard = keyboard,
                 )
                 MenuSideSheet(
-                    navController = navController
+                    navController = navController,
+                    keyboard = keyboard,
                 )
             }
         }

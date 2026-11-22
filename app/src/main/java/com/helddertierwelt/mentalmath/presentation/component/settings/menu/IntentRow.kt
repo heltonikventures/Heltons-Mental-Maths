@@ -26,6 +26,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
 
 @Composable
 fun IntentRow(
@@ -35,6 +37,8 @@ fun IntentRow(
     intentProvider: () -> Intent,
     onClickSound: () -> Unit,
     errorMessage: String,
+    keyboard: SettingsKeyboard,
+    entry: MenuEntry,
     color: Color = MaterialTheme.colorScheme.onPrimary,
     isEnabled: Boolean = true
 ) {
@@ -44,6 +48,8 @@ fun IntentRow(
         iconResId = iconResId,
         contentDescription = contentDescription,
         text = text,
+        keyboard = keyboard,
+        entry = entry,
         color = color,
         isEnabled = isEnabled
     ) {

@@ -23,12 +23,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.helddertierwelt.mentalmath.domain.settings.ToggleOption
+import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
+import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
 fun <T> CycleToggleRow(
     currentValue: T,
     options: List<ToggleOption<T>>,
+    keyboard: SettingsKeyboard,
+    entry: MenuEntry,
     color: Color = MaterialTheme.colorScheme.onPrimary,
     onValueChange: (T) -> Unit
 ) {
@@ -46,6 +50,8 @@ fun <T> CycleToggleRow(
         iconRes = currentOption.iconRes,
         text = stringResource(currentOption.textRes),
         color = color,
+        keyboard = keyboard,
+        entry = entry,
         onClick = {
             val nextIndex = (currentIndex + 1) % options.size
             onValueChange(options[nextIndex].value)

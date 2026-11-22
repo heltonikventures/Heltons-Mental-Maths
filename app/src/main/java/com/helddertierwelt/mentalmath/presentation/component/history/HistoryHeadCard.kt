@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryFilter
+import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 import com.helddertierwelt.mentalmath.presentation.theme.green
@@ -47,6 +49,7 @@ fun HistoryHeadCard(
     operationFilter: Set<Operation>,
     onModeClick: () -> Unit,
     onOperationClick: (Operation) -> Unit,
+    keyboard: HistoryKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
     val isOperationFilterActive = operationFilter.isNotEmpty()
@@ -70,30 +73,35 @@ fun HistoryHeadCard(
                 iconId = modeFilter?.icon ?: R.drawable.tune_24dp,
                 tint = MaterialTheme.colorScheme.onPrimary,
                 isMarked = modeFilter != null,
+                hasKeyboardCursor = keyboard.filter == HistoryFilter.MODE,
                 onClick = onModeClick
             )
             FilterIcon(
                 iconId = R.drawable.addition_24dp,
                 tint = if (!isOperationFilterActive || Operation.ADDITION in operationFilter) green else greyedOut,
                 isMarked = Operation.ADDITION in operationFilter,
+                hasKeyboardCursor = keyboard.filter == HistoryFilter.ADDITION,
                 onClick = { onOperationClick(Operation.ADDITION) }
             )
             FilterIcon(
                 iconId = R.drawable.subtraction_24dp,
                 tint = if (!isOperationFilterActive || Operation.SUBTRACTION in operationFilter) red else greyedOut,
                 isMarked = Operation.SUBTRACTION in operationFilter,
+                hasKeyboardCursor = keyboard.filter == HistoryFilter.SUBTRACTION,
                 onClick = { onOperationClick(Operation.SUBTRACTION) }
             )
             FilterIcon(
                 iconId = R.drawable.multiplication_24dp,
                 tint = if (!isOperationFilterActive || Operation.MULTIPLICATION in operationFilter) yellow else greyedOut,
                 isMarked = Operation.MULTIPLICATION in operationFilter,
+                hasKeyboardCursor = keyboard.filter == HistoryFilter.MULTIPLICATION,
                 onClick = { onOperationClick(Operation.MULTIPLICATION) }
             )
             FilterIcon(
                 iconId = R.drawable.division_24dp,
                 tint = if (!isOperationFilterActive || Operation.DIVISION in operationFilter) blue else greyedOut,
                 isMarked = Operation.DIVISION in operationFilter,
+                hasKeyboardCursor = keyboard.filter == HistoryFilter.DIVISION,
                 onClick = { onOperationClick(Operation.DIVISION) }
             )
             Icon(

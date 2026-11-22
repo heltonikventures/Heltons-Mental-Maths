@@ -38,6 +38,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultButton
+import com.helddertierwelt.mentalmath.presentation.keyboard.ResultKeyboard
+import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,7 +48,8 @@ import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 fun ResultTopBar(
     titleId: Int,
     showShare: Boolean,
-    onShareClick: () -> Unit
+    onShareClick: () -> Unit,
+    keyboard: ResultKeyboard,
 ) {
     val dimens = MentalMathTheme.dimens
 
@@ -70,7 +74,9 @@ fun ResultTopBar(
             if (showShare) {
                 IconButton(
                     onClick = onShareClick,
-                    modifier = Modifier.padding(end = 16.dp)
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .keyboardCursor(keyboard.button == ResultButton.SHARE)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.share_24dp),

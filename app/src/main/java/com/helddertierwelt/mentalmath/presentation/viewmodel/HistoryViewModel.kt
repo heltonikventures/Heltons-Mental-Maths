@@ -21,6 +21,7 @@ package com.helddertierwelt.mentalmath.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
+import com.helddertierwelt.mentalmath.data.entity.rangeOf
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
@@ -74,7 +75,20 @@ class HistoryViewModel @Inject constructor(
         _operationFilter.value = operationFilter
     }
 
+    fun selectNextSortMode() {
+        playFeedback(FeedbackType.TAP)
+        setSortMode(
+            when (_sortMode.value) {
+                SortMode.TIME_DESCENDING -> SortMode.TIME_ASCENDING
+                SortMode.TIME_ASCENDING -> SortMode.SETTINGS_DESCENDING
+                SortMode.SETTINGS_DESCENDING -> SortMode.SETTINGS_ASCENDING
+                SortMode.SETTINGS_ASCENDING -> SortMode.TIME_DESCENDING
+            }
+        )
+    }
+
     fun selectNextModeFilter() {
+        playFeedback(FeedbackType.TAP)
         val currentMode = _modeFilter.value
         setModeFilter(
             when (currentMode) {
@@ -88,9 +102,43 @@ class HistoryViewModel @Inject constructor(
     fun toggleOperationFilter(operation: Operation) {
         val currentOperations = _operationFilter.value
         if (operation in currentOperations) {
+            playFeedback(FeedbackType.DISABLE)
             setOperationFilter(currentOperations - operation)
         } else {
+            playFeedback(FeedbackType.ENABLE)
             setOperationFilter(currentOperations + operation)
+        }
+    }
+
+    fun filteredAndSortedGames(): List<GameRecord> {
+        val modeFilter = _modeFilter.value
+        val operationFilter = _operationFilter.value
+        val filteredGames = _allGames.value.filter { game ->
+            val activeOperations = Operation.entries.filter { game.rangeOf(it) != null }.toSet()
+            val modeMatches = modeFilter == null || game.gameMode == modeFilter
+            val operationsMatch = operationFilter.isEmpty() || activeOperations == operationFilter
+            modeMatches && operationsMatch
+        }
+
+        val gamesSortedBySettings = filteredGames.sortedWith(
+            compareBy<GameRecord> { it.gameMode }
+                .thenByDescending { it.modeLimit }
+                .thenByDescending { it.additionRangeEnd }
+                .thenByDescending { it.additionRangeStart }
+                .thenByDescending { it.subtractionRangeEnd }
+                .thenByDescending { it.subtractionRangeStart }
+                .thenByDescending { it.multiplicationRangeEnd }
+                .thenByDescending { it.multiplicationRangeStart }
+                .thenByDescending { it.divisionRangeEnd }
+                .thenByDescending { it.divisionRangeStart }
+                .thenByDescending { it.activeScore }
+        )
+
+        return when (_sortMode.value) {
+            SortMode.TIME_DESCENDING -> filteredGames
+            SortMode.TIME_ASCENDING -> filteredGames.asReversed()
+            SortMode.SETTINGS_DESCENDING -> gamesSortedBySettings
+            SortMode.SETTINGS_ASCENDING -> gamesSortedBySettings.asReversed()
         }
     }
 
