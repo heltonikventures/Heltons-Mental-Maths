@@ -42,25 +42,48 @@ fun Modifier.menuEntry(keyboard: SettingsKeyboard, entry: MenuEntry, onConfirm: 
 
 fun onMenuKey(key: NavigationKey, keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
     val entry = keyboard.menuEntry
+    val isOnTopBar = keyboard.position == SettingsPosition.MENU_BUTTON || keyboard.position == SettingsPosition.SCORE_BUTTON
 
     when (key) {
         NavigationKey.UP, NavigationKey.DOWN -> {
             val entriesTopToBottom = visibleMenuEntries(settingsViewModel.expandedGroup.value)
-            val step = if (key == NavigationKey.UP) -1 else 1
-            if (entry != null) {
-                keyboard.menuEntry = entriesTopToBottom.moveCursor(entry, step)
+            val isUp = key == NavigationKey.UP
+            if (isOnTopBar) {
+                keyboard.position = null
+                keyboard.menuEntry = if (isUp) entriesTopToBottom.last() else entriesTopToBottom.first()
+            } else if (entry != null) {
+                val isLeavingTop = isUp && entry == entriesTopToBottom.first()
+                val isLeavingBottom = !isUp && entry == entriesTopToBottom.last()
+                if (isLeavingTop || isLeavingBottom) {
+                    keyboard.menuEntry = null
+                    keyboard.position = SettingsPosition.MENU_BUTTON
+                } else {
+                    keyboard.menuEntry = entriesTopToBottom.moveCursor(entry, if (isUp) -1 else 1)
+                }
             }
         }
 
         NavigationKey.CONFIRM -> {
-            if (entry != null) {
+            if (keyboard.position == SettingsPosition.MENU_BUTTON) {
+                toggleMenu(keyboard, settingsViewModel)
+            } else if (keyboard.position == SettingsPosition.SCORE_BUTTON) {
+                toggleScore(keyboard, settingsViewModel)
+            } else if (entry != null) {
                 keyboard.menuActions[entry]?.invoke()
             }
         }
 
-        NavigationKey.LEFT, NavigationKey.RIGHT, NavigationKey.LEFT_TOP_BUTTON, NavigationKey.BACK -> {
-            toggleMenu(keyboard, settingsViewModel)
+        NavigationKey.LEFT, NavigationKey.RIGHT -> {
+            if (keyboard.position == SettingsPosition.MENU_BUTTON) {
+                keyboard.position = SettingsPosition.SCORE_BUTTON
+            } else if (keyboard.position == SettingsPosition.SCORE_BUTTON) {
+                keyboard.position = SettingsPosition.MENU_BUTTON
+            } else {
+                toggleMenu(keyboard, settingsViewModel)
+            }
         }
+
+        NavigationKey.LEFT_TOP_BUTTON, NavigationKey.BACK -> toggleMenu(keyboard, settingsViewModel)
 
         NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel)
 

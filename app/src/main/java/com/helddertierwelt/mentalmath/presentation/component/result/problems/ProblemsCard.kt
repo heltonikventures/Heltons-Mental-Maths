@@ -51,6 +51,7 @@ fun ProblemsCard(
     gameMode: GameMode,
     modeLimit: Int,
     keyboard: ResultKeyboard,
+    onDonationClickSound: () -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
     val attempts = if (gameMode == GameMode.TRAINING) calculateAttempts(solvedProblems, modeLimit) else null
@@ -122,7 +123,10 @@ fun ProblemsCard(
                     )
                 }
             }
-            DonationRow(keyboard = keyboard)
+            DonationRow(
+                keyboard = keyboard,
+                onClickSound = onDonationClickSound,
+            )
             Spacer(modifier = Modifier.height(8.dp))
         }
     }

@@ -67,7 +67,7 @@ fun HistoryHeadCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp),
+                .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             FilterIcon(

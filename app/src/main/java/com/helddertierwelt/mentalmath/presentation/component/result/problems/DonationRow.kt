@@ -55,6 +55,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.red
 @Composable
 fun DonationRow(
     keyboard: ResultKeyboard,
+    onClickSound: () -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
     val context = LocalContext.current
@@ -63,6 +64,7 @@ fun DonationRow(
     val support = stringResource(R.string.support)
 
     fun openDonationPage() {
+        onClickSound()
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, "https://ko-fi.com/mental_math".toUri()))
         } catch (_: ActivityNotFoundException) {

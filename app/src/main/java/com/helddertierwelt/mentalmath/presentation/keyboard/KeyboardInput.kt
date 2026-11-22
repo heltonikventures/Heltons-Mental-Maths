@@ -57,13 +57,14 @@ fun Modifier.onNavigationKey(
         val isFirstPress = event.nativeKeyEvent.repeatCount == 0
 
         if (key != null && event.type == KeyEventType.KeyDown) {
+            if (!isKeyboardControlsToastShown) {
+                isKeyboardControlsToastShown = true
+                Toast.makeText(context, keyboardControlsToastText, Toast.LENGTH_LONG).show()
+            }
+
             if (key in cursorKeys && !isCursorVisible()) {
                 if (isFirstPress) {
                     showCursor()
-                    if (!isKeyboardControlsToastShown) {
-                        isKeyboardControlsToastShown = true
-                        Toast.makeText(context, keyboardControlsToastText, Toast.LENGTH_LONG).show()
-                    }
                 }
             } else if (isFirstPress || key in directionKeys) {
                 onKey(key)
@@ -103,6 +104,7 @@ private fun Modifier.keyboardInput(
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     if (event.type == PointerEventType.Press) {
+                        isKeyboardControlsToastShown = false
                         onTouch()
                     }
                 }

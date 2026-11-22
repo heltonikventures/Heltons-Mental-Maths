@@ -269,6 +269,7 @@ fun ResultScreen(
                             gameMode = resultGameRecord.gameMode,
                             modeLimit = resultGameRecord.modeLimit,
                             keyboard = keyboard,
+                            onDonationClickSound = { resultViewModel.playFeedback(FeedbackType.TAP) },
                         )
                     }
                     Spacer(modifier = Modifier.height(24.dp))

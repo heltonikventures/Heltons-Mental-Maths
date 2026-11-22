@@ -61,9 +61,9 @@ fun Modifier.settingsKeyboardInput(
     onTouch = { keyboard.hideCursor() },
     isCursorVisible = {
         if (settingsViewModel.isMenuOpen.value) {
-            keyboard.menuEntry != null
+            keyboard.menuEntry != null || keyboard.position != null
         } else if (settingsViewModel.isScoreOpen.value) {
-            keyboard.scoreIndex != null
+            keyboard.scoreIndex != null || keyboard.position != null
         } else {
             keyboard.position != null
         }

@@ -62,7 +62,7 @@ fun FilterIcon(
             modifier = Modifier.size(dimens.icons.cardHeader),
             tint = tint
         )
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(1.dp))
         Box(
             modifier = Modifier
                 .size(6.dp)
