@@ -22,9 +22,9 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,20 +34,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
@@ -59,12 +57,9 @@ import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
-import com.helddertierwelt.mentalmath.presentation.component.game.BackspaceButton
-import com.helddertierwelt.mentalmath.presentation.component.game.EnterButton
 import com.helddertierwelt.mentalmath.presentation.component.game.GameTopBar
-import com.helddertierwelt.mentalmath.presentation.component.game.NumberButton
-import com.helddertierwelt.mentalmath.presentation.component.game.ProblemInput
-import com.helddertierwelt.mentalmath.presentation.component.game.QuickToastHost
+import com.helddertierwelt.mentalmath.presentation.component.game.NumPad
+import com.helddertierwelt.mentalmath.presentation.component.game.ProblemView
 import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.component.popup.QuitGamePopUp
 import com.helddertierwelt.mentalmath.presentation.keyboard.gameKeyboardInput
@@ -93,7 +88,6 @@ fun GameScreen(
     val lowerNumberRow = settingsState.inputMode.lowerNumberRow
     val gameState = gameViewModel.gameState.collectAsState().value
     val inputDirectionMode = gameState.inputDirectionMode
-    val formMode = gameState.formMode
     val disableEnterButton by gameViewModel.disableEnterButton.collectAsState()
     val isInputLocked = gameState.isShowingSolution || gameState.memoryPhase == MemoryPhase.FIRST_OPERAND
     val hideOperand1 = gameState.gameMode == GameMode.MEMORY && (gameState.memoryPhase != MemoryPhase.FIRST_OPERAND || (gameState.isGameStarted && !gameState.isTimerRunning))
@@ -135,6 +129,45 @@ fun GameScreen(
         toastEvent = ToastEvent(message)
     }
 
+    val problemView = @Composable { problemViewModifier: Modifier ->
+        ProblemView(
+            gameState = gameState,
+            hideOperand1 = hideOperand1,
+            hideOperand2 = hideOperand2,
+            toastEvent = toastEvent,
+            onInputClick = { toggleInputDirection() },
+            onProblemClick = { toggleFormMode() },
+            modifier = problemViewModifier,
+        )
+    }
+
+    val numPad = @Composable { numPadModifier: Modifier ->
+        NumPad(
+            upperNumberRow = upperNumberRow,
+            lowerNumberRow = lowerNumberRow,
+            inputDirectionMode = inputDirectionMode,
+            isInputLocked = isInputLocked,
+            isInputEmpty = gameState.input.isEmpty(),
+            isEnterEnabled = !disableEnterButton,
+            onNumberPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
+            onBackspacePress = { gameViewModel.playFeedback(FeedbackType.BACKSPACE) },
+            onNumberClick = { number ->
+                when (inputDirectionMode) {
+                    InputDirectionMode.LEFT_TO_RIGHT -> gameViewModel.addLastDigit(number)
+                    InputDirectionMode.RIGHT_TO_LEFT -> gameViewModel.addFirstDigit(number)
+                }
+            },
+            onBackspaceClick = {
+                when (inputDirectionMode) {
+                    InputDirectionMode.LEFT_TO_RIGHT -> gameViewModel.removeLastDigit()
+                    InputDirectionMode.RIGHT_TO_LEFT -> gameViewModel.removeFirstDigit()
+                }
+            },
+            onEnterClick = { gameViewModel.onEnter() },
+            modifier = numPadModifier,
+        )
+    }
+
     LaunchedEffect(Unit) {
         gameViewModel.startTimerIfNeeded()
     }
@@ -143,10 +176,9 @@ fun GameScreen(
         gameViewModel.gameEvents.collect { event ->
             when (event) {
                 GameViewModel.GameEvent.GameFinished -> {
+
                     settingsViewModel.countCompletedGame()
-
                     val currentGameState = gameViewModel.gameState.value
-
                     resultViewModel.setShowLoadedGameRecord(false)
                     resultViewModel.showPopUps(
                         listOfNotNull(
@@ -204,140 +236,26 @@ fun GameScreen(
                     .padding(padding),
                 color = MaterialTheme.colorScheme.background
             ) {
-                Column(
-                    modifier = modifier
-                        .fillMaxSize()
-                        .padding(dimens.components.gameScreenPadding, dimens.components.gameScreenPadding),
-                    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    CompositionLocalProvider(
-                        LocalLayoutDirection provides LayoutDirection.Ltr
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                        ) {
-                            Box(
-                                modifier = Modifier.matchParentSize(),
-                                contentAlignment = Alignment.TopCenter
-                            ) {
-                                    QuickToastHost(
-                                        event = toastEvent,
-                                        durationMs = 1000
-                                    )
-                            }
-                            Box(
-                                modifier = Modifier.matchParentSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                ProblemInput(
-                                    operand1 = gameState.operand1,
-                                    operand2 = gameState.operand2,
-                                    operator = gameState.operator.symbol,
-                                    hideOperand1 = hideOperand1,
-                                    hideOperand2 = hideOperand2,
-                                    input = gameState.input,
-                                    solution = if (gameState.isShowingSolution) gameState.solvedProblems.lastOrNull()?.correctResult else null,
-                                    problemStatus = gameState.problemStatus,
-                                    inputDirectionMode = inputDirectionMode,
-                                    formMode = formMode,
-                                    onInputClick = { toggleInputDirection() },
-                                    onProblemClick = { toggleFormMode() }
-                                )
-                            }
-                        }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            upperNumberRow.forEach { number ->
-                                NumberButton(
-                                    number = number,
-                                    onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isInputLocked = isInputLocked,
-                                    onClick = {
-                                        when (inputDirectionMode) {
-                                            InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
-                                            InputDirectionMode.RIGHT_TO_LEFT -> { gameViewModel.addFirstDigit(number) }
-                                        }
-                                    },
-                                )
-                            }
-                        }
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            (4..6).forEach { number ->
-                                NumberButton(
-                                    number = number,
-                                    onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isInputLocked = isInputLocked,
-                                    onClick = {
-                                        when (inputDirectionMode) {
-                                            InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
-                                            InputDirectionMode.RIGHT_TO_LEFT -> { gameViewModel.addFirstDigit(number) }
-                                        }
-                                    },
-                                )
-                            }
-                        }
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            (lowerNumberRow).forEach { number ->
-                                NumberButton(
-                                    number = number,
-                                    onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                                    isInputLocked = isInputLocked,
-                                    onClick = {
-                                        when (inputDirectionMode) {
-                                            InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(number) }
-                                            InputDirectionMode.RIGHT_TO_LEFT -> { gameViewModel.addFirstDigit(number) }
-                                        }
-                                    },
-                                )
-                            }
-                        }
-                    }
-
+                if (dimens.isLandscape) {
                     Row(
+                        modifier = modifier
+                            .fillMaxSize()
+                            .padding(dimens.components.gameScreenPadding),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        BackspaceButton(
-                            onPress = { gameViewModel.playFeedback(FeedbackType.BACKSPACE) },
-                            isInputLocked = isInputLocked,
-                            onClick = {
-                                when (inputDirectionMode) {
-                                    InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.removeLastDigit() }
-                                    InputDirectionMode.RIGHT_TO_LEFT -> { gameViewModel.removeFirstDigit() }
-                                }
-                            },
-                            inputDirectionMode = inputDirectionMode,
-                        )
-                        NumberButton(
-                            number = 0,
-                            onPress = { gameViewModel.playFeedback(FeedbackType.NUMPAD) },
-                            isInputLocked = isInputLocked,
-                            onClick = {
-                                when (inputDirectionMode) {
-                                    InputDirectionMode.LEFT_TO_RIGHT -> { gameViewModel.addLastDigit(0) }
-                                    InputDirectionMode.RIGHT_TO_LEFT -> { gameViewModel.addFirstDigit(0) }
-                                }
-                            },
-                        )
-                        EnterButton(
-                            onClick = { gameViewModel.onEnter() },
-                            enabled = !disableEnterButton,
-                            isInputEmpty = gameState.input.isEmpty(),
-                            isInputLocked = isInputLocked,
-                        )
+                        problemView(Modifier.weight(1f).fillMaxHeight())
+                        numPad(Modifier.weight(1f))
+                    }
+                } else {
+                    Column(
+                        modifier = modifier
+                            .fillMaxSize()
+                            .padding(dimens.components.gameScreenPadding),
+                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        problemView(Modifier.fillMaxWidth().weight(1f))
+                        numPad(Modifier)
                     }
                 }
             }
@@ -345,7 +263,7 @@ fun GameScreen(
     )
 
     val backPressedDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         val callback = object : OnBackPressedCallback(true) {
@@ -354,10 +272,7 @@ fun GameScreen(
             }
         }
         backPressedDispatcher?.addCallback(callback)
-
-        onDispose {
-            callback.remove()
-        }
+        onDispose { callback.remove() }
     }
 
     if (showDialog) {

@@ -27,9 +27,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomRangeSlider(
     valueRange: IntRange,
@@ -145,17 +144,31 @@ fun CustomRangeSlider(
                 )
             }
 
+            val sliderState = remember(floatValueRange) {
+                RangeSliderState(
+                    startValue = floatValue.start,
+                    endValue = floatValue.endInclusive,
+                    steps = valueRange.last - valueRange.first - 1,
+                    trackRange = floatValueRange
+                )
+            }
+            if (floatValue.start > sliderState.endValue) {
+                sliderState.endValue = floatValue.endInclusive
+                sliderState.startValue = floatValue.start
+            } else {
+                sliderState.startValue = floatValue.start
+                sliderState.endValue = floatValue.endInclusive
+            }
+
             RangeSlider(
-                value = floatValue,
-                valueRange = floatValueRange,
-                steps = valueRange.last - valueRange.first - 1,
+                state = sliderState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dimens.components.sliderHeight),
                 colors = sliderColors,
                 enabled = isEnabled,
-                startInteractionSource = startInteractionSource,
-                endInteractionSource = endInteractionSource,
+                startThumbInteractionSource = startInteractionSource,
+                endThumbInteractionSource = endInteractionSource,
                 onValueChange = { onValueChange(it.start.roundToInt()..it.endInclusive.roundToInt()) },
                 onValueChangeFinished = onValueChangeFinished
             )

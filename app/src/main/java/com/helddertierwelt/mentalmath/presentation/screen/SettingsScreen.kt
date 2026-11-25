@@ -30,7 +30,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -53,16 +52,13 @@ import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
-import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.newSeed
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.DonationPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.NotificationPermissionPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.ResetAppPopUp
-import com.helddertierwelt.mentalmath.presentation.component.settings.CustomRangeSlider
-import com.helddertierwelt.mentalmath.presentation.component.settings.CustomSlider
-import com.helddertierwelt.mentalmath.presentation.component.settings.ModeButton
-import com.helddertierwelt.mentalmath.presentation.component.settings.OperatorButton
+import com.helddertierwelt.mentalmath.presentation.component.settings.ModeRow
+import com.helddertierwelt.mentalmath.presentation.component.settings.OperatorRow
 import com.helddertierwelt.mentalmath.presentation.component.settings.SettingsTopBar
 import com.helddertierwelt.mentalmath.presentation.component.settings.StartButton
 import com.helddertierwelt.mentalmath.presentation.component.settings.menu.MenuSideSheet
@@ -135,7 +131,92 @@ fun SettingsScreen(
         }
     }
 
+    fun finishSliderChange() {
+        settingsViewModel.setIsSliderActive(false)
+        settingsViewModel.checkForGamesWithScore()
+    }
+
     val keyboard = rememberSettingsKeyboard()
+
+    val additionRow = @Composable { rowModifier: Modifier ->
+        OperatorRow(
+            icon = R.drawable.addition_24dp,
+            color = green,
+            isSelected = settingsState.isAdditionEnabled,
+            range = settingsState.additionRange,
+            hasKeyboardCursor = keyboard.position == SettingsPosition.ADDITION,
+            onToggle = {
+                settingsViewModel.toggleAddition()
+                settingsViewModel.checkForGamesWithScore()
+            },
+            onRangeChange = {
+                settingsViewModel.setIsSliderActive(true)
+                settingsViewModel.updatePlusRange(it)
+            },
+            onRangeChangeFinished = { finishSliderChange() },
+            modifier = rowModifier,
+        )
+    }
+
+    val subtractionRow = @Composable { rowModifier: Modifier ->
+        OperatorRow(
+            icon = R.drawable.subtraction_24dp,
+            color = red,
+            isSelected = settingsState.isSubtractionEnabled,
+            range = settingsState.subtractionRange,
+            hasKeyboardCursor = keyboard.position == SettingsPosition.SUBTRACTION,
+            onToggle = {
+                settingsViewModel.toggleSubtraction()
+                settingsViewModel.checkForGamesWithScore()
+            },
+            onRangeChange = {
+                settingsViewModel.setIsSliderActive(true)
+                settingsViewModel.updateMinusRange(it)
+            },
+            onRangeChangeFinished = { finishSliderChange() },
+            modifier = rowModifier,
+        )
+    }
+
+    val multiplicationRow = @Composable { rowModifier: Modifier ->
+        OperatorRow(
+            icon = R.drawable.multiplication_24dp,
+            color = yellow,
+            isSelected = settingsState.isMultiplicationEnabled,
+            range = settingsState.multiplicationRange,
+            hasKeyboardCursor = keyboard.position == SettingsPosition.MULTIPLICATION,
+            onToggle = {
+                settingsViewModel.toggleMultiplication()
+                settingsViewModel.checkForGamesWithScore()
+            },
+            onRangeChange = {
+                settingsViewModel.setIsSliderActive(true)
+                settingsViewModel.updateMultiplyRange(it)
+            },
+            onRangeChangeFinished = { finishSliderChange() },
+            modifier = rowModifier,
+        )
+    }
+
+    val divisionRow = @Composable { rowModifier: Modifier ->
+        OperatorRow(
+            icon = R.drawable.division_24dp,
+            color = blue,
+            isSelected = settingsState.isDivisionEnabled,
+            range = settingsState.divisionRange,
+            hasKeyboardCursor = keyboard.position == SettingsPosition.DIVISION,
+            onToggle = {
+                settingsViewModel.toggleDivide()
+                settingsViewModel.checkForGamesWithScore()
+            },
+            onRangeChange = {
+                settingsViewModel.setIsSliderActive(true)
+                settingsViewModel.updateDivideRange(it)
+            },
+            onRangeChangeFinished = { finishSliderChange() },
+            modifier = rowModifier,
+        )
+    }
 
     LaunchedEffect(isLoaded) {
         if (isLoaded) {
@@ -169,183 +250,61 @@ fun SettingsScreen(
         },
         content = { padding ->
             Surface(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
+                modifier = Modifier.fillMaxSize().padding(padding),
                 color = MaterialTheme.colorScheme.background
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp),
+                    modifier = Modifier.fillMaxSize().padding(24.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.Start
                 ) {
+
                     Text(
                         text = stringResource(R.string.mode_instruction),
                         fontSize = dimens.fonts.settingsLabel,
                         color = MaterialTheme.colorScheme.onPrimary,
                         lineHeight = dimens.fonts.settingsLabel
                     )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .keyboardCursor(keyboard.position == SettingsPosition.MODE),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        ModeButton(
-                            gameMode = settingsState.gameMode,
-                            onClick = { nextGameMode ->
-                                settingsViewModel.setGameMode(nextGameMode)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                        )
-                        Spacer(Modifier.padding(8.dp))
-                        CustomSlider(
-                            valueRange = GameLimits.MODE_LIMIT_RANGE,
-                            value = settingsState.limit,
-                            onValueChange = {
-                                settingsViewModel.setIsSliderActive(true)
-                                settingsViewModel.updateLimit(it)
-                            },
-                            onValueChangeFinished = {
-                                settingsViewModel.setIsSliderActive(false)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                            gameMode = settingsState.gameMode,
-                            activeTrackColor = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    }
+
+                    ModeRow(
+                        gameMode = settingsState.gameMode,
+                        limit = settingsState.limit,
+                        hasKeyboardCursor = keyboard.position == SettingsPosition.MODE,
+                        onModeChange = { nextGameMode ->
+                            settingsViewModel.setGameMode(nextGameMode)
+                            settingsViewModel.checkForGamesWithScore()
+                        },
+                        onLimitChange = {
+                            settingsViewModel.setIsSliderActive(true)
+                            settingsViewModel.updateLimit(it)
+                        },
+                        onLimitChangeFinished = { finishSliderChange() },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
                     Text(
                         text = stringResource(R.string.operator_instruction),
                         fontSize = dimens.fonts.settingsLabel,
                         color = MaterialTheme.colorScheme.onPrimary,
                         lineHeight = dimens.fonts.settingsLabel
                     )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .keyboardCursor(keyboard.position == SettingsPosition.ADDITION),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OperatorButton(
-                            icon = R.drawable.addition_24dp,
-                            textColor = green,
-                            isSelected = settingsState.isAdditionEnabled,
-                            onClick = {
-                                settingsViewModel.toggleAddition()
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                        )
-                        Spacer(Modifier.padding(8.dp))
-                        CustomRangeSlider(
-                            valueRange = 1..9,
-                            value = settingsState.additionRange,
-                            onValueChange = {
-                                settingsViewModel.setIsSliderActive(true)
-                                settingsViewModel.updatePlusRange(it)
-                            },
-                            onValueChangeFinished = {
-                                settingsViewModel.setIsSliderActive(false)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                            isEnabled = settingsState.isAdditionEnabled,
-                            activeTrackColor = green,
-                        )
+
+                    if (dimens.isLandscape) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            additionRow(Modifier.weight(1f))
+                            subtractionRow(Modifier.weight(1f))
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            multiplicationRow(Modifier.weight(1f))
+                            divisionRow(Modifier.weight(1f))
+                        }
+                    } else {
+                        additionRow(Modifier.fillMaxWidth())
+                        subtractionRow(Modifier.fillMaxWidth())
+                        multiplicationRow(Modifier.fillMaxWidth())
+                        divisionRow(Modifier.fillMaxWidth())
                     }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .keyboardCursor(keyboard.position == SettingsPosition.SUBTRACTION),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OperatorButton(
-                            icon = R.drawable.subtraction_24dp,
-                            textColor = red,
-                            isSelected = settingsState.isSubtractionEnabled,
-                            onClick = {
-                                settingsViewModel.toggleSubtraction()
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                        )
-                        Spacer(Modifier.padding(8.dp))
-                        CustomRangeSlider(
-                            valueRange = 1..9,
-                            value = settingsState.subtractionRange,
-                            onValueChange = {
-                                settingsViewModel.setIsSliderActive(true)
-                                settingsViewModel.updateMinusRange(it)
-                            },
-                            onValueChangeFinished = {
-                                settingsViewModel.setIsSliderActive(false)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                            isEnabled = settingsState.isSubtractionEnabled,
-                            activeTrackColor = red,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .keyboardCursor(keyboard.position == SettingsPosition.MULTIPLICATION),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OperatorButton(
-                            icon = R.drawable.multiplication_24dp,
-                            textColor = yellow,
-                            isSelected = settingsState.isMultiplicationEnabled,
-                            onClick = {
-                                settingsViewModel.toggleMultiplication()
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                        )
-                        Spacer(Modifier.padding(8.dp))
-                        CustomRangeSlider(
-                            valueRange = 1..9,
-                            value = settingsState.multiplicationRange,
-                            onValueChange = {
-                                settingsViewModel.setIsSliderActive(true)
-                                settingsViewModel.updateMultiplyRange(it)
-                            },
-                            onValueChangeFinished = {
-                                settingsViewModel.setIsSliderActive(false)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                            isEnabled = settingsState.isMultiplicationEnabled,
-                            activeTrackColor = yellow,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .keyboardCursor(keyboard.position == SettingsPosition.DIVISION),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OperatorButton(
-                            icon = R.drawable.division_24dp,
-                            textColor = blue,
-                            isSelected = settingsState.isDivisionEnabled,
-                            onClick = {
-                                settingsViewModel.toggleDivide()
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                        )
-                        Spacer(Modifier.padding(8.dp))
-                        CustomRangeSlider(
-                            valueRange = 1..9,
-                            value = settingsState.divisionRange,
-                            onValueChange = {
-                                settingsViewModel.setIsSliderActive(true)
-                                settingsViewModel.updateDivideRange(it)
-                            },
-                            onValueChangeFinished = {
-                                settingsViewModel.setIsSliderActive(false)
-                                settingsViewModel.checkForGamesWithScore()
-                            },
-                            isEnabled = settingsState.isDivisionEnabled,
-                            activeTrackColor = blue,
-                        )
-                    }
+
                     StartButton(
                         onClick = { startGame() },
                         isEnabled = settingsState.isAdditionEnabled ||

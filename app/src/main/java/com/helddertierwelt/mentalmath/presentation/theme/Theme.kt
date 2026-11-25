@@ -19,11 +19,9 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
-import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -83,20 +81,16 @@ fun MentalMathTheme(
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val screenHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val dimens = remember(screenHeight) { Dimens.from(screenHeight) }
+    val windowSize = LocalWindowInfo.current.containerSize
+    val windowWidth = with(LocalDensity.current) { windowSize.width.toDp() }
+    val windowHeight = with(LocalDensity.current) { windowSize.height.toDp() }
+    val dimens = remember(windowWidth, windowHeight) { Dimens.from(windowWidth, windowHeight) }
 
-    // on white the default ripple gets almost the gray of the background
-    val rippleAlpha = RippleAlpha(
-        draggedAlpha = RippleDefaults.RippleAlpha.draggedAlpha,
-        focusedAlpha = RippleDefaults.RippleAlpha.focusedAlpha,
-        hoveredAlpha = RippleDefaults.RippleAlpha.hoveredAlpha,
-        pressedAlpha = if (darkTheme) RippleDefaults.RippleAlpha.pressedAlpha else 0.25f
-    )
+    val rippleColor = if (darkTheme) Color.Unspecified else colorScheme.secondary
 
     CompositionLocalProvider(
         LocalDimens provides dimens,
-        LocalRippleConfiguration provides RippleConfiguration(rippleAlpha = rippleAlpha)
+        LocalRippleConfiguration provides RippleConfiguration(color = rippleColor)
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

@@ -21,7 +21,11 @@ room {
 
 android {
     namespace = "com.helddertierwelt.mentalmath"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.helddertierwelt.mentalmath"

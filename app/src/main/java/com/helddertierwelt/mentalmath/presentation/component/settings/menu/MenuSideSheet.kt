@@ -63,7 +63,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -113,10 +112,8 @@ fun MenuSideSheet(
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    val screenWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val screenWidthPx = with(LocalDensity.current) { screenWidth.toPx() }
-    val sheetWidthFactor = 0.6f
-    val minOffset = -screenWidthPx * sheetWidthFactor
+    val sheetWidthPx = with(LocalDensity.current) { dimens.components.menuSheetWidth.toPx() }
+    val minOffset = -sheetWidthPx
     val maxOffset = 0f
     val offsetX = remember { Animatable(minOffset) }
     val overlayAlpha = 0.38f * (offsetX.value - minOffset) / (maxOffset - minOffset)
@@ -185,7 +182,7 @@ fun MenuSideSheet(
             shape = RoundedCornerShape(0.dp),
             modifier = Modifier
                 .fillMaxHeight()
-                .width(screenWidth * sheetWidthFactor)
+                .width(dimens.components.menuSheetWidth)
                 .offset { IntOffset(offsetX.value.toInt(), 0) }
                 .draggable(
                     orientation = Orientation.Horizontal,

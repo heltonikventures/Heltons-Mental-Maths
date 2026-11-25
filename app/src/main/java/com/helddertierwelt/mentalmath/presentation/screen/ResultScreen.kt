@@ -28,6 +28,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,6 +84,7 @@ import com.helddertierwelt.mentalmath.presentation.keyboard.ResultPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberResultKeyboard
 import com.helddertierwelt.mentalmath.presentation.keyboard.resultKeyboardInput
+import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import kotlinx.coroutines.launch
 import java.io.File
@@ -93,6 +95,7 @@ fun ResultScreen(
     navController: NavController,
 ) {
     val context = LocalContext.current
+    val dimens = MentalMathTheme.dimens
     val localView = LocalView.current
     val coroutineScope = rememberCoroutineScope()
 
@@ -216,6 +219,30 @@ fun ResultScreen(
         navigateBack()
     }
 
+    val summaryCard = @Composable {
+        SummaryCard(
+            modifier = Modifier.onGloballyPositioned { coordinates ->
+                if (!hasCapturedCoordinates) {
+                    val size = coordinates.size
+                    if (size.width > 50 && size.height > 50) {
+                        statsCardCoordinates = coordinates
+                        hasCapturedCoordinates = true
+                    }
+                }
+            }
+        )
+    }
+
+    val problemsCard = @Composable {
+        ProblemsCard(
+            solvedProblems = resultGameRecord.solvedProblems,
+            gameMode = resultGameRecord.gameMode,
+            modeLimit = resultGameRecord.modeLimit,
+            keyboard = keyboard,
+            onDonationClickSound = { resultViewModel.playFeedback(FeedbackType.TAP) },
+        )
+    }
+
     Scaffold(
         modifier = Modifier.resultKeyboardInput(
             keyboard = keyboard,
@@ -244,33 +271,39 @@ fun ResultScreen(
                         .fillMaxSize()
                         .padding(24.dp),
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .verticalScroll(scrollState)
-                            .fillMaxWidth()
-                            .weight(1f),
-                        verticalArrangement = Arrangement.Top,
-                        horizontalAlignment = Alignment.Start
-                    ) {
-                        SummaryCard(
-                            modifier = Modifier.onGloballyPositioned { coordinates ->
-                                if (!hasCapturedCoordinates) {
-                                    val size = coordinates.size
-                                    if (size.width > 50 && size.height > 50) {
-                                        statsCardCoordinates = coordinates
-                                        hasCapturedCoordinates = true
-                                    }
-                                }
+                    if (dimens.isLandscape) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(24.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .verticalScroll(rememberScrollState())
+                            ) {
+                                summaryCard()
                             }
-                        )
-                        Spacer(modifier = Modifier.height(24.dp))
-                        ProblemsCard(
-                            solvedProblems = resultGameRecord.solvedProblems,
-                            gameMode = resultGameRecord.gameMode,
-                            modeLimit = resultGameRecord.modeLimit,
-                            keyboard = keyboard,
-                            onDonationClickSound = { resultViewModel.playFeedback(FeedbackType.TAP) },
-                        )
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .verticalScroll(scrollState)
+                            ) {
+                                problemsCard()
+                            }
+                        }
+                    } else {
+                        Column(
+                            modifier = Modifier
+                                .verticalScroll(scrollState)
+                                .fillMaxWidth()
+                                .weight(1f),
+                            verticalArrangement = Arrangement.Top,
+                            horizontalAlignment = Alignment.Start
+                        ) {
+                            summaryCard()
+                            Spacer(modifier = Modifier.height(24.dp))
+                            problemsCard()
+                        }
                     }
                     Spacer(modifier = Modifier.height(24.dp))
                     DoneButton(
