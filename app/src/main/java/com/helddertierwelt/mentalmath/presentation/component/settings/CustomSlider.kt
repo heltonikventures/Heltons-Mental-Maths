@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -130,11 +131,18 @@ fun CustomSlider(
             inactiveTickColor = activeTrackColor
         )
 
+        val sliderState = remember(floatValueRange) {
+            SliderState(
+                value = value.toFloat(),
+                steps = valueRange.last - valueRange.first - 1,
+                trackRange = floatValueRange
+            )
+        }
+        sliderState.value = value.toFloat()
+
         Slider(
+            state = sliderState,
             onValueChange = { onValueChange(it.roundToInt()) },
-            value = value.toFloat(),
-            valueRange = floatValueRange,
-            steps = valueRange.last - valueRange.first - 1,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(dimens.components.sliderHeight),
