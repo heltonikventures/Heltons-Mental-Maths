@@ -67,8 +67,8 @@ fun HistoryHeadCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.SpaceAround,
         ) {
             FilterIcon(
                 iconId = modeFilter?.icon ?: R.drawable.tune_24dp,

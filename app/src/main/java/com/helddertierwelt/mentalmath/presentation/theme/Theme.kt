@@ -83,8 +83,10 @@ fun MentalMathTheme(
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val screenHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val dimens = remember(screenHeight) { Dimens.from(screenHeight) }
+    val windowSize = LocalWindowInfo.current.containerSize
+    val windowWidth = with(LocalDensity.current) { windowSize.width.toDp() }
+    val windowHeight = with(LocalDensity.current) { windowSize.height.toDp() }
+    val dimens = remember(windowWidth, windowHeight) { Dimens.from(windowWidth, windowHeight) }
 
     // on white the default ripple gets almost the gray of the background
     val rippleAlpha = RippleAlpha(

@@ -27,16 +27,20 @@ import androidx.compose.ui.unit.sp
 
 @Immutable
 data class Dimens(
+    val isLandscape: Boolean,
     val fonts: FontSizes,
     val icons: IconSizes,
     val components: ComponentSizes,
 ) {
     companion object {
-        fun from(screenHeight: Dp): Dimens {
-            fun dp(factor: Float) = (factor * screenHeight.value).dp
-            fun sp(factor: Float) = (factor * screenHeight.value).sp
+        fun from(windowWidth: Dp, windowHeight: Dp): Dimens {
+            val isLandscape = windowWidth > windowHeight
+            val base = if (isLandscape) windowHeight * 1.2f else windowHeight
+            fun dp(factor: Float) = (factor * base.value).dp
+            fun sp(factor: Float) = (factor * base.value).sp
 
             return Dimens(
+                isLandscape = isLandscape,
                 fonts = FontSizes(
                     title = sp(0.031f),
                     actionButton = sp(0.038f),
@@ -83,6 +87,8 @@ data class Dimens(
                     cornerRadius = 16.dp,
                     cardCornerRadius = 32.dp,
                     dividerThickness = 2.dp,
+                    menuSheetWidth = dp(0.27f),
+                    scoreSheetWidth = dp(0.23f),
                 ),
             )
         }
@@ -140,6 +146,8 @@ data class ComponentSizes(
     val cornerRadius: Dp,
     val cardCornerRadius: Dp,
     val dividerThickness: Dp,
+    val menuSheetWidth: Dp,
+    val scoreSheetWidth: Dp,
 )
 
 val LocalDimens = staticCompositionLocalOf<Dimens> { error("No Dimens provided") }

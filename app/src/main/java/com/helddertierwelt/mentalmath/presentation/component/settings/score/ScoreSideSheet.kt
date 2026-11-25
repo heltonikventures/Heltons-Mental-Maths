@@ -88,12 +88,11 @@ fun ScoreSideSheet(
     val settingsViewModel: SettingsViewModel = hiltViewModel(viewModelStoreOwner)
 
     val coroutineScope = rememberCoroutineScope()
-    val screenWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val screenWidthPx = with(LocalDensity.current) { screenWidth.toPx() }
-    val sheetWidthFactor = 0.5f
+    val windowWidthPx = LocalWindowInfo.current.containerSize.width.toFloat()
+    val sheetWidthPx = with(LocalDensity.current) { dimens.components.scoreSheetWidth.toPx() }
     var isFirstRender by remember { mutableStateOf(true) }
-    val minOffset = screenWidthPx * (1f - sheetWidthFactor)
-    val maxOffset = screenWidthPx
+    val minOffset = windowWidthPx - sheetWidthPx
+    val maxOffset = windowWidthPx
     val offsetX = remember { Animatable(maxOffset) }
     val overlayAlpha = 0.38f * (1 - (offsetX.value - minOffset) / (maxOffset - minOffset))
 
@@ -145,7 +144,7 @@ fun ScoreSideSheet(
             shape = RoundedCornerShape(0.dp),
             modifier = Modifier
                 .fillMaxHeight()
-                .width(screenWidth * sheetWidthFactor)
+                .width(dimens.components.scoreSheetWidth)
                 .offset { IntOffset(offsetX.value.toInt(), 0) }
                 .draggable(
                     orientation = Orientation.Horizontal,
@@ -157,7 +156,7 @@ fun ScoreSideSheet(
                     },
                     onDragStopped = {
                         coroutineScope.launch {
-                            if (offsetX.value > minOffset + maxOffset * sheetWidthFactor * 0.2f) {
+                            if (offsetX.value > minOffset + sheetWidthPx * 0.2f) {
                                 settingsViewModel.toggleScoreOpen()
                             } else {
                                 offsetX.animateTo(minOffset)
