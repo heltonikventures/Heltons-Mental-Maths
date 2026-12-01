@@ -63,6 +63,7 @@ fun HistoryTopBar(
     val currentIndex = modes.indexOf(currentSortMode).coerceAtLeast(0)
 
     TopAppBar(
+        expandedHeight = dimens.components.topBarHeight,
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

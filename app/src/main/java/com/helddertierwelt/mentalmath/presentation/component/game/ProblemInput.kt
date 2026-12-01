@@ -20,10 +20,12 @@ package com.helddertierwelt.mentalmath.presentation.component.game
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +40,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -60,6 +63,8 @@ fun ProblemInput(
     val inputBoxHeight = with(density) { (dimens.fonts.problem * 1.6f).toDp() }
     val equalsSignWidth = with(density) { (dimens.fonts.problem * 1.2f).toDp() }
     val onPrimary = MaterialTheme.colorScheme.onPrimary
+    val textMeasurer = rememberTextMeasurer()
+    val fullSizeStyle = LocalTextStyle.current.copy(fontSize = dimens.fonts.problem)
 
     Box(
         modifier = Modifier.width(dimens.components.answerLineWidth + equalsSignWidth),
@@ -71,7 +76,7 @@ fun ProblemInput(
             color = onPrimary
         )
         Spacer(modifier = Modifier.width(8.dp))
-        Box(
+        BoxWithConstraints(
             contentAlignment = Alignment.CenterStart,
             modifier = Modifier
                 .align(Alignment.Center)
@@ -130,11 +135,13 @@ fun ProblemInput(
                     }
                 }
             }
-            // the answer line has room for 9 digits, an input with its solution can be longer
-            val fontScale = (9f / answer.length).coerceAtMost(1f)
+            val availableWidth = constraints.maxWidth.toFloat()
+            val answerWidth = textMeasurer.measure(answer, fullSizeStyle).size.width
+            val scale = minOf(1f, availableWidth / answerWidth)
+
             Text(
                 text = answer,
-                fontSize = dimens.fonts.problem * fontScale,
+                style = fullSizeStyle.copy(fontSize = dimens.fonts.problem * scale),
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier.align(Alignment.Center),

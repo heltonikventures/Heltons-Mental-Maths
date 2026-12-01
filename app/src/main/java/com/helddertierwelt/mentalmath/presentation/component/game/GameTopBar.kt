@@ -49,6 +49,7 @@ fun GameTopBar(
     val dimens = MentalMathTheme.dimens
 
     TopAppBar(
+        expandedHeight = dimens.components.topBarHeight,
         title = {},
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,

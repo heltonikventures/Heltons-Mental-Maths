@@ -50,6 +50,7 @@ fun SettingsTopBar(
 ) {
     val dimens = MentalMathTheme.dimens
     TopAppBar(
+        expandedHeight = dimens.components.topBarHeight,
         title = {
             Text(text = stringResource(R.string.app_name), fontSize = dimens.fonts.title)
         },
@@ -62,6 +63,7 @@ fun SettingsTopBar(
                 onClick = onMenuClick,
                 modifier = Modifier
                     .padding(start = 16.dp)
+                    .size(dimens.components.topBarButton)
                     .keyboardCursor(keyboard.position == SettingsPosition.MENU_BUTTON)
             ) {
                 Icon(
@@ -78,6 +80,7 @@ fun SettingsTopBar(
                 onClick = onScoreClick,
                 modifier = Modifier
                     .padding(end = 16.dp)
+                    .size(dimens.components.topBarButton)
                     .keyboardCursor(keyboard.position == SettingsPosition.SCORE_BUTTON)
             ) {
                 Icon(
