@@ -50,6 +50,7 @@ fun SettingsTopBar(
 ) {
     val dimens = MentalMathTheme.dimens
     TopAppBar(
+        expandedHeight = dimens.components.topBarHeight,
         title = {
             Text(text = stringResource(R.string.app_name), fontSize = dimens.fonts.title)
         },

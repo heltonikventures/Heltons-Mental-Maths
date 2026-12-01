@@ -54,6 +54,7 @@ fun ResultTopBar(
     val dimens = MentalMathTheme.dimens
 
     TopAppBar(
+        expandedHeight = dimens.components.topBarHeight,
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

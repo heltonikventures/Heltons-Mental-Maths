@@ -46,7 +46,15 @@ fun ModeButton(
         Icon(
             painter = painterResource(gameMode.icon),
             contentDescription = "Mode",
-            modifier = Modifier.size(dimens.icons.modeButton),
+            modifier = Modifier.size(
+                when (gameMode) {
+                    GameMode.PROBLEMS -> dimens.icons.modeProblems
+                    GameMode.TIMED -> dimens.icons.modeTimed
+                    GameMode.SURVIVAL -> dimens.icons.modeSurvival
+                    GameMode.MEMORY -> dimens.icons.modeMemory
+                    GameMode.TRAINING -> dimens.icons.modeTraining
+                }
+            ),
             tint = MaterialTheme.colorScheme.onPrimary
         )
     }
