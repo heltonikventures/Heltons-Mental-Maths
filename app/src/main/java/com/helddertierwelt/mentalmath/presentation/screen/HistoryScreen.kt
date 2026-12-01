@@ -25,14 +25,17 @@ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -54,6 +57,7 @@ import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.historyKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
 import com.helddertierwelt.mentalmath.presentation.keyboard.rememberHistoryKeyboard
+import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 
@@ -61,6 +65,8 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 fun HistoryScreen(
     navController: NavController,
 ) {
+    val dimens = MentalMathTheme.dimens
+
     // viewModels
     val viewModelStoreOwner = LocalActivity.current as ViewModelStoreOwner
     val historyViewModel: HistoryViewModel = hiltViewModel(viewModelStoreOwner)
@@ -118,6 +124,11 @@ fun HistoryScreen(
                 keyboard = keyboard,
             )
         },
+        contentWindowInsets = if (dimens.isCompactHeight) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         content = { padding ->
             Surface(
                 color = MaterialTheme.colorScheme.background,
@@ -128,7 +139,7 @@ fun HistoryScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(horizontal = 24.dp, vertical = if (dimens.isCompactHeight) 16.dp else 24.dp),
                 ) {
                     HistoryHeadCard(
                         modeFilter = modeFilter,
@@ -154,7 +165,7 @@ fun HistoryScreen(
                             keyboard = keyboard,
                         )
                     }
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(if (dimens.isCompactHeight) 16.dp else 24.dp))
                     HistoryDoneButton(
                         buttonTextId = R.string.done,
                         modifier = Modifier.keyboardCursor(keyboard.position == HistoryPosition.DoneButton),

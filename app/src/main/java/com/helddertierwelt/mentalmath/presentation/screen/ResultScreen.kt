@@ -27,17 +27,22 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -219,9 +224,9 @@ fun ResultScreen(
         navigateBack()
     }
 
-    val summaryCard = @Composable {
+    val summaryCard = @Composable { cardModifier: Modifier ->
         SummaryCard(
-            modifier = Modifier.onGloballyPositioned { coordinates ->
+            modifier = cardModifier.onGloballyPositioned { coordinates ->
                 if (!hasCapturedCoordinates) {
                     val size = coordinates.size
                     if (size.width > 50 && size.height > 50) {
@@ -243,6 +248,14 @@ fun ResultScreen(
         )
     }
 
+    val doneButton = @Composable {
+        DoneButton(
+            buttonTextId = R.string.done,
+            modifier = Modifier.keyboardCursor(keyboard.position == ResultPosition.DONE),
+            onClick = { finishResult() }
+        )
+    }
+
     Scaffold(
         modifier = Modifier.resultKeyboardInput(
             keyboard = keyboard,
@@ -259,6 +272,11 @@ fun ResultScreen(
                 keyboard = keyboard,
             )
         },
+        contentWindowInsets = if (dimens.isCompactHeight) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         content = { padding ->
             Surface(
                 modifier = Modifier
@@ -269,26 +287,39 @@ fun ResultScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(horizontal = 24.dp, vertical = if (dimens.isCompactHeight) 16.dp else 24.dp),
                 ) {
-                    if (dimens.isLandscape) {
+                    if (dimens.isExpandedWidth || dimens.isCompactHeight) {
                         Row(
                             modifier = Modifier.weight(1f),
                             horizontalArrangement = Arrangement.spacedBy(24.dp)
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .verticalScroll(rememberScrollState())
-                            ) {
-                                summaryCard()
+                            BoxWithConstraints(modifier = Modifier.weight(1f)) {
+                                val cardMinHeight = if (dimens.isCompactHeight) maxHeight else 0.dp
+                                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                                    summaryCard(Modifier.heightIn(min = cardMinHeight))
+                                }
                             }
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .verticalScroll(scrollState)
-                            ) {
-                                problemsCard()
+                            if (dimens.isCompactHeight) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Column(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .verticalScroll(scrollState)
+                                    ) {
+                                        problemsCard()
+                                    }
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    doneButton()
+                                }
+                            } else {
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .verticalScroll(scrollState)
+                                ) {
+                                    problemsCard()
+                                }
                             }
                         }
                     } else {
@@ -300,17 +331,15 @@ fun ResultScreen(
                             verticalArrangement = Arrangement.Top,
                             horizontalAlignment = Alignment.Start
                         ) {
-                            summaryCard()
+                            summaryCard(Modifier)
                             Spacer(modifier = Modifier.height(24.dp))
                             problemsCard()
                         }
                     }
-                    Spacer(modifier = Modifier.height(24.dp))
-                    DoneButton(
-                        buttonTextId = R.string.done,
-                        modifier = Modifier.keyboardCursor(keyboard.position == ResultPosition.DONE),
-                        onClick = { finishResult() }
-                    )
+                    if (!dimens.isCompactHeight) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        doneButton()
+                    }
                 }
             }
         }

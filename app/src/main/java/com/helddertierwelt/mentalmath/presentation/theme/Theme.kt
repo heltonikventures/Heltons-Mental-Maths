@@ -22,6 +22,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -31,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.window.core.layout.WindowSizeClass.Companion.HEIGHT_DP_MEDIUM_LOWER_BOUND
+import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_EXPANDED_LOWER_BOUND
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 
 private val DarkColorScheme = darkColorScheme(
@@ -84,7 +87,12 @@ fun MentalMathTheme(
     val windowSize = LocalWindowInfo.current.containerSize
     val windowWidth = with(LocalDensity.current) { windowSize.width.toDp() }
     val windowHeight = with(LocalDensity.current) { windowSize.height.toDp() }
-    val dimens = remember(windowWidth, windowHeight) { Dimens.from(windowWidth, windowHeight) }
+    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val isExpandedWidth = windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_EXPANDED_LOWER_BOUND)
+    val isCompactHeight = !windowSizeClass.isHeightAtLeastBreakpoint(HEIGHT_DP_MEDIUM_LOWER_BOUND)
+    val dimens = remember(windowWidth, windowHeight, isExpandedWidth, isCompactHeight) {
+        Dimens.from(windowWidth, windowHeight, isExpandedWidth, isCompactHeight)
+    }
 
     val rippleColor = if (darkTheme) Color.Unspecified else colorScheme.secondary
 

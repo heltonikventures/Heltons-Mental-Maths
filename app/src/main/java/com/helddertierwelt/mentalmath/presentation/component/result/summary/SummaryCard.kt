@@ -93,12 +93,12 @@ fun SummaryCard(
         ),
     ) {
         Column(
-            modifier = modifier.fillMaxHeight(),
+            modifier = Modifier.fillMaxHeight(),
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
-                modifier = modifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp, 8.dp),
                 horizontalArrangement = Arrangement.Center,
@@ -116,7 +116,7 @@ fun SummaryCard(
                 color = MaterialTheme.colorScheme.background
             )
             Row(
-                modifier = modifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp, 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -163,7 +163,7 @@ fun SummaryCard(
                 color = MaterialTheme.colorScheme.background
             )
             Row(
-                modifier = modifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp, 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -226,7 +226,7 @@ fun SummaryCard(
                 thickness = dimens.components.dividerThickness,
                 color = MaterialTheme.colorScheme.background
             )
-            Spacer(modifier = modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             val top10 = resultViewModel.bestGameScores.collectAsState().value
             val rank = top10.indexOfFirst { it.id == statisticsGameRecord.id }

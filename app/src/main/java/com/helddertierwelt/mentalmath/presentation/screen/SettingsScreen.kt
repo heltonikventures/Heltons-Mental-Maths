@@ -30,11 +30,17 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -248,23 +254,39 @@ fun SettingsScreen(
                 keyboard = keyboard,
             )
         },
+        contentWindowInsets = if (dimens.isCompactHeight) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         content = { padding ->
             Surface(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 color = MaterialTheme.colorScheme.background
             ) {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(24.dp),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(
+                            if (dimens.isCompactHeight) {
+                                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .padding(24.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.Start
                 ) {
 
-                    Text(
-                        text = stringResource(R.string.mode_instruction),
-                        fontSize = dimens.fonts.settingsLabel,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        lineHeight = dimens.fonts.settingsLabel
-                    )
+                    if (!dimens.isCompactHeight) {
+                        Text(
+                            text = stringResource(R.string.mode_instruction),
+                            fontSize = dimens.fonts.settingsLabel,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            lineHeight = dimens.fonts.settingsLabel
+                        )
+                    }
 
                     ModeRow(
                         gameMode = settingsState.gameMode,
@@ -282,14 +304,16 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    Text(
-                        text = stringResource(R.string.operator_instruction),
-                        fontSize = dimens.fonts.settingsLabel,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        lineHeight = dimens.fonts.settingsLabel
-                    )
+                    if (!dimens.isCompactHeight) {
+                        Text(
+                            text = stringResource(R.string.operator_instruction),
+                            fontSize = dimens.fonts.settingsLabel,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            lineHeight = dimens.fonts.settingsLabel
+                        )
+                    }
 
-                    if (dimens.isLandscape) {
+                    if (dimens.isExpandedWidth || dimens.isCompactHeight) {
                         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                             additionRow(Modifier.weight(1f))
                             subtractionRow(Modifier.weight(1f))

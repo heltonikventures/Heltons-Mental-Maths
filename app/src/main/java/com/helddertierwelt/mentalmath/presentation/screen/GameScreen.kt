@@ -22,18 +22,23 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -63,6 +68,7 @@ import com.helddertierwelt.mentalmath.presentation.component.game.ProblemView
 import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.component.popup.QuitGamePopUp
 import com.helddertierwelt.mentalmath.presentation.keyboard.gameKeyboardInput
+import com.helddertierwelt.mentalmath.presentation.theme.LocalDimens
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.theme.blue
 import com.helddertierwelt.mentalmath.presentation.viewmodel.GameViewModel
@@ -229,6 +235,11 @@ fun GameScreen(
                 )
             }
         },
+        contentWindowInsets = if (dimens.isCompactHeight) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         content = { padding ->
             Surface(
                 modifier = Modifier
@@ -236,15 +247,36 @@ fun GameScreen(
                     .padding(padding),
                 color = MaterialTheme.colorScheme.background
             ) {
-                if (dimens.isLandscape) {
+                if (dimens.isExpandedWidth || dimens.isCompactHeight) {
                     Row(
                         modifier = modifier
                             .fillMaxSize()
-                            .padding(dimens.components.gameScreenPadding),
+                            .padding(
+                                horizontal = dimens.components.gameScreenPadding,
+                                vertical = if (dimens.isCompactHeight) 16.dp else dimens.components.gameScreenPadding,
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        problemView(Modifier.weight(1f).fillMaxHeight())
-                        numPad(Modifier.weight(1f))
+                        problemView(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .padding(bottom = if (dimens.isCompactHeight) 48.dp else 0.dp)
+                        )
+                        if (dimens.isCompactHeight) {
+                            BoxWithConstraints(
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                val keySize = (maxHeight - 24.dp) / 4
+                                val numPadDimens = dimens.copy(components = dimens.components.copy(numPadKey = keySize))
+                                CompositionLocalProvider(LocalDimens provides numPadDimens) {
+                                    numPad(Modifier)
+                                }
+                            }
+                        } else {
+                            numPad(Modifier.weight(1f))
+                        }
                     }
                 } else {
                     Column(

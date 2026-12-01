@@ -27,20 +27,27 @@ import androidx.compose.ui.unit.sp
 
 @Immutable
 data class Dimens(
-    val isLandscape: Boolean,
+    val isExpandedWidth: Boolean,
+    val isCompactHeight: Boolean,
     val fonts: FontSizes,
     val icons: IconSizes,
     val components: ComponentSizes,
 ) {
     companion object {
-        fun from(windowWidth: Dp, windowHeight: Dp): Dimens {
-            val isLandscape = windowWidth > windowHeight
-            val base = if (isLandscape) windowHeight * 1.2f else windowHeight
+        fun from(windowWidth: Dp, windowHeight: Dp, isExpandedWidth: Boolean, isCompactHeight: Boolean): Dimens {
+            val base = if (isCompactHeight) {
+                windowHeight * 1.6f
+            } else if (windowWidth > windowHeight) {
+                windowHeight * 1.2f
+            } else {
+                windowHeight
+            }
             fun dp(factor: Float) = (factor * base.value).dp
             fun sp(factor: Float) = (factor * base.value).sp
 
             return Dimens(
-                isLandscape = isLandscape,
+                isExpandedWidth = isExpandedWidth,
+                isCompactHeight = isCompactHeight,
                 fonts = FontSizes(
                     title = sp(0.031f),
                     actionButton = sp(0.038f),
@@ -87,8 +94,8 @@ data class Dimens(
                     cornerRadius = 16.dp,
                     cardCornerRadius = 32.dp,
                     dividerThickness = 2.dp,
-                    menuSheetWidth = dp(0.27f),
-                    scoreSheetWidth = dp(0.23f),
+                    menuSheetWidth = if (isCompactHeight) dp(0.40f) else dp(0.27f),
+                    scoreSheetWidth = if (isCompactHeight) dp(0.34f) else dp(0.23f),
                 ),
             )
         }
