@@ -1,0 +1,6 @@
+- Landscape mode for tablets and foldables with a two-column layout. Phones stay in portrait mode
+- Fixed a bug where the last digits of a problem were cut off on narrow tall displays
+- The top bar now scales with the screen size
+- Adjusted the mode icon sizes so all modes look equally large and updated the hourglass icon
+- Fixed a bug where the corners of the leaderboard icon were cut off on tablets
+- Removed deprecated APIs and updated dependencies
