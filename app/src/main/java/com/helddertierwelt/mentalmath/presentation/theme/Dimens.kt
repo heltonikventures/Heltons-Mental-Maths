@@ -79,6 +79,7 @@ data class Dimens(
                 ),
                 components = ComponentSizes(
                     button = dp(0.09f),
+                    topBarButton = dp(0.046f),
                     sliderHeight = dp(0.05f),
                     menuLogo = dp(0.11f),
                     gameScreenPadding = dp(0.028f),
@@ -138,6 +139,7 @@ data class IconSizes(
 @Immutable
 data class ComponentSizes(
     val button: Dp,
+    val topBarButton: Dp,
     val sliderHeight: Dp,
     val menuLogo: Dp,
     val gameScreenPadding: Dp,

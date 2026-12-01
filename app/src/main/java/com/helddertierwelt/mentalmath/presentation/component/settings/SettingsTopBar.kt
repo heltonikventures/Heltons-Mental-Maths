@@ -62,6 +62,7 @@ fun SettingsTopBar(
                 onClick = onMenuClick,
                 modifier = Modifier
                     .padding(start = 16.dp)
+                    .size(dimens.components.topBarButton)
                     .keyboardCursor(keyboard.position == SettingsPosition.MENU_BUTTON)
             ) {
                 Icon(
@@ -78,6 +79,7 @@ fun SettingsTopBar(
                 onClick = onScoreClick,
                 modifier = Modifier
                     .padding(end = 16.dp)
+                    .size(dimens.components.topBarButton)
                     .keyboardCursor(keyboard.position == SettingsPosition.SCORE_BUTTON)
             ) {
                 Icon(

@@ -76,6 +76,7 @@ fun ResultTopBar(
                     onClick = onShareClick,
                     modifier = Modifier
                         .padding(end = 16.dp)
+                        .size(dimens.components.topBarButton)
                         .keyboardCursor(keyboard.position == ResultPosition.SHARE)
                 ) {
                     Icon(
