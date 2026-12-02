@@ -104,6 +104,7 @@ data class Dimens(
                     dividerThickness = 2.dp,
                     menuSheetWidth = if (isCompactHeight) componentDp(0.40f) else componentDp(0.27f),
                     scoreSheetWidth = if (isCompactHeight) componentDp(0.34f) else componentDp(0.23f),
+                    historyMaxWidth = componentDp(0.75f),
                 ),
             )
         }
@@ -169,6 +170,7 @@ data class ComponentSizes(
     val dividerThickness: Dp,
     val menuSheetWidth: Dp,
     val scoreSheetWidth: Dp,
+    val historyMaxWidth: Dp,
 )
 
 val LocalDimens = staticCompositionLocalOf<Dimens> { error("No Dimens provided") }

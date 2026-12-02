@@ -269,7 +269,7 @@ fun SettingsScreen(
                         .fillMaxSize()
                         .then(
                             if (dimens.isCompactHeight) {
-                                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                             } else {
                                 Modifier
                             }
