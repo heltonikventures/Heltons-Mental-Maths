@@ -27,15 +27,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
@@ -102,17 +98,6 @@ class MainActivity : ComponentActivity() {
                         color = Color.Transparent,
                         darkIcons = !darkTheme
                     )
-                }
-
-                val isCompactHeight = MentalMathTheme.dimens.isCompactHeight
-                LaunchedEffect(isCompactHeight) {
-                    val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-                    insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-                    if (isCompactHeight) {
-                        insetsController.hide(WindowInsetsCompat.Type.statusBars())
-                    } else {
-                        insetsController.show(WindowInsetsCompat.Type.statusBars())
-                    }
                 }
 
                 Navigation(

@@ -274,7 +274,7 @@ fun SettingsScreen(
                                 Modifier
                             }
                         )
-                        .padding(24.dp),
+                        .padding(horizontal = 24.dp, vertical = if (dimens.isCompactHeight) 16.dp else 24.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.Start
                 ) {

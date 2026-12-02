@@ -18,10 +18,8 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.screen
 
-import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
 import android.util.Log
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalActivity
@@ -50,21 +48,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import androidx.core.view.drawToBitmap
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
@@ -91,7 +87,9 @@ import com.helddertierwelt.mentalmath.presentation.keyboard.rememberResultKeyboa
 import com.helddertierwelt.mentalmath.presentation.keyboard.resultKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -101,7 +99,6 @@ fun ResultScreen(
 ) {
     val context = LocalContext.current
     val dimens = MentalMathTheme.dimens
-    val localView = LocalView.current
     val coroutineScope = rememberCoroutineScope()
 
     // viewModels
@@ -111,8 +108,7 @@ fun ResultScreen(
     // variables
     val keyboard = rememberResultKeyboard()
     val shareChallengeText = stringResource(R.string.share_challenge)
-    var statsCardCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    var hasCapturedCoordinates by remember { mutableStateOf(false) }
+    val summaryCardLayer = rememberGraphicsLayer()
     val scrollState = rememberScrollState()
     val navigatedFromHistory = resultViewModel.navigatedFromHistory.collectAsState().value
     val showLoadedGameRecord = resultViewModel.showLoadedGameRecord.collectAsState().value
@@ -129,38 +125,19 @@ fun ResultScreen(
     val linkScore = resultViewModel.scoreFromLink.collectAsState().value
     val currentScore = resultViewModel.lastGameRecord.collectAsState().value.activeScore
 
-    fun captureSettingsCardBitmap(): Bitmap? {
-        val coordinates = statsCardCoordinates ?: return null
-        val fullBitmap = localView.drawToBitmap()
-        val bounds = coordinates.boundsInWindow()
-        val left = bounds.left.toInt().coerceIn(0, fullBitmap.width)
-        val top = bounds.top.toInt().coerceIn(0, fullBitmap.height)
-        val width = bounds.width.toInt().coerceAtMost(fullBitmap.width - left)
-        val height = bounds.height.toInt().coerceAtMost(fullBitmap.height - top)
-        return Bitmap.createBitmap(fullBitmap, left, top, width, height)
-    }
-
-    fun saveBitmapToCacheAndGetUri(context: Context, bitmap: Bitmap): Uri {
-        val cachePath = File(context.cacheDir, "images")
-        cachePath.mkdirs()
-        val file = File(cachePath, "shared_image.png")
-        FileOutputStream(file).use { stream ->
-            bitmap.compress(
-                Bitmap.CompressFormat.PNG,
-                100,
-                stream
-            )
-        }
-        return FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file
-        )
-    }
-
-    fun shareResult(context: Context, bitmap: Bitmap, shareText: String) {
+    suspend fun shareSummaryCard(shareText: String) {
         try {
-            val imageUri = saveBitmapToCacheAndGetUri(context, bitmap)
+            val imageBitmap = summaryCardLayer.toImageBitmap()
+            val imageUri = withContext(Dispatchers.IO) {
+                val bitmap = imageBitmap.asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
+                val cachePath = File(context.cacheDir, "images")
+                cachePath.mkdirs()
+                val file = File(cachePath, "shared_image.png")
+                FileOutputStream(file).use { stream ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                }
+                FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            }
             Log.d("ResultScreen", "Sharing result: $shareText")
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
@@ -168,18 +145,30 @@ fun ResultScreen(
                 putExtra(Intent.EXTRA_TEXT, shareText)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(
-                Intent.createChooser(shareIntent, "Share Score")
-            )
+            context.startActivity(Intent.createChooser(shareIntent, "Share Score"))
         } catch (e: Exception) {
-            Log.e("ResultScreen", "Error when sharing result of link-game", e)
+            Log.e("ResultScreen", "Error when sharing result", e)
         }
     }
 
-    fun createLink(): String {
+    fun createChallengeLink(): String {
         return SettingsLinkUtil.createLink(
             LinkGame(resultGameRecord.toGameConfig(), challengerScore = resultGameRecord.activeScore)
         )
+    }
+
+    fun shareChallenge() {
+        resultViewModel.playFeedback(FeedbackType.TAP)
+        coroutineScope.launch {
+            shareSummaryCard(
+                AppLocale.format(
+                    shareChallengeText,
+                    formatScore(resultGameRecord.activeScore),
+                    resultGameRecord.seed,
+                    createChallengeLink()
+                )
+            )
+        }
     }
 
     fun navigateBack() {
@@ -197,28 +186,6 @@ fun ResultScreen(
         }
     }
 
-    fun shareChallenge() {
-        resultViewModel.playFeedback(FeedbackType.TAP)
-        coroutineScope.launch {
-            scrollState.animateScrollTo(0)
-            val bitmap = captureSettingsCardBitmap()
-            if (bitmap != null) {
-                shareResult(
-                    context,
-                    bitmap,
-                    AppLocale.format(
-                        shareChallengeText,
-                        formatScore(resultGameRecord.activeScore),
-                        resultGameRecord.seed,
-                        createLink()
-                    )
-                )
-            } else {
-                Log.e("StatisticsScreen", "Bitmap could not be captured")
-            }
-        }
-    }
-
     fun finishResult() {
         resultViewModel.playFeedback(FeedbackType.TAP)
         navigateBack()
@@ -226,14 +193,9 @@ fun ResultScreen(
 
     val summaryCard = @Composable { cardModifier: Modifier ->
         SummaryCard(
-            modifier = cardModifier.onGloballyPositioned { coordinates ->
-                if (!hasCapturedCoordinates) {
-                    val size = coordinates.size
-                    if (size.width > 50 && size.height > 50) {
-                        statsCardCoordinates = coordinates
-                        hasCapturedCoordinates = true
-                    }
-                }
+            modifier = cardModifier.drawWithContent {
+                summaryCardLayer.record { this@drawWithContent.drawContent() }
+                drawLayer(summaryCardLayer)
             }
         )
     }
@@ -412,13 +374,7 @@ fun ResultScreen(
                 onConfirm = {
                     resultViewModel.playFeedback(FeedbackType.TAP)
                     coroutineScope.launch {
-                        scrollState.animateScrollTo(0)
-                        val bitmap = captureSettingsCardBitmap()
-                        if (bitmap != null) {
-                            shareResult(context, bitmap, shareMessage)
-                        } else {
-                            Log.e("StatisticsScreen", "Bitmap could not be captured")
-                        }
+                        shareSummaryCard(shareMessage)
                     }
                 }
             )
