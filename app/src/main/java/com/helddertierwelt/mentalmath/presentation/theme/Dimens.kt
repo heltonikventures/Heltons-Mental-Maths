@@ -36,72 +36,74 @@ data class Dimens(
     companion object {
         fun from(windowWidth: Dp, windowHeight: Dp, isExpandedWidth: Boolean, isCompactHeight: Boolean): Dimens {
             val base = if (isCompactHeight) {
-                windowHeight * 1.6f
+                windowHeight * 1.75f
             } else if (windowWidth > windowHeight) {
                 windowHeight * 1.2f
             } else {
                 windowHeight
             }
-            fun dp(factor: Float) = (factor * base.value).dp
-            fun sp(factor: Float) = (factor * base.value).sp
+            val contentBase = if (isCompactHeight) windowHeight * 1.8f else base
+            fun componentDp(factor: Float) = (factor * base.value).dp
+            fun contentDp(factor: Float) = (factor * contentBase.value).dp
+            fun contentSp(factor: Float) = (factor * contentBase.value).sp
 
             return Dimens(
                 isExpandedWidth = isExpandedWidth,
                 isCompactHeight = isCompactHeight,
                 fonts = FontSizes(
-                    title = sp(0.031f),
-                    actionButton = sp(0.038f),
-                    popUpDescription = sp(0.018f),
-                    caption = sp(0.015f),
-                    settingsLabel = sp(0.024f),
-                    sideSheetEntry = sp(0.020f),
-                    gameProgress = sp(0.040f),
-                    numPadKey = sp(0.040f),
-                    problem = sp(0.057f),
-                    summaryScore = sp(0.031f),
-                    resultText = sp(0.024f),
-                    historyEntry = sp(0.015f),
+                    title = contentSp(0.031f),
+                    actionButton = contentSp(0.038f),
+                    popUpDescription = contentSp(0.018f),
+                    caption = contentSp(0.015f),
+                    settingsLabel = contentSp(0.024f),
+                    sideSheetEntry = contentSp(0.020f),
+                    gameProgress = contentSp(0.040f),
+                    numPadKey = contentSp(0.040f),
+                    problem = contentSp(0.057f),
+                    summaryScore = contentSp(0.031f),
+                    resultText = contentSp(0.024f),
+                    historyEntry = contentSp(0.015f),
                 ),
                 icons = IconSizes(
-                    topBarAction = dp(0.038f),
-                    actionButton = dp(0.057f),
-                    popUp = dp(0.1f),
-                    modeProblems = dp(0.051f),
-                    modeTimed = dp(0.043f),
-                    modeSurvival = dp(0.049f),
-                    modeMemory = dp(0.048f),
-                    modeTraining = dp(0.048f),
-                    operatorButton = dp(0.043f),
-                    menuItem = dp(0.032f),
-                    quitGame = dp(0.047f),
-                    finishTraining = dp(0.058f),
-                    survivalHeart = dp(0.042f),
-                    trainingCorrect = dp(0.042f),
-                    trainingIncorrect = dp(0.042f),
-                    trainingTimer = dp(0.038f),
-                    enterKey = dp(0.052f),
-                    backspaceKey = dp(0.038f),
-                    summaryScore = dp(0.057f),
-                    summaryStat = dp(0.046f),
-                    problemStatus = dp(0.032f),
-                    cardHeader = dp(0.038f),
-                    scoreHeader = dp(0.08f),
-                    donationHint = dp(0.022f),
+                    topBarAction = contentDp(0.038f),
+                    actionButton = contentDp(0.057f),
+                    popUp = contentDp(0.1f),
+                    modeProblems = contentDp(0.051f),
+                    modeTimed = contentDp(0.043f),
+                    modeSurvival = contentDp(0.049f),
+                    modeMemory = contentDp(0.048f),
+                    modeTraining = contentDp(0.048f),
+                    operatorButton = contentDp(0.043f),
+                    menuItem = contentDp(0.032f),
+                    quitGame = contentDp(0.047f),
+                    finishTraining = contentDp(0.058f),
+                    survivalHeart = contentDp(0.042f),
+                    trainingCorrect = contentDp(0.042f),
+                    trainingIncorrect = contentDp(0.042f),
+                    trainingTimer = contentDp(0.038f),
+                    enterKey = contentDp(0.052f),
+                    backspaceKey = contentDp(0.038f),
+                    summaryScore = contentDp(0.057f),
+                    summaryStat = contentDp(0.046f),
+                    problemStatus = contentDp(0.032f),
+                    cardHeader = contentDp(0.038f),
+                    scoreHeader = contentDp(0.08f),
+                    donationHint = contentDp(0.022f),
                 ),
                 components = ComponentSizes(
-                    button = dp(0.09f),
-                    topBarButton = dp(0.046f),
-                    topBarHeight = dp(0.08f),
-                    sliderHeight = dp(0.05f),
-                    menuLogo = dp(0.11f),
-                    gameScreenPadding = dp(0.028f),
-                    numPadKey = dp(0.10f),
-                    answerLineWidth = dp(0.32f),
+                    button = componentDp(0.09f),
+                    topBarButton = componentDp(0.046f),
+                    topBarHeight = componentDp(0.08f),
+                    sliderHeight = componentDp(0.05f),
+                    menuLogo = componentDp(0.11f),
+                    gameScreenPadding = componentDp(0.028f),
+                    numPadKey = componentDp(0.10f),
+                    answerLineWidth = componentDp(0.32f),
                     cornerRadius = 16.dp,
                     cardCornerRadius = 32.dp,
                     dividerThickness = 2.dp,
-                    menuSheetWidth = if (isCompactHeight) dp(0.40f) else dp(0.27f),
-                    scoreSheetWidth = if (isCompactHeight) dp(0.34f) else dp(0.23f),
+                    menuSheetWidth = if (isCompactHeight) componentDp(0.40f) else componentDp(0.27f),
+                    scoreSheetWidth = if (isCompactHeight) componentDp(0.34f) else componentDp(0.23f),
                 ),
             )
         }
