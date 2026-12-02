@@ -252,8 +252,8 @@ fun GameScreen(
                         modifier = modifier
                             .fillMaxSize()
                             .padding(
-                                horizontal = dimens.components.gameScreenPadding,
-                                vertical = if (dimens.isCompactHeight) 16.dp else dimens.components.gameScreenPadding,
+                                horizontal = if (dimens.isCompactHeight) 28.dp else dimens.components.gameScreenPadding,
+                                vertical = if (dimens.isCompactHeight) 12.dp else dimens.components.gameScreenPadding,
                             ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -265,10 +265,10 @@ fun GameScreen(
                         )
                         if (dimens.isCompactHeight) {
                             BoxWithConstraints(
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                modifier = Modifier.fillMaxHeight(),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                val keySize = (maxHeight - 24.dp) / 4
+                                val keySize = (maxHeight - 18.dp) / 4
                                 val numPadDimens = dimens.copy(components = dimens.components.copy(numPadKey = keySize))
                                 CompositionLocalProvider(LocalDimens provides numPadDimens) {
                                     numPad(Modifier)

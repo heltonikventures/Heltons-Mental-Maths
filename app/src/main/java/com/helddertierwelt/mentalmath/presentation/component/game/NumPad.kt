@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
+import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 @Composable
 fun NumPad(
@@ -45,15 +46,18 @@ fun NumPad(
     onEnterClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val dimens = MentalMathTheme.dimens
+    val keySpacing = if (dimens.isCompactHeight) 6.dp else 8.dp
+
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(keySpacing, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(keySpacing)
             ) {
                 upperNumberRow.forEach { number ->
                     NumberButton(
@@ -66,7 +70,7 @@ fun NumPad(
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(keySpacing)
             ) {
                 (4..6).forEach { number ->
                     NumberButton(
@@ -79,7 +83,7 @@ fun NumPad(
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(keySpacing)
             ) {
                 lowerNumberRow.forEach { number ->
                     NumberButton(
@@ -93,7 +97,7 @@ fun NumPad(
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(keySpacing)
         ) {
             BackspaceButton(
                 onPress = onBackspacePress,
