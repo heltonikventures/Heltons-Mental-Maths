@@ -274,59 +274,65 @@ fun SettingsScreen(
                                 Modifier
                             }
                         )
-                        .padding(horizontal = 24.dp, vertical = if (dimens.isCompactHeight) 16.dp else 24.dp),
-                    verticalArrangement = Arrangement.SpaceBetween,
+                        .padding(start = 24.dp, end = 24.dp, bottom = if (dimens.isCompactHeight) 16.dp else 24.dp),
                     horizontalAlignment = Alignment.Start
                 ) {
-
-                    if (!dimens.isCompactHeight) {
-                        Text(
-                            text = stringResource(R.string.mode_instruction),
-                            fontSize = dimens.fonts.settingsLabel,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            lineHeight = dimens.fonts.settingsLabel
-                        )
-                    }
-
-                    ModeRow(
-                        gameMode = settingsState.gameMode,
-                        limit = settingsState.limit,
-                        hasKeyboardCursor = keyboard.position == SettingsPosition.MODE,
-                        onModeChange = { nextGameMode ->
-                            settingsViewModel.setGameMode(nextGameMode)
-                            settingsViewModel.checkForGamesWithScore()
-                        },
-                        onLimitChange = {
-                            settingsViewModel.setIsSliderActive(true)
-                            settingsViewModel.updateLimit(it)
-                        },
-                        onLimitChangeFinished = { finishSliderChange() },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    if (!dimens.isCompactHeight) {
-                        Text(
-                            text = stringResource(R.string.operator_instruction),
-                            fontSize = dimens.fonts.settingsLabel,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            lineHeight = dimens.fonts.settingsLabel
-                        )
-                    }
-
-                    if (dimens.isExpandedWidth || dimens.isCompactHeight) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                            additionRow(Modifier.weight(1f))
-                            subtractionRow(Modifier.weight(1f))
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.SpaceEvenly,
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        if (!dimens.isCompactHeight) {
+                            Text(
+                                text = stringResource(R.string.mode_instruction),
+                                fontSize = dimens.fonts.settingsLabel,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                lineHeight = dimens.fonts.settingsLabel
+                            )
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                            multiplicationRow(Modifier.weight(1f))
-                            divisionRow(Modifier.weight(1f))
+
+                        ModeRow(
+                            gameMode = settingsState.gameMode,
+                            limit = settingsState.limit,
+                            hasKeyboardCursor = keyboard.position == SettingsPosition.MODE,
+                            onModeChange = { nextGameMode ->
+                                settingsViewModel.setGameMode(nextGameMode)
+                                settingsViewModel.checkForGamesWithScore()
+                            },
+                            onLimitChange = {
+                                settingsViewModel.setIsSliderActive(true)
+                                settingsViewModel.updateLimit(it)
+                            },
+                            onLimitChangeFinished = { finishSliderChange() },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        if (!dimens.isCompactHeight) {
+                            Text(
+                                text = stringResource(R.string.operator_instruction),
+                                fontSize = dimens.fonts.settingsLabel,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                lineHeight = dimens.fonts.settingsLabel
+                            )
                         }
-                    } else {
-                        additionRow(Modifier.fillMaxWidth())
-                        subtractionRow(Modifier.fillMaxWidth())
-                        multiplicationRow(Modifier.fillMaxWidth())
-                        divisionRow(Modifier.fillMaxWidth())
+
+                        if (dimens.isExpandedWidth || dimens.isCompactHeight) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                additionRow(Modifier.weight(1f))
+                                subtractionRow(Modifier.weight(1f))
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                multiplicationRow(Modifier.weight(1f))
+                                divisionRow(Modifier.weight(1f))
+                            }
+                        } else {
+                            additionRow(Modifier.fillMaxWidth())
+                            subtractionRow(Modifier.fillMaxWidth())
+                            multiplicationRow(Modifier.fillMaxWidth())
+                            divisionRow(Modifier.fillMaxWidth())
+                        }
                     }
 
                     StartButton(

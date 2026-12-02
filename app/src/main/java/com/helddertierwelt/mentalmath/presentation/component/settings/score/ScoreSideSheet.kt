@@ -31,6 +31,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -189,49 +190,55 @@ fun ScoreSideSheet(
                 val lastGameId = resultViewModel.lastGameRecord.collectAsState().value.id
                 Spacer(modifier = Modifier.height(16.dp))
                 if (hasGamesWithScore) {
-                    Row(
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(end = 12.dp, top= 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                            .align(Alignment.CenterHorizontally)
+                            .width(IntrinsicSize.Max)
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.star_24dp),
-                            contentDescription = "Star",
-                            tint = yellow,
-                            modifier = Modifier.size(dimens.icons.scoreHeader)
-                        )
-                        Text(
-                            text = stringResource(R.string.top_ten_scores),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            fontSize = dimens.fonts.title,
-                            textAlign = TextAlign.Start,
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 24.dp, end = 24.dp, top = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.star_24dp),
+                                contentDescription = "Star",
+                                tint = yellow,
+                                modifier = Modifier.size(dimens.icons.scoreHeader)
+                            )
+                            Text(
+                                text = stringResource(R.string.top_ten_scores),
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                fontSize = dimens.fonts.title,
+                                textAlign = TextAlign.Start,
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        val isScoreClicked = settingsViewModel.isScoreClicked.collectAsState().value
+                        val bestGameScores by settingsViewModel.bestGameScores.collectAsState()
+
+                        ScoreList(
+                            gameScores = bestGameScores,
+                            lastGameId = lastGameId,
+                            isEnabled = !isScoreClicked,
+                            keyboard = keyboard,
+                            onClick = { gameRecord ->
+                                settingsViewModel.playFeedback(FeedbackType.TAP)
+                                settingsViewModel.setIsScoreClicked(true)
+                                resultViewModel.setLoadedGameRecord(gameRecord.id)
+                                resultViewModel.setShowLoadedGameRecord(true)
+                                resultViewModel.closeAllPopUps()
+
+                                navController.navigate("result") {
+                                    popUpTo(0) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            }
                         )
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    val isScoreClicked = settingsViewModel.isScoreClicked.collectAsState().value
-                    val bestGameScores by settingsViewModel.bestGameScores.collectAsState()
-
-                    ScoreList(
-                        gameScores = bestGameScores,
-                        lastGameId = lastGameId,
-                        isEnabled = !isScoreClicked,
-                        keyboard = keyboard,
-                        onClick = { gameRecord ->
-                            settingsViewModel.playFeedback(FeedbackType.TAP)
-                            settingsViewModel.setIsScoreClicked(true)
-                            resultViewModel.setLoadedGameRecord(gameRecord.id)
-                            resultViewModel.setShowLoadedGameRecord(true)
-                            resultViewModel.closeAllPopUps()
-
-                            navController.navigate("result") {
-                                popUpTo(0) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        }
-                    )
                 }
             }
         }

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -82,8 +83,10 @@ fun ScoreList(
                     text = "${index + 1}",
                     color = color,
                     fontSize = dimens.fonts.sideSheetEntry,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.weight(0.3f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                        .width(dimens.icons.scoreHeader),
                     fontWeight = Bold
                 )
                 Text(
@@ -93,7 +96,7 @@ fun ScoreList(
                     textAlign = TextAlign.End,
                     modifier = Modifier
                         .padding(12.dp, 0.dp)
-                        .weight(0.7f)
+                        .weight(1f)
                 )
             }
         }

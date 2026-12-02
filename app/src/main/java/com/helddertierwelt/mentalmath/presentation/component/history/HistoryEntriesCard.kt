@@ -115,10 +115,11 @@ fun HistoryEntriesCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .padding(horizontal = 12.dp, vertical = 3.dp)
                             .keyboardCursor(keyboard.position == HistoryPosition.Entry(game.id))
                             .clip(RoundedCornerShape(dimens.components.cornerRadius))
                             .clickable(enabled = isEnabled) { onClick(game.id) }
+                            .padding(vertical = 2.dp)
                     ) {
                         allStrings.forEach { textContent ->
                             Text(
