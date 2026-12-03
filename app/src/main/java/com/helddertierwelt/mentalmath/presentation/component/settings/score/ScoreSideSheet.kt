@@ -198,7 +198,7 @@ fun ScoreSideSheet(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(start = 24.dp, end = 24.dp, top = 8.dp),
+                                .padding(start = 12.dp, end = 12.dp, top = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {

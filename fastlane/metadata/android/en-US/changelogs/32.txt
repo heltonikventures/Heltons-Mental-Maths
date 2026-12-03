@@ -1,0 +1,5 @@
+- Landscape mode for phones
+- In landscape the number pad is now at the right edge so it's easier to reach with the right hand
+- The shared result image always shows the whole summary card even when it is cut off in landscape
+- Limited the width of the history on wide screens
+- Adjusted sizes, spacing and padding of various components
