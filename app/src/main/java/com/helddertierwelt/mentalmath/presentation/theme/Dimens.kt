@@ -93,7 +93,7 @@ data class Dimens(
                 components = ComponentSizes(
                     button = componentDp(0.09f),
                     topBarButton = componentDp(0.046f),
-                    topBarHeight = componentDp(0.08f),
+                    topBarHeight = if (isCompactHeight) componentDp(0.065f) else componentDp(0.08f),
                     sliderHeight = componentDp(0.05f),
                     menuLogo = componentDp(0.11f),
                     gameScreenPadding = componentDp(0.028f),

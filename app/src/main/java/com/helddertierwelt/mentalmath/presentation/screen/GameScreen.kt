@@ -275,7 +275,7 @@ fun GameScreen(
                                 }
                             }
                         } else {
-                            numPad(Modifier.weight(1f))
+                            numPad(Modifier)
                         }
                     }
                 } else {
