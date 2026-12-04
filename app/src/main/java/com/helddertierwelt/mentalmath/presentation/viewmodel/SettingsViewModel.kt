@@ -40,6 +40,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.NumPadSide
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
@@ -294,6 +295,16 @@ class SettingsViewModel @Inject constructor(
     fun setFormMode(mode: FormMode) {
         playFeedback(FeedbackType.TAP)
         _settingsState.value = _settingsState.value.copy(formMode = mode)
+        saveState()
+    }
+
+    fun toggleNumPadSide() {
+        playFeedback(FeedbackType.TAP)
+        val newNumPadSide = when (_settingsState.value.numPadSide) {
+            NumPadSide.RIGHT -> NumPadSide.LEFT
+            NumPadSide.LEFT -> NumPadSide.RIGHT
+        }
+        _settingsState.value = _settingsState.value.copy(numPadSide = newNumPadSide)
         saveState()
     }
 

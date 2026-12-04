@@ -96,4 +96,10 @@ message SettingsStateProto {
   }
   VibrationMode vibration_mode = 22;
 
+  enum NumPadSide {
+    RIGHT = 0;
+    LEFT = 1;
+  }
+  NumPadSide num_pad_side = 23;
+
 }

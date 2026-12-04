@@ -22,6 +22,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -62,8 +63,10 @@ import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.NumPadSide
 import com.helddertierwelt.mentalmath.presentation.component.game.GameTopBar
 import com.helddertierwelt.mentalmath.presentation.component.game.NumPad
+import com.helddertierwelt.mentalmath.presentation.component.game.NumPadSideButton
 import com.helddertierwelt.mentalmath.presentation.component.game.ProblemView
 import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.component.popup.QuitGamePopUp
@@ -93,6 +96,7 @@ fun GameScreen(
     val upperNumberRow = settingsState.inputMode.upperNumberRow
     val lowerNumberRow = settingsState.inputMode.lowerNumberRow
     val gameState = gameViewModel.gameState.collectAsState().value
+    val isRowLayout = dimens.isExpandedWidth || dimens.isCompactHeight
     val inputDirectionMode = gameState.inputDirectionMode
     val disableEnterButton by gameViewModel.disableEnterButton.collectAsState()
     val isInputLocked = gameState.isShowingSolution || gameState.memoryPhase == MemoryPhase.FIRST_OPERAND
@@ -174,6 +178,15 @@ fun GameScreen(
         )
     }
 
+    val numPadSideButton = @Composable { numPadSideButtonModifier: Modifier ->
+        Box(
+            modifier = numPadSideButtonModifier,
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            NumPadSideButton(onClick = { settingsViewModel.toggleNumPadSide() })
+        }
+    }
+
     LaunchedEffect(Unit) {
         gameViewModel.startTimerIfNeeded()
     }
@@ -215,6 +228,11 @@ fun GameScreen(
             gameViewModel = gameViewModel,
             onToggleInputDirection = { toggleInputDirection() },
             onToggleFormMode = { toggleFormMode() },
+            onToggleNumPadSide = {
+                if (isRowLayout) {
+                    settingsViewModel.toggleNumPadSide()
+                }
+            },
             onClose = { closeGame() },
         ),
         topBar = {
@@ -247,35 +265,41 @@ fun GameScreen(
                     .padding(padding),
                 color = MaterialTheme.colorScheme.background
             ) {
-                if (dimens.isExpandedWidth || dimens.isCompactHeight) {
-                    Row(
+                if (isRowLayout) {
+                    BoxWithConstraints(
                         modifier = modifier
                             .fillMaxSize()
                             .padding(
                                 horizontal = if (dimens.isCompactHeight) 28.dp else dimens.components.gameScreenPadding,
                                 vertical = if (dimens.isCompactHeight) 12.dp else dimens.components.gameScreenPadding,
                             ),
-                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        problemView(
-                            Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .padding(bottom = if (dimens.isCompactHeight) 48.dp else 0.dp)
-                        )
-                        if (dimens.isCompactHeight) {
-                            BoxWithConstraints(
-                                modifier = Modifier.fillMaxHeight(),
-                                contentAlignment = Alignment.Center,
+                        val keySpacing = if (dimens.isCompactHeight) 6.dp else 8.dp
+                        val keySize = if (dimens.isCompactHeight) (maxHeight - keySpacing * 3) / 4 else dimens.components.numPadKey
+                        val numPadHeight = keySize * 4 + keySpacing * 3
+                        val numPadDimens = dimens.copy(components = dimens.components.copy(numPadKey = keySize))
+
+                        CompositionLocalProvider(LocalDimens provides numPadDimens) {
+                            Row(
+                                modifier = Modifier.fillMaxSize(),
+                                horizontalArrangement = Arrangement.Absolute.Left,
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                val keySize = (maxHeight - 18.dp) / 4
-                                val numPadDimens = dimens.copy(components = dimens.components.copy(numPadKey = keySize))
-                                CompositionLocalProvider(LocalDimens provides numPadDimens) {
+                                val problemViewModifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .padding(bottom = if (dimens.isCompactHeight) 48.dp else 0.dp)
+
+                                if (settingsState.numPadSide == NumPadSide.LEFT) {
+                                    numPad(Modifier)
+                                    problemView(problemViewModifier)
+                                    numPadSideButton(Modifier.height(numPadHeight))
+                                } else {
+                                    numPadSideButton(Modifier.height(numPadHeight))
+                                    problemView(problemViewModifier)
                                     numPad(Modifier)
                                 }
                             }
-                        } else {
-                            numPad(Modifier)
                         }
                     }
                 } else {

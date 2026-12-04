@@ -25,6 +25,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.NumPadSide
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
@@ -49,7 +50,8 @@ data class SettingsState(
     val vibrationMode: VibrationMode = VibrationMode.VIBRATION_OFF,
     val inputMode: InputMode = InputMode.PHONE_KEYPAD,
     val inputDirectionMode: InputDirectionMode = InputDirectionMode.LEFT_TO_RIGHT,
-    val formMode: FormMode = FormMode.HORIZONTAL
+    val formMode: FormMode = FormMode.HORIZONTAL,
+    val numPadSide: NumPadSide = NumPadSide.RIGHT
 ) {
     // null if no operation is enabled
     fun toGameConfig(seed: Long): GameConfig? {

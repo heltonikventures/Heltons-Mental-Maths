@@ -86,7 +86,7 @@ fun ScoreList(
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .padding(start = 12.dp)
-                        .width(dimens.icons.scoreHeader),
+                        .width(dimens.icons.scoreStar),
                     fontWeight = Bold
                 )
                 Text(

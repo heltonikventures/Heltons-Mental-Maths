@@ -83,11 +83,12 @@ data class Dimens(
                     trainingTimer = contentDp(0.038f),
                     enterKey = contentDp(0.052f),
                     backspaceKey = contentDp(0.038f),
+                    numPadSideKey = contentDp(0.045f),
                     summaryScore = contentDp(0.057f),
                     summaryStat = contentDp(0.046f),
                     problemStatus = contentDp(0.032f),
                     cardHeader = contentDp(0.038f),
-                    scoreHeader = contentDp(0.08f),
+                    scoreStar = contentDp(0.055f),
                     donationHint = contentDp(0.022f),
                 ),
                 components = ComponentSizes(
@@ -147,11 +148,12 @@ data class IconSizes(
     val trainingTimer: Dp,
     val enterKey: Dp,
     val backspaceKey: Dp,
+    val numPadSideKey: Dp,
     val summaryScore: Dp,
     val summaryStat: Dp,
     val problemStatus: Dp,
     val cardHeader: Dp,
-    val scoreHeader: Dp,
+    val scoreStar: Dp,
     val donationHint: Dp,
 )
 

@@ -34,6 +34,7 @@ sealed interface GameKey {
     data object Submit : GameKey
     data object ToggleDirection : GameKey
     data object ToggleLayout : GameKey
+    data object ToggleNumPadSide : GameKey
     data object Quit : GameKey
 }
 
@@ -62,6 +63,7 @@ fun KeyEvent.toGameKey(): GameKey? {
     return when {
         character == '/' || key == Key.NumPadDivide || key == Key.Spacebar -> GameKey.ToggleDirection
         character == '*' || key == Key.NumPadMultiply || key == Key.Tab -> GameKey.ToggleLayout
+        character == '+' || key == Key.NumPadAdd || key == Key.CtrlLeft || key == Key.CtrlRight -> GameKey.ToggleNumPadSide
         character == '-' || key == Key.NumPadSubtract || key == Key.Backspace || key == Key.Delete -> GameKey.Delete
         key == Key.Zero || key == Key.NumPad0 -> GameKey.Digit(0)
         key == Key.One || key == Key.NumPad1 -> GameKey.Digit(1)

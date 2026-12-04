@@ -111,6 +111,7 @@ There are two key layouts, one for the numpad and one for keyboards without it, 
 | Submit, Skip, Continue | Enter | Enter |
 | Switch input direction | / | Space |
 | Switch problem layout | * | Tab |
+| Switch number pad side | + | Ctrl |
 | Quit / Finish Game | Esc | Esc |
 
 </td>
@@ -120,6 +121,7 @@ There are two key layouts, one for the numpad and one for keyboards without it, 
 • The cursor appears with the first navigation key and disappears on touch. Holding a key keeps it moving, and at the end it continues from the other end.  
 • On a difficulty slider, 4 / A moves the left handle to the left and 6 / D the right handle to the right. Past its end, a handle jumps to the other one, so every range can be set. 5 / Space toggles the operation.  
 • In the history, 7 / Q switches the mode filter on the far left instead, since there is no left button in the top bar.  
+• Switching the number pad side only works in landscape, where the number pad sits at the screen edge.  
 
 ## Certificate Verification
 To verify the APK’s authenticity, compare the SHA-256 fingerprint of its signing certificate with the values below. A matching fingerprint confirms that the APK was signed with an official developer key.

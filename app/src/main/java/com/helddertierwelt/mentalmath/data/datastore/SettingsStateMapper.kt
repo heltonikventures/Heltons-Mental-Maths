@@ -34,6 +34,8 @@ import com.helddertierwelt.mentalmath.SettingsStateProto.NotificationMode.DAILY
 import com.helddertierwelt.mentalmath.SettingsStateProto.NotificationMode.OFF
 import com.helddertierwelt.mentalmath.SettingsStateProto.NotificationMode.THREEDAILY
 import com.helddertierwelt.mentalmath.SettingsStateProto.NotificationMode.WEEKLY
+import com.helddertierwelt.mentalmath.SettingsStateProto.NumPadSide.LEFT
+import com.helddertierwelt.mentalmath.SettingsStateProto.NumPadSide.RIGHT
 import com.helddertierwelt.mentalmath.SettingsStateProto.SoundMode.SOUND_OFF
 import com.helddertierwelt.mentalmath.SettingsStateProto.SoundMode.SOUND_ON
 import com.helddertierwelt.mentalmath.SettingsStateProto.ThemeMode.DARK
@@ -47,6 +49,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.NumPadSide
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
@@ -93,6 +96,12 @@ fun SettingsState.toProto(): SettingsStateProto {
             when (formMode) {
                 FormMode.HORIZONTAL -> HORIZONTAL
                 FormMode.VERTICAL -> VERTICAL
+            }
+        )
+        .setNumPadSide(
+            when (numPadSide) {
+                NumPadSide.RIGHT -> RIGHT
+                NumPadSide.LEFT -> LEFT
             }
         )
         .setThemeMode(
@@ -158,6 +167,11 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
             HORIZONTAL -> FormMode.HORIZONTAL
             VERTICAL -> FormMode.VERTICAL
             SettingsStateProto.FormMode.UNRECOGNIZED -> FormMode.HORIZONTAL
+        },
+        numPadSide = when (numPadSide) {
+            RIGHT -> NumPadSide.RIGHT
+            LEFT -> NumPadSide.LEFT
+            SettingsStateProto.NumPadSide.UNRECOGNIZED -> NumPadSide.RIGHT
         },
         soundMode = when (soundMode) {
             SOUND_OFF -> SoundMode.SOUND_OFF

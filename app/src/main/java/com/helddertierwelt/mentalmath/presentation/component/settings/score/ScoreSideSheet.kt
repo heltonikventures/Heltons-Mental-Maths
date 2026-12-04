@@ -28,7 +28,6 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -200,19 +199,21 @@ fun ScoreSideSheet(
                                 .fillMaxWidth()
                                 .padding(start = 12.dp, end = 12.dp, top = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.star_24dp),
                                 contentDescription = "Star",
                                 tint = yellow,
-                                modifier = Modifier.size(dimens.icons.scoreHeader)
+                                modifier = Modifier.size(dimens.icons.scoreStar)
                             )
                             Text(
                                 text = stringResource(R.string.top_ten_scores),
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 fontSize = dimens.fonts.title,
-                                textAlign = TextAlign.Start,
+                                textAlign = TextAlign.End,
+                                modifier = Modifier
+                                    .padding(start = 8.dp)
+                                    .weight(1f)
                             )
                         }
                         Spacer(modifier = Modifier.height(16.dp))

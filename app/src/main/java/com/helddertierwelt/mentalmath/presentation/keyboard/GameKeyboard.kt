@@ -28,6 +28,7 @@ fun Modifier.gameKeyboardInput(
     gameViewModel: GameViewModel,
     onToggleInputDirection: () -> Unit,
     onToggleFormMode: () -> Unit,
+    onToggleNumPadSide: () -> Unit,
     onClose: () -> Unit,
 ): Modifier = onGameKey { key ->
     val gameState = gameViewModel.gameState.value
@@ -62,6 +63,7 @@ fun Modifier.gameKeyboardInput(
 
         GameKey.ToggleDirection -> onToggleInputDirection()
         GameKey.ToggleLayout -> onToggleFormMode()
+        GameKey.ToggleNumPadSide -> onToggleNumPadSide()
         GameKey.Quit -> onClose()
     }
 }
