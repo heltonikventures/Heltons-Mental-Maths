@@ -292,11 +292,13 @@ fun GameScreen(
 
                                 if (settingsState.numPadSide == NumPadSide.LEFT) {
                                     numPad(Modifier)
-                                    problemView(problemViewModifier)
-                                    numPadSideButton(Modifier.height(numPadHeight))
                                 } else {
                                     numPadSideButton(Modifier.height(numPadHeight))
-                                    problemView(problemViewModifier)
+                                }
+                                problemView(problemViewModifier)
+                                if (settingsState.numPadSide == NumPadSide.LEFT) {
+                                    numPadSideButton(Modifier.height(numPadHeight))
+                                } else {
                                     numPad(Modifier)
                                 }
                             }

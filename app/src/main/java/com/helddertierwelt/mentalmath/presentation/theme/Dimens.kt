@@ -88,7 +88,7 @@ data class Dimens(
                     summaryStat = contentDp(0.046f),
                     problemStatus = contentDp(0.032f),
                     cardHeader = contentDp(0.038f),
-                    scoreStar = contentDp(0.055f),
+                    scoreStar = contentDp(0.062f),
                     donationHint = contentDp(0.022f),
                 ),
                 components = ComponentSizes(
@@ -103,8 +103,8 @@ data class Dimens(
                     cornerRadius = 16.dp,
                     cardCornerRadius = 32.dp,
                     dividerThickness = 2.dp,
-                    menuSheetWidth = if (isCompactHeight) componentDp(0.40f) else componentDp(0.27f),
-                    scoreSheetWidth = if (isCompactHeight) componentDp(0.34f) else componentDp(0.23f),
+                    menuSheetWidth = if (isCompactHeight) componentDp(0.38f) else componentDp(0.27f),
+                    scoreSheetWidth = if (isCompactHeight) componentDp(0.33f) else componentDp(0.225f),
                     historyMaxWidth = componentDp(0.75f),
                 ),
             )

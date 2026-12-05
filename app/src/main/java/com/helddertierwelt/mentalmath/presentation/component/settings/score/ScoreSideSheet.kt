@@ -192,6 +192,7 @@ fun ScoreSideSheet(
                     Column(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
+                            .offset(x = if (dimens.isCompactHeight) (-7).dp else (-3).dp)
                             .width(IntrinsicSize.Max)
                     ) {
                         Row(
@@ -212,7 +213,7 @@ fun ScoreSideSheet(
                                 fontSize = dimens.fonts.title,
                                 textAlign = TextAlign.End,
                                 modifier = Modifier
-                                    .padding(start = 8.dp)
+                                    .padding(start = 2.dp)
                                     .weight(1f)
                             )
                         }
