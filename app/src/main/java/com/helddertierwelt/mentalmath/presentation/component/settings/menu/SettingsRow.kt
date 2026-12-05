@@ -56,10 +56,11 @@ fun SettingsRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 7.dp)
             .menuEntry(keyboard, entry, onClick)
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable(onClick = onClick)
+            .padding(vertical = 1.dp)
     ) {
         Spacer(modifier = Modifier.width(16.dp))
 

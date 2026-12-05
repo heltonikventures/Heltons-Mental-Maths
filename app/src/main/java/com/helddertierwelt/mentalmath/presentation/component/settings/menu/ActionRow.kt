@@ -58,7 +58,7 @@ fun ActionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 7.dp)
             .menuEntry(keyboard, entry) {
                 if (isEnabled) {
                     onClick()
@@ -69,7 +69,8 @@ fun ActionRow(
                 enabled = isEnabled,
                 onClick = onClick
             )
-            .alpha(if (isEnabled) 1f else 0.38f),
+            .alpha(if (isEnabled) 1f else 0.38f)
+            .padding(vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(modifier = Modifier.width(16.dp))
