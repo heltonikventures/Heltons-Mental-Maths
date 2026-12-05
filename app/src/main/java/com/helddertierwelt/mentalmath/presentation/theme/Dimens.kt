@@ -66,6 +66,7 @@ data class Dimens(
                 ),
                 icons = IconSizes(
                     topBarAction = contentDp(0.038f),
+                    menuButton = contentDp(0.041f),
                     actionButton = contentDp(0.057f),
                     popUp = contentDp(0.1f),
                     modeProblems = contentDp(0.051f),
@@ -131,6 +132,7 @@ data class FontSizes(
 @Immutable
 data class IconSizes(
     val topBarAction: Dp,
+    val menuButton: Dp,
     val actionButton: Dp,
     val popUp: Dp,
     val modeProblems: Dp,

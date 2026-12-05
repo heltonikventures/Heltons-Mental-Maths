@@ -70,7 +70,7 @@ fun SettingsTopBar(
                     painterResource(R.drawable.menu_24dp),
                     contentDescription = "menu",
                     tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(dimens.icons.topBarAction),
+                    modifier = Modifier.size(dimens.icons.menuButton),
                 )
             }
         },
