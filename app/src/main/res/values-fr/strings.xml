@@ -36,6 +36,7 @@
     <string name="about">À propos</string>
     <string name="feedback">Commenter</string>
     <string name="recommend">Recommander</string>
+    <string name="translate">Traduire</string>
     <string name="donate">Don</string>
     <string name="reset_app">Réinitialiser</string>
     <string name="unknown_error">Une erreur inconnue s\'est produite</string>

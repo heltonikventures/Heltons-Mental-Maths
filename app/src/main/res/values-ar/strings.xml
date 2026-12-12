@@ -36,6 +36,7 @@
     <string name="about">حول التطبيق</string>
     <string name="feedback">علِّق حول التطبيق</string>
     <string name="recommend">وصِّ بالتطبيق</string>
+    <string name="translate">ترجِم التطبيق</string>
     <string name="donate">تبرَّع</string>
     <string name="reset_app">إعادة ضبط التطبيق</string>
     <string name="unknown_error">حدث خطأ غير معروف</string>

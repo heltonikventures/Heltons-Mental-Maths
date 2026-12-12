@@ -36,6 +36,7 @@
     <string name="about">O aplikaciji</string>
     <string name="feedback">Povratne informacije</string>
     <string name="recommend">Preporuči</string>
+    <string name="translate">Prevedi</string>
     <string name="donate">Doniraj</string>
     <string name="reset_app">Resetuj aplikaciju</string>
     <string name="unknown_error">Došlo je do nepoznate greške</string>

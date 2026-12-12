@@ -36,6 +36,7 @@
     <string name="about">О приложении</string>
     <string name="feedback">Обратная связь</string>
     <string name="recommend">Рекомендовать</string>
+    <string name="translate">Перевести</string>
     <string name="donate">Пожертвовать</string>
     <string name="reset_app">Сбросить</string>
     <string name="unknown_error">Произошла неизвестная ошибка</string>

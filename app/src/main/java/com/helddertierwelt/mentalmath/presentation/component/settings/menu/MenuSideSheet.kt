@@ -591,7 +591,7 @@ fun MenuSideSheet(
                                 // Language
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                     IntentRow(
-                                        iconResId = R.drawable.translate_24dp,
+                                        iconResId = R.drawable.language_24dp,
                                         contentDescription = "Language",
                                         text = stringResource(R.string.language),
                                         intentProvider = {
@@ -632,6 +632,23 @@ fun MenuSideSheet(
                                     errorMessage = stringResource(R.string.no_mail),
                                     keyboard = keyboard,
                                     entry = MenuEntry.FEEDBACK
+                                )
+
+                                // Translation Link
+                                IntentRow(
+                                    iconResId = R.drawable.translate_24dp,
+                                    contentDescription = "Translate",
+                                    text = stringResource(R.string.translate),
+                                    intentProvider = {
+                                        Intent(
+                                            Intent.ACTION_VIEW,
+                                            "https://hosted.weblate.org/engage/mental-math/".toUri()
+                                        )
+                                    },
+                                    onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
+                                    errorMessage = stringResource(R.string.no_browser),
+                                    keyboard = keyboard,
+                                    entry = MenuEntry.TRANSLATE
                                 )
 
                                 // Recommendation Link

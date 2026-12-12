@@ -29,7 +29,7 @@ enum class MenuEntry {
     LOGO, DAILY_CHALLENGE, RANDOM_GAME, SHARE_GAME, HISTORY,
     GAME_SETTINGS, FORM, INPUT_DIRECTION, INPUT_MODE,
     APP_SETTINGS, THEME, SOUND, VIBRATION, NOTIFICATION, LANGUAGE,
-    SUPPORT, FEEDBACK, RECOMMEND, DONATE,
+    SUPPORT, FEEDBACK, TRANSLATE, RECOMMEND, DONATE,
     ABOUT, RESET
 }
 
@@ -116,7 +116,7 @@ private fun visibleMenuEntries(expandedGroup: SettingsGroup?): List<MenuEntry> {
     }
     entries += MenuEntry.SUPPORT
     if (expandedGroup == SettingsGroup.SUPPORT) {
-        entries += listOf(MenuEntry.FEEDBACK, MenuEntry.RECOMMEND, MenuEntry.DONATE)
+        entries += listOf(MenuEntry.FEEDBACK, MenuEntry.TRANSLATE, MenuEntry.RECOMMEND, MenuEntry.DONATE)
     }
     entries += listOf(MenuEntry.ABOUT, MenuEntry.RESET)
     return entries

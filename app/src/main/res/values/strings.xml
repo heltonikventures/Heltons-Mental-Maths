@@ -86,6 +86,7 @@ Thank you for contributing!
     <string name="about">About</string>
     <string name="feedback">Feed\u200Bback</string>
     <string name="recommend">Recom\u200Bmend</string>
+    <string name="translate">Translate</string>
     <string name="donate">Donate</string>
     <string name="reset_app">Reset App</string>
     <string name="unknown_error">An unknown error occurred</string>
