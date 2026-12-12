@@ -309,7 +309,9 @@ fun MenuSideSheet(
                             keyboard = keyboard,
                             isEnabled = !isDailyChallengeButtonClicked && !isRandomGameButtonClicked,
                             onClick = {
-                                settingsViewModel.setIsDailyChallengeButtonClicked(true)
+                                if (dailyStatus?.isPlayable ?: true) {
+                                    settingsViewModel.setIsDailyChallengeButtonClicked(true)
+                                }
                                 coroutineScope.launch {
                                     val currentStatus = settingsViewModel.loadDailyStatus()
                                     if (currentStatus.isPlayable) {
