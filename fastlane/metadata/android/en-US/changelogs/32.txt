@@ -1,4 +1,5 @@
 - New Daily Challenge: 20 problems every day, the same for everyone. Play daily to keep your streak going. You can find it in the menu
 - Landscape mode for phones, with a button to move the number pad to the left or right side
+- Training sessions can now be shared with a link, from the menu or the result screen. The link can be played as often as you like
 - Migrated the game database to a new version to support the Daily Challenge. Your history and best scores are kept
 - New menu entry under Support to help translate the app on Weblate
