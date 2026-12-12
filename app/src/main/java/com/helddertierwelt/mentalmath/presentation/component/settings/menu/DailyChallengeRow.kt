@@ -18,6 +18,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.presentation.component.settings.menu
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -74,6 +75,8 @@ fun DailyChallengeRow(
             }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable(
+                interactionSource = null,
+                indication = if (isPlayable) LocalIndication.current else null,
                 enabled = isEnabled,
                 onClick = onClick
             )

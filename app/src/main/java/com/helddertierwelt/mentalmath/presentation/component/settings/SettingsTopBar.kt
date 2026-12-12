@@ -23,11 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,20 +77,22 @@ fun SettingsTopBar(
             }
         },
         actions = {
-            IconButton(
-                enabled = scoreEnabled,
-                onClick = onScoreClick,
-                modifier = Modifier
-                    .padding(end = 16.dp)
-                    .size(dimens.components.topBarButton)
-                    .keyboardCursor(keyboard.position == SettingsPosition.SCORE_BUTTON)
-            ) {
-                Icon(
-                    painterResource(if (isScoreUnavailable) R.drawable.leaderboard_off_24dp else R.drawable.leaderboard_24dp),
-                    contentDescription = "leaderboard",
-                    tint = if (!isGreyedOut) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f),
-                    modifier = Modifier.size(dimens.icons.topBarAction),
-                )
+            CompositionLocalProvider(LocalRippleConfiguration provides if (isGreyedOut) null else LocalRippleConfiguration.current) {
+                IconButton(
+                    enabled = scoreEnabled,
+                    onClick = onScoreClick,
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .size(dimens.components.topBarButton)
+                        .keyboardCursor(keyboard.position == SettingsPosition.SCORE_BUTTON)
+                ) {
+                    Icon(
+                        painterResource(if (isScoreUnavailable) R.drawable.leaderboard_off_24dp else R.drawable.leaderboard_24dp),
+                        contentDescription = "leaderboard",
+                        tint = if (!isGreyedOut) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f),
+                        modifier = Modifier.size(dimens.icons.topBarAction),
+                    )
+                }
             }
         }
     )

@@ -19,6 +19,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.presentation.component.settings.menu
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -66,6 +67,8 @@ fun ActionRow(
             }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable(
+                interactionSource = null,
+                indication = if (isEnabled) LocalIndication.current else null,
                 enabled = currentOnClick != null,
                 onClick = { currentOnClick?.invoke() }
             )

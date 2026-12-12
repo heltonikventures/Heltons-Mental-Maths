@@ -292,7 +292,6 @@ fun MenuSideSheet(
                         }
 
                         fun showDailyCountdown(status: DailyStatus) {
-                            settingsViewModel.playFeedback(FeedbackType.TAP)
                             val timeLeft = DailyChallenge.timeUntilNextDaily(status, ZonedDateTime.now())
                             val minutesLeft = max(1, ceil(timeLeft.seconds / 60.0).toInt())
                             val countdown = if (minutesLeft >= 60) {
@@ -353,7 +352,6 @@ fun MenuSideSheet(
                             isEnabled = settingsViewModel.isAnyOperationEnabled() && !isTraining,
                             onDisabledClick = {
                                 if (!isTraining) {
-                                    settingsViewModel.playFeedback(FeedbackType.TAP)
                                     onShowToast(ToastEvent(noOperationToastText, durationMs = 2000))
                                 }
                             },
