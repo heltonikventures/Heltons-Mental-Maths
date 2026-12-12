@@ -161,7 +161,6 @@ Thank you for contributing!
 
     <string name="app_link_game_popup_title">Start game from link?</string>
     <string name="app_link_popup_description_new_game">Play a new game with predefined settings and a random seed.\n\nAny current game progress will be lost.</string>
-    <string name="app_link_popup_description_new_game">Play a new game with predefined settings and a random seed.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_description_challenge">Try to beat your friend\'s score by replaying the same game.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_confirmation_text">Start</string>
 
