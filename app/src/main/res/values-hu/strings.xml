@@ -12,6 +12,7 @@
     <string name="start">Indítás</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Játék megosztása</string>
+    <string name="share_game_toast_no_operation">Válassz legalább egy műveletet</string>
     <string name="random_game">Véletlenszerű játék</string>
     <string name="history">Előzmények</string>
     <string name="phone_pad">Telefonos billentyűzet</string>

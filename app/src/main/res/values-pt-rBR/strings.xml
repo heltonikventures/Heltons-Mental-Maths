@@ -12,6 +12,7 @@
     <string name="start">Começar</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Compartilhar Jogo</string>
+    <string name="share_game_toast_no_operation">Selecione pelo menos uma operação</string>
     <string name="random_game">Jogo Aleatório</string>
     <string name="history">Histórico</string>
     <string name="phone_pad">Teclado de Telefone</string>
@@ -94,7 +95,7 @@
     <string name="notification_popup_title">Notificações estão desativadas</string>
     <string name="notification_popup_description">Por favor, ative as notificações nas configurações do sistema para definir lembretes.\n\nObservação: as configurações de otimização da bateria ainda podem bloquear notificações.</string>
     <string name="notification_popup_confirmation_text">Abrir configurações</string>
-    <string name="notification_toast_text">Lembretes começam na noite após o intervalo</string>
+    <string name="notification_toast_text">Lembretes começam na noite após o intervalo escolhido</string>
     <string name="reset_app_popup_title">Reiniciar app?</string>
     <string name="reset_app_popup_description">Excluir todas as pontuações e configurações.</string>
     <string name="reset_app_popup_confirmation_text">Reiniciar</string>
@@ -181,7 +182,7 @@
     <string name="daily_done_popup_description">Desafio Diário de %1$s\nPontuação: %2$s | Sequência: %3$s\n\nVolte amanhã para um novo desafio!</string>
     <string name="daily_streak_one">1 dia</string>
     <string name="daily_streak_other">%s dias</string>
-    <string name="share_daily_challenge">Desafio Diário de %1$s\nTente bater minha pontuação de %2$s no Mental Math.\nJogue a mesma partida com a semente %3$d:\n\n%4$s</string>
+    <string name="share_daily_challenge">Desafio Diário de %1$s\nTente bater minha pontuação de %2$s no Mental Math.\nJogue o meu jogo com a semente %3$d:\n\n%4$s</string>
     <string name="app_link_popup_description_daily">Tente bater a pontuação do seu amigo no desafio de hoje!\n\nEle conta para a sua sequência.\nQualquer progresso de jogo atual será perdido.</string>
     <string name="daily_not_available_popup_title">Ainda não disponível</string>
     <string name="daily_not_available_popup_description">Este Desafio Diário ainda não começou no seu fuso horário.\nAbra o link novamente amanhã.</string>

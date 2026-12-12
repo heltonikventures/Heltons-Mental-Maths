@@ -52,22 +52,22 @@ fun ActionRow(
     entry: MenuEntry,
     color: Color = MaterialTheme.colorScheme.onPrimary,
     isEnabled: Boolean = true,
+    onDisabledClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val dimens = MentalMathTheme.dimens
+    val currentOnClick = if (isEnabled) onClick else onDisabledClick
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 7.dp)
             .menuEntry(keyboard, entry) {
-                if (isEnabled) {
-                    onClick()
-                }
+                currentOnClick?.invoke()
             }
             .clip(RoundedCornerShape(dimens.components.cornerRadius))
             .clickable(
-                enabled = isEnabled,
-                onClick = onClick
+                enabled = currentOnClick != null,
+                onClick = { currentOnClick?.invoke() }
             )
             .alpha(if (isEnabled) 1f else 0.38f)
             .padding(vertical = 1.dp),

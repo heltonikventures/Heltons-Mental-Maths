@@ -40,7 +40,8 @@ fun IntentRow(
     keyboard: SettingsKeyboard,
     entry: MenuEntry,
     color: Color = MaterialTheme.colorScheme.onPrimary,
-    isEnabled: Boolean = true
+    isEnabled: Boolean = true,
+    onDisabledClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
 
@@ -51,7 +52,8 @@ fun IntentRow(
         keyboard = keyboard,
         entry = entry,
         color = color,
-        isEnabled = isEnabled
+        isEnabled = isEnabled,
+        onDisabledClick = onDisabledClick
     ) {
         onClickSound()
         try {

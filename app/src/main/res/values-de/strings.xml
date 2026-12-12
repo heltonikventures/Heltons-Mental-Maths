@@ -12,6 +12,7 @@
     <string name="start">Starten</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Spiel teilen</string>
+    <string name="share_game_toast_no_operation">Wähle mindestens eine Operation aus</string>
     <string name="random_game">Zufälliges Spiel</string>
     <string name="history">Verlauf</string>
     <string name="phone_pad">Telefon-Tastatur</string>

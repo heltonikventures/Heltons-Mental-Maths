@@ -12,6 +12,7 @@
     <string name="start">শুরু করুন</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">গেম শেয়ার করুন</string>
+    <string name="share_game_toast_no_operation">অন্তত একটি অপারেশন নির্বাচন করুন</string>
     <string name="random_game">র‍্যান্ডম গেম</string>
     <string name="history">ইতিহাস</string>
     <string name="phone_pad">ফোন প্যাড</string>
@@ -94,7 +95,7 @@
     <string name="notification_popup_title">নোটিফিকেশন বন্ধ আছে</string>
     <string name="notification_popup_description">রিমাইন্ডার সেট করতে আপনার সিস্টেম সেটিংসে নোটিফিকেশন চালু করুন।\n\nবিঃদ্রঃ: ব্যাটারি অপ্টিমাইজেশন সেটিংস নোটিফিকেশন ব্লক করতে পারে।</string>
     <string name="notification_popup_confirmation_text">সেটিংস খুলুন</string>
-    <string name="notification_toast_text">বিরতির পর সন্ধ্যায় রিমাইন্ডার শুরু হবে</string>
+    <string name="notification_toast_text">নির্ধারিত ব্যবধানের পর সন্ধ্যায় রিমাইন্ডার শুরু হবে</string>
     <string name="reset_app_popup_title">অ্যাপ রিসেট করবেন?</string>
     <string name="reset_app_popup_description">সমস্ত স্কোর এবং সেটিংস মুছে ফেলা হবে।</string>
     <string name="reset_app_popup_confirmation_text">রিসেট</string>

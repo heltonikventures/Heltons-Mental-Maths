@@ -12,6 +12,7 @@
     <string name="start">Начать</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Поделиться игрой</string>
+    <string name="share_game_toast_no_operation">Выберите хотя бы одну операцию</string>
     <string name="random_game">Случайная игра</string>
     <string name="history">История</string>
     <string name="phone_pad">Телефонная клавиатура</string>

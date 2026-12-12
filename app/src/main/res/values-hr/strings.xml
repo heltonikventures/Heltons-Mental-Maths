@@ -12,6 +12,7 @@
     <string name="start">Započni</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Podijeli igru</string>
+    <string name="share_game_toast_no_operation">Odaberite barem jednu računsku operaciju</string>
     <string name="random_game">Nasumična igra</string>
     <string name="history">Povijest</string>
     <string name="phone_pad">Telefonska tipkovnica</string>

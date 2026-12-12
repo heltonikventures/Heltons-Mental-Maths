@@ -149,6 +149,7 @@ fun MenuSideSheet(
     val dailyStatus = settingsViewModel.dailyStatus.collectAsState().value
     val notificationToastText = stringResource(R.string.notification_toast_text)
     val vibrationToastText = stringResource(R.string.vibration_toast_text)
+    val shareNoOperationToastText = stringResource(R.string.share_game_toast_no_operation)
     val dailyNextToastText = stringResource(R.string.daily_toast_next)
     val hourText = stringResource(R.string.hour)
     val minuteText = stringResource(R.string.minute)
@@ -346,12 +347,18 @@ fun MenuSideSheet(
                         )
 
                         // Share Game Link
+                        val isTraining = settingsViewModel.settingsState.collectAsState().value.gameMode == GameMode.TRAINING
                         IntentRow(
                             iconResId = R.drawable.swords_24dp,
                             contentDescription = "Share Game",
                             text = stringResource(R.string.share_game),
-                            isEnabled = settingsViewModel.isAnyOperationEnabled() &&
-                                    settingsViewModel.settingsState.collectAsState().value.gameMode != GameMode.TRAINING,
+                            isEnabled = settingsViewModel.isAnyOperationEnabled() && !isTraining,
+                            onDisabledClick = {
+                                if (!isTraining) {
+                                    settingsViewModel.playFeedback(FeedbackType.TAP)
+                                    toastEvent = ToastEvent(shareNoOperationToastText, durationMs = 2000)
+                                }
+                            },
                             intentProvider = {
                                 Intent.createChooser(
                                     Intent(Intent.ACTION_SEND).apply {

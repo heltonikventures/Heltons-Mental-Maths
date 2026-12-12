@@ -12,6 +12,7 @@
     <string name="start">Inizia</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Condividi gioco</string>
+    <string name="share_game_toast_no_operation">Seleziona almeno un\'operazione</string>
     <string name="random_game">Gioco casuale</string>
     <string name="history">Cronologia</string>
     <string name="phone_pad">Tastierino telefono</string>
@@ -94,7 +95,7 @@
     <string name="notification_popup_title">Le notifiche sono disattivate</string>
     <string name="notification_popup_description">Attiva le notifiche nelle impostazioni di sistema per impostare i promemoria.\n\nNota: le impostazioni di ottimizzazione della batteria potrebbero comunque bloccarle.</string>
     <string name="notification_popup_confirmation_text">Apri impostazioni</string>
-    <string name="notification_toast_text">I promemoria inizieranno di sera dopo l\'intervallo</string>
+    <string name="notification_toast_text">I promemoria inizieranno di sera dopo l\'intervallo scelto</string>
     <string name="reset_app_popup_title">Ripristinare l\'app?</string>
     <string name="reset_app_popup_description">Cancella tutti i punteggi e le impostazioni.</string>
     <string name="reset_app_popup_confirmation_text">Ripristina</string>
@@ -182,7 +183,7 @@
     <string name="daily_streak_one">1 giorno</string>
     <string name="daily_streak_other">%s giorni</string>
     <string name="share_daily_challenge">Sfida giornaliera del %1$s\nProva a battere il mio punteggio di %2$s su Mental Math.\nRigioca la mia partita con il seed %3$d:\n\n%4$s</string>
-    <string name="app_link_popup_description_daily">Prova a battere il punteggio del tuo amico nella sfida di oggi!\n\nVale per la tua serie.\nI progressi della partita in corso andranno perduti.</string>
+    <string name="app_link_popup_description_daily">Prova a battere il punteggio del tuo amico nella sfida di oggi!\n\nVale per la tua serie.\nI progressi della partita attuale andranno perduti.</string>
     <string name="daily_not_available_popup_title">Non ancora disponibile</string>
     <string name="daily_not_available_popup_description">Questa sfida giornaliera non è ancora iniziata nel tuo fuso orario.\nRiapri il link domani.</string>
     <string name="daily_completed">Completata oggi</string>

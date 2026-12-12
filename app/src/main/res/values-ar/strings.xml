@@ -12,6 +12,7 @@
     <string name="start">بدء</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">شارك اللعبة</string>
+    <string name="share_game_toast_no_operation">اختر عملية واحدة على الأقل</string>
     <string name="random_game">لعبة عشوائية</string>
     <string name="history">السجلّ</string>
     <string name="phone_pad">لوحة الهاتف</string>
@@ -94,7 +95,7 @@
     <string name="notification_popup_title">الإشعارات معطلة</string>
     <string name="notification_popup_description">يرجى تفعيل الإشعارات في إعدادات النظام لضبط التذكيرات.\n\nملاحظة: قد تمنع إعدادات تحسين البطارية وصول الإشعارات.</string>
     <string name="notification_popup_confirmation_text">فتح الإعدادات</string>
-    <string name="notification_toast_text">تبدأ التذكيرات في المساء بعد الاستراحة</string>
+    <string name="notification_toast_text">تبدأ التذكيرات مساءً بعد انقضاء الفترة المحددة</string>
     <string name="reset_app_popup_title">هل تريد إعادة ضبط التطبيق؟</string>
     <string name="reset_app_popup_description">يحذف جميع العلامات والإعدادات.</string>
     <string name="reset_app_popup_confirmation_text">إعادة ضبط</string>
@@ -178,7 +179,7 @@
 
     <string name="daily_challenge">التحدي اليومي</string>
     <string name="daily_done_popup_title">أنجزت تحدي اليوم</string>
-    <string name="daily_done_popup_description">التحدي اليومي بتاريخ %1$s\nالنتيجة: %2$s | الأيام المتتالية: %3$s\n\nنراك غدًا مع تحدٍّ جديد!</string>
+    <string name="daily_done_popup_description">التحدي اليومي بتاريخ %1$s\nالعلامة: %2$s | الأيام المتتالية: %3$s\n\nنراك غدًا مع تحدٍّ جديد!</string>
     <string name="daily_streak_one">1</string>
     <string name="daily_streak_other">%s</string>
     <string name="share_daily_challenge">التحدي اليومي بتاريخ %1$s\nحاول أن تتفوّق على نتيجتي البالغة %2$s في تطبيق الحساب الذهني.\nالعب جولتي نفسها باستخدام البذرة %3$d:\n\n%4$s</string>

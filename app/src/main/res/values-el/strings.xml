@@ -8,10 +8,11 @@
     <string name="hour">ώ.</string>
     <string name="retry_one">1 επιπλέον προσπάθεια</string>
     <string name="retry_other">Επιπλέον προσπάθειες: %s</string>
-    <string name="operator_instruction">Επιλογή τελεστών και δυσκολίας</string>
-    <string name="start">Εναρξη</string>
+    <string name="operator_instruction">Επιλογή πράξεων και δυσκολίας</string>
+    <string name="start">Έναρξη</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Κοινή Χρήση Παρτίδας</string>
+    <string name="share_game_toast_no_operation">Επιλέξτε τουλάχιστον μία πράξη</string>
     <string name="random_game">Τυχαία Παρτίδα</string>
     <string name="history">Ιστορικό</string>
     <string name="phone_pad">Τηλεφωνικό Πληκτρολόγιο</string>
@@ -59,7 +60,7 @@
     <string name="result">Αποτέλεσμα</string>
     <string name="seed">Seed: %d</string>
     <string name="problem_limit">Όριο ασκήσεων</string>
-    <string name="time_limit">Χρονικό Οριο</string>
+    <string name="time_limit">Χρονικό Όριο</string>
     <string name="survival_initial_time">Αρχικός χρόνος ανά άσκηση</string>
     <string name="retries">Επιπλέον προσπάθειες ανά άσκηση</string>
     <string name="memory_time_per_digit">%s για απομνημόνευση ανά ψηφίο</string>
@@ -93,19 +94,19 @@
     <!-- Pop-ups -->
     <string name="notification_popup_title">Οι ειδοποιήσεις είναι απενεργοποιημένες</string>
     <string name="notification_popup_description">Ενεργοποιήστε τις ειδοποιήσεις στις ρυθμίσεις του συστήματός σας για να ορίσετε υπενθυμίσεις.\n\nΣημείωση: Οι ρυθμίσεις βελτιστοποίησης μπαταρίας της συσκευής ενδέχεται να εξακολουθούν να αποκλείουν τις ειδοποιήσεις.</string>
-    <string name="notification_popup_confirmation_text">Ανοιγμα ρυθμίσεων</string>
-    <string name="notification_toast_text">Οι υπενθυμίσεις ξεκινούν το βράδυ μετά το διάλειμμα</string>
+    <string name="notification_popup_confirmation_text">Άνοιγμα ρυθμίσεων</string>
+    <string name="notification_toast_text">Οι υπενθυμίσεις ξεκινούν το βράδυ μετά το επιλεγμένο διάστημα</string>
     <string name="reset_app_popup_title">Επαναφορά εφαρμογής;</string>
     <string name="reset_app_popup_description">Διαγράφονται όλες οι βαθμολογίες και ρυθμίσεις.</string>
     <string name="reset_app_popup_confirmation_text">Επαναφορά</string>
-    <string name="quit_game_popup_title">Εξοδος από το παιχνίδι;</string>
+    <string name="quit_game_popup_title">Έξοδος από το παιχνίδι;</string>
     <string name="quit_game_popup_description">Η τρέχουσα πρόοδός σας θα χαθεί.</string>
-    <string name="quit_game_popup_confirmation_text">Εξοδος</string>
+    <string name="quit_game_popup_confirmation_text">Έξοδος</string>
     <string name="quit_game_popup_cancel_text">Συνέχεια</string>
-    <string name="app_link_game_popup_title">Εναρξη παιχνιδιού από σύνδεσμο;</string>
+    <string name="app_link_game_popup_title">Έναρξη παιχνιδιού από σύνδεσμο;</string>
     <string name="app_link_popup_description_new_game">Παίξτε ένα νέο παιχνίδι με προκαθορισμένες ρυθμίσεις και τυχαίο Seed.\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
     <string name="app_link_popup_description_challenge">Προσπαθήστε να ξεπεράσετε το σκορ κάποιου φίλου σας επαναλαμβάνοντας το ίδιο παιχνίδι.\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
-    <string name="app_link_popup_confirmation_text">Εναρξη</string>
+    <string name="app_link_popup_confirmation_text">Έναρξη</string>
     <string name="already_played_popup_title">Η παρτίδα έχει ήδη παιχτεί</string>
     <string name="already_played_popup_description">Έχετε ήδη παίξει μια παρτίδα με τις ίδιες ρυθμίσεις και το ίδιο Seed.\n\nΠαρακαλούμε δοκιμάστε ένα διαφορετικό link ή αρχίστε νέα παρτίδα.</string>
     <string name="survival_completed_popup_title">Βασιλιάς της επιβίωσης</string>
@@ -123,8 +124,8 @@
     <string name="waiting_title">Αναμονή για τον αντίπαλό σας…</string>
     <string name="waiting_message_1">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΘέσατε τον πήχη! Ας δούμε εάν ο αντίπαλος μπορεί να σας ξεπεράσει!</string>
     <string name="waiting_message_2">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΗ σειρά σας τελείωσε - Η αγωνία ξεκινά!</string>
-    <string name="waiting_message_3">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΟλα τα μάτια είναι πλέον στον αντίπαλό σας!</string>
-    <string name="waiting_message_4">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΕχετε πάρει την πρωτιά… ή μήπως όχι;</string>
+    <string name="waiting_message_3">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΌλα τα μάτια είναι πλέον στον αντίπαλό σας!</string>
+    <string name="waiting_message_4">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΈχετε πάρει την πρωτιά… ή μήπως όχι;</string>
     <string name="waiting_message_5">Εσείς: %1$s | Αντίπαλος: ??\nSeed: %2$d\n\nΘέσατε ένα σταθερό σημείο ψηλά. Μπορούν να το ξεπεράσουν;</string>
 
     <string name="easy_win_title">Εύκολη νίκη</string>
@@ -134,7 +135,7 @@
 
     <string name="anyone_here_title">Είναι κανείς εδώ;</string>
     <string name="anyone_here_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΜια παρτίδα χωρίς πόντους!</string>
-    <string name="anyone_here_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΕκτακτα νέα: Δεν έγινε απολύτως τίποτα!</string>
+    <string name="anyone_here_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΈκτακτα νέα: Δεν έγινε απολύτως τίποτα!</string>
     <string name="anyone_here_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΚανείς δεν σκόραρε, αλλά και κανείς δεν έχασε!</string>
 
     <string name="win_title">Νίκησες</string>
@@ -145,7 +146,7 @@
     <string name="win_message_5">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΜία ακόμα νίκη! Ο αντίπαλός σας χρειάζεται εκπαίδευση.</string>
 
     <string name="close_win_title">Οριακή νίκη</string>
-    <string name="close_win_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΦιου… πάρα τρίχα!</string>
+    <string name="close_win_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΦιου… παρά τρίχα!</string>
     <string name="close_win_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΜια δύσκολη νίκη, αλλά μετράει!</string>
     <string name="close_win_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΣυγχαρητήρια στον αντίπαλό σας, αλλά επικρατήσατε.</string>
     <string name="close_win_message_4">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΝίκη πάνω στην ώρα - το σώσατε!</string>
@@ -153,11 +154,11 @@
 
     <string name="draw_title">Ισοπαλία</string>
     <string name="draw_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΟύτε νικητής, ούτε χαμένος - απλά πρωταθλητές.</string>
-    <string name="draw_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΩρα για ρεβάνς για να λυθεί αυτό μια για πάντα.</string>
-    <string name="draw_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΚανείς δε θέλει να χάσει. Ωρα για νέα αναμέτρηση.</string>
+    <string name="draw_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΏρα για ρεβάνς για να λυθεί αυτό μια για πάντα.</string>
+    <string name="draw_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΚανείς δε θέλει να χάσει. Ώρα για νέα αναμέτρηση.</string>
 
     <string name="close_defeat_title">Οριακή ήττα</string>
-    <string name="close_defeat_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΠαραλίγο να κερδίσετε! Αλλά η εκδίκηση είναι γλυκειά.</string>
+    <string name="close_defeat_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΠαραλίγο να κερδίσετε! Αλλά η εκδίκηση είναι γλυκιά.</string>
     <string name="close_defeat_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΜια οριακή ήττα - πάντως άλλη μια δυνατή προσπάθεια!</string>
     <string name="close_defeat_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΚοντά, αλλά δεν τελειώσαμε - η επόμενη παρτίδα θα είναι δική σας!</string>
     <string name="close_defeat_message_4">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΣυνεχίστε την πίεση - η νίκη είναι πολύ κοντά.</string>
@@ -166,9 +167,9 @@
     <string name="defeat_title">Ήττα</string>
     <string name="defeat_message_1">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΟ αντίπαλός σας νίκησε σήμερα, αλλά η ιστορία δεν τελείωσε.</string>
     <string name="defeat_message_2">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΚάθε πρωταθλητής έχει περάσει από αυτή τη θέση.</string>
-    <string name="defeat_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΠότε κερδίζεις, πότε χάνεις. Ετσι είναι η ζωή.</string>
+    <string name="defeat_message_3">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΠότε κερδίζεις, πότε χάνεις. Έτσι είναι η ζωή.</string>
     <string name="defeat_message_4">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΔεν έγινε κάτι - η ζωή συνεχίζεται.</string>
-    <string name="defeat_message_5">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΑφήστε τον αντίπαλο να απολαύσει τη νίκη του. Ολοι έχουμε τη στιγμή μας.</string>
+    <string name="defeat_message_5">Εσείς: %1$s | Αντίπαλος: %2$s\nSeed: %3$d\n\nΑφήστε τον αντίπαλο να απολαύσει τη νίκη του. Όλοι έχουμε τη στιγμή μας.</string>
 
     <string name="result_popup_confirmation_text">Μοιραστείτε</string>
     <string name="result_share_message_waiting">Εγώ: %1$s | Εσύ: ??\nSeed: %2$d</string>
@@ -178,7 +179,7 @@
 
     <string name="daily_challenge">Ημερήσια Πρόκληση</string>
     <string name="daily_done_popup_title">Τέλος για σήμερα</string>
-    <string name="daily_done_popup_description">Ημερήσια Πρόκληση της %1$s\nΣκορ: %2$s | Σερί: %3$s\n\nΤα λέμε αύριο με νέα πρόκληση!</string>
+    <string name="daily_done_popup_description">Ημερήσια Πρόκληση της %1$s\nΒαθμολογία: %2$s | Σερί: %3$s\n\nΤα λέμε αύριο με νέα πρόκληση!</string>
     <string name="daily_streak_one">1 ημέρα</string>
     <string name="daily_streak_other">%s ημέρες</string>
     <string name="share_daily_challenge">Ημερήσια Πρόκληση της %1$s\nΔοκιμάστε να ξεπεράσετε το σκορ μου %2$s στο Mental Math.\nΠαίξτε την ίδια παρτίδα με το Seed %3$d:\n\n%4$s</string>

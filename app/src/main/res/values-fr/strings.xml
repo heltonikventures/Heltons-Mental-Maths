@@ -8,10 +8,11 @@
     <string name="hour">h</string>
     <string name="retry_one">1 nouvel essai</string>
     <string name="retry_other">Nouveaux essais : %s</string>
-    <string name="operator_instruction">Operations et difficulté</string>
+    <string name="operator_instruction">Opérations et difficulté</string>
     <string name="start">Commencer</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Duel</string>
+    <string name="share_game_toast_no_operation">Sélectionne au moins une opération</string>
     <string name="random_game">Partie aléatoire</string>
     <string name="history">Historique</string>
     <string name="phone_pad">Clavier téléphonique</string>
@@ -173,8 +174,8 @@
     <string name="result_popup_confirmation_text">Partager</string>
     <string name="result_share_message_waiting">Moi : %1$s | Toi : ??\nSeed : %2$d</string>
     <string name="result_share_message">Moi : %1$s | Toi : %2$s\nSeed : %3$d</string>
-    <string name="share_challenge">%1$s points sur Mental Math, essaye de me battre !\nRejoue ma partie avec le seed %2$d:\n\n%3$s</string>
-    <string name="share_new_game">Une partie sur Mental Math ?\nSuit le lien pour démarrer une partie avec ma configuration et mon seed :\n%1$d\n\n%2$s</string>
+    <string name="share_challenge">%1$s points sur Mental Math, essaye de me battre !\nRejoue ma partie avec le seed %2$d :\n\n%3$s</string>
+    <string name="share_new_game">Une partie sur Mental Math ?\nSuis le lien pour démarrer une partie avec ma configuration et mon seed :\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Défi quotidien</string>
     <string name="daily_done_popup_title">Terminé pour aujourd’hui</string>
