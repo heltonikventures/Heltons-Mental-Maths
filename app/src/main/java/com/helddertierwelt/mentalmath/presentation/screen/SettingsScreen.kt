@@ -28,12 +28,14 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -46,6 +48,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,6 +66,8 @@ import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.newSeed
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.component.game.QuickToastHost
+import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.component.popup.DonationPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.NotificationPermissionPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.ResetAppPopUp
@@ -106,6 +114,10 @@ fun SettingsScreen(
     val isTraining = settingsState.gameMode == GameMode.TRAINING
     val isSliderActive = settingsViewModel.isSliderActive.collectAsState().value
     val isStartButtonClicked = settingsViewModel.isStartButtonClicked.collectAsState().value
+    var toastEvent by remember { mutableStateOf<ToastEvent?>(null) }
+    val scoreTrainingToastText = stringResource(R.string.score_training_toast)
+    val scoreEmptyToastText = stringResource(R.string.score_empty_toast)
+    val noOperationToastText = stringResource(R.string.no_operation_toast)
 
     fun openNotificationSettings(context: Context) {
         val intent =
@@ -135,6 +147,18 @@ fun SettingsScreen(
             }
             gameViewModel.startGame(config, settings)
         }
+    }
+
+    fun showScoreUnavailable() {
+        settingsViewModel.playFeedback(FeedbackType.TAP)
+        val message = if (isTraining) {
+            scoreTrainingToastText
+        } else if (!settingsViewModel.isAnyOperationEnabled()) {
+            noOperationToastText
+        } else {
+            scoreEmptyToastText
+        }
+        toastEvent = ToastEvent(message, durationMs = 2000)
     }
 
     fun finishSliderChange() {
@@ -236,6 +260,7 @@ fun SettingsScreen(
             keyboard = keyboard,
             settingsViewModel = settingsViewModel,
             onStartGame = { startGame() },
+            onScoreUnavailable = { showScoreUnavailable() },
         ),
         topBar = {
             SettingsTopBar(
@@ -244,11 +269,15 @@ fun SettingsScreen(
                     settingsViewModel.toggleMenuOpen()
                 },
                 onScoreClick = {
-                    settingsViewModel.playFeedback(FeedbackType.TAP)
-                    settingsViewModel.loadBestGameScores()
-                    settingsViewModel.toggleScoreOpen()
+                    if (isTraining || !hasGamesWithScore) {
+                        showScoreUnavailable()
+                    } else {
+                        settingsViewModel.playFeedback(FeedbackType.TAP)
+                        settingsViewModel.loadBestGameScores()
+                        settingsViewModel.toggleScoreOpen()
+                    }
                 },
-                scoreEnabled = !isTraining && hasGamesWithScore && !isSliderActive,
+                scoreEnabled = !isSliderActive,
                 isGreyedOut = isTraining || !hasGamesWithScore,
                 isScoreUnavailable = isTraining,
                 keyboard = keyboard,
@@ -352,7 +381,21 @@ fun SettingsScreen(
                 MenuSideSheet(
                     navController = navController,
                     keyboard = keyboard,
+                    onShowToast = { toastEvent = it },
                 )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(start = 24.dp, end = 24.dp, bottom = if (dimens.isCompactHeight) 16.dp else 24.dp),
+                    contentAlignment = Alignment.BottomCenter
+                ) {
+                    Box(
+                        modifier = Modifier.heightIn(min = dimens.components.button),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        QuickToastHost(event = toastEvent)
+                    }
+                }
             }
         }
     )

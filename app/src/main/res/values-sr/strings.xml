@@ -12,7 +12,7 @@
     <string name="start">Počni</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Podeli igru</string>
-    <string name="share_game_toast_no_operation">Izaberite bar jednu operaciju</string>
+    <string name="no_operation_toast">Izaberite bar jednu operaciju</string>
     <string name="random_game">Nasumična igra</string>
     <string name="history">Istorija</string>
     <string name="phone_pad">Telefonska tastatura</string>
@@ -51,6 +51,8 @@
     <string name="support">Podrži</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">U režimu za vežbanje nema Top 10 liste</string>
+    <string name="score_empty_toast">Još nema rezultata za ova podešavanja</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Unos zdesna nalevo</string>
     <string name="ltr_toast">Unos sleva nadesno</string>

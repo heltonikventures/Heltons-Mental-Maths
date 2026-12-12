@@ -12,7 +12,7 @@
     <string name="start">Indítás</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Játék megosztása</string>
-    <string name="share_game_toast_no_operation">Válassz legalább egy műveletet</string>
+    <string name="no_operation_toast">Válassz legalább egy műveletet</string>
     <string name="random_game">Véletlenszerű játék</string>
     <string name="history">Előzmények</string>
     <string name="phone_pad">Telefonos billentyűzet</string>
@@ -51,6 +51,8 @@
     <string name="support">Támogass</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">Gyakorló módban nincs Top 10</string>
+    <string name="score_empty_toast">Ezekhez a beállításokhoz még nincs pontszám</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Jobbról balra bevitel</string>
     <string name="ltr_toast">Balról jobbra bevitel</string>

@@ -12,7 +12,7 @@
     <string name="start">Başla</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Oyunu Paylaş</string>
-    <string name="share_game_toast_no_operation">En az bir işlem seçin</string>
+    <string name="no_operation_toast">En az bir işlem seçin</string>
     <string name="random_game">Rastgele Oyun</string>
     <string name="history">Geçmiş</string>
     <string name="phone_pad">Telefon Tuşları</string>
@@ -51,6 +51,8 @@
     <string name="support">Destek ol</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">İlk 10</string>
+    <string name="score_training_toast">Alıştırma modunda İlk 10 yok</string>
+    <string name="score_empty_toast">Bu ayarlar için henüz puan yok</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Sağdan Sola Giriş</string>
     <string name="ltr_toast">Soldan Sağa Giriş</string>

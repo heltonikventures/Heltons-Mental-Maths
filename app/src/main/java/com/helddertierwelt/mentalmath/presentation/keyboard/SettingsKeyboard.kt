@@ -57,6 +57,7 @@ fun Modifier.settingsKeyboardInput(
     keyboard: SettingsKeyboard,
     settingsViewModel: SettingsViewModel,
     onStartGame: () -> Unit,
+    onScoreUnavailable: () -> Unit,
 ): Modifier = onNavigationKey(
     onTouch = { keyboard.hideCursor() },
     isCursorVisible = {
@@ -79,11 +80,11 @@ fun Modifier.settingsKeyboardInput(
     },
 ) { key ->
     if (settingsViewModel.isMenuOpen.value) {
-        onMenuKey(key, keyboard, settingsViewModel)
+        onMenuKey(key, keyboard, settingsViewModel, onScoreUnavailable)
     } else if (settingsViewModel.isScoreOpen.value) {
         onScoreKey(key, keyboard, settingsViewModel)
     } else {
-        onSettingsKey(key, keyboard, settingsViewModel, onStartGame)
+        onSettingsKey(key, keyboard, settingsViewModel, onStartGame, onScoreUnavailable)
     }
 }
 
@@ -92,6 +93,7 @@ private fun onSettingsKey(
     keyboard: SettingsKeyboard,
     settingsViewModel: SettingsViewModel,
     onStartGame: () -> Unit,
+    onScoreUnavailable: () -> Unit,
 ) {
     val settingsState = settingsViewModel.settingsState.value
     val position = keyboard.position
@@ -136,7 +138,7 @@ private fun onSettingsKey(
         NavigationKey.CONFIRM -> {
             when (position) {
                 SettingsPosition.MENU_BUTTON -> toggleMenu(keyboard, settingsViewModel)
-                SettingsPosition.SCORE_BUTTON -> toggleScore(keyboard, settingsViewModel)
+                SettingsPosition.SCORE_BUTTON -> toggleScore(keyboard, settingsViewModel, onScoreUnavailable)
                 SettingsPosition.MODE -> {
                     settingsViewModel.setGameMode(settingsState.gameMode.next())
                     settingsViewModel.checkForGamesWithScore()
@@ -156,7 +158,7 @@ private fun onSettingsKey(
         NavigationKey.DIVISION -> toggleOperation(Operation.DIVISION, settingsViewModel)
         NavigationKey.ENTER -> startGame(settingsViewModel, onStartGame)
         NavigationKey.LEFT_TOP_BUTTON -> toggleMenu(keyboard, settingsViewModel)
-        NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel)
+        NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel, onScoreUnavailable)
         NavigationKey.BACK -> {}
     }
 }
@@ -167,7 +169,11 @@ fun toggleMenu(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel)
     keyboard.hideCursor()
 }
 
-fun toggleScore(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
+fun toggleScore(
+    keyboard: SettingsKeyboard,
+    settingsViewModel: SettingsViewModel,
+    onScoreUnavailable: () -> Unit = {},
+) {
     val isScoreOpen = settingsViewModel.isScoreOpen.value
     val isTraining = settingsViewModel.settingsState.value.gameMode == GameMode.TRAINING
     val hasScores = !isTraining && settingsViewModel.hasGamesWithScore.value
@@ -179,6 +185,8 @@ fun toggleScore(keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel
         }
         settingsViewModel.toggleScoreOpen()
         keyboard.hideCursor()
+    } else {
+        onScoreUnavailable()
     }
 }
 

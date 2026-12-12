@@ -12,7 +12,7 @@
     <string name="start">Έναρξη</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Κοινή Χρήση Παρτίδας</string>
-    <string name="share_game_toast_no_operation">Επιλέξτε τουλάχιστον μία πράξη</string>
+    <string name="no_operation_toast">Επιλέξτε τουλάχιστον μία πράξη</string>
     <string name="random_game">Τυχαία Παρτίδα</string>
     <string name="history">Ιστορικό</string>
     <string name="phone_pad">Τηλεφωνικό Πληκτρολόγιο</string>
@@ -51,6 +51,8 @@
     <string name="support">Στήριξε</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">Δεν υπάρχει Top 10 στην εξάσκηση</string>
+    <string name="score_empty_toast">Δεν υπάρχουν ακόμα βαθμολογίες για αυτές τις ρυθμίσεις</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Εισαγωγή από δεξιά προς τα αριστερά</string>
     <string name="ltr_toast">Εισαγωγή από αριστερά προς τα δεξιά</string>

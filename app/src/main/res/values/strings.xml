@@ -62,7 +62,7 @@ Thank you for contributing!
 
     <!-- Settings Screen: Menu -->
     <string name="share_game">Share Game</string>
-    <string name="share_game_toast_no_operation">Select at least one operation</string>
+    <string name="no_operation_toast">Select at least one operation</string>
     <string name="random_game">Random Game</string>
     <string name="history">History</string>
     <string name="phone_pad">Phone Pad</string>
@@ -102,6 +102,8 @@ Thank you for contributing!
 
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">No Top 10 in training mode</string>
+    <string name="score_empty_toast">No scores for these settings yet</string>
 
     <!-- Game Screen -->
     <string name="rtl_toast">Right-To-Left Input</string>

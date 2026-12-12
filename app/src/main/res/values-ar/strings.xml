@@ -12,7 +12,7 @@
     <string name="start">بدء</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">شارك اللعبة</string>
-    <string name="share_game_toast_no_operation">اختر عملية واحدة على الأقل</string>
+    <string name="no_operation_toast">اختر عملية واحدة على الأقل</string>
     <string name="random_game">لعبة عشوائية</string>
     <string name="history">السجلّ</string>
     <string name="phone_pad">لوحة الهاتف</string>
@@ -51,6 +51,8 @@
     <string name="support">ادعم التطبيق</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">أفضل ١٠</string>
+    <string name="score_training_toast">لا توجد قائمة أفضل ١٠ في وضع التدريب</string>
+    <string name="score_empty_toast">لا توجد علامات لهذه الإعدادات بعد</string>
     <!-- Game Screen -->
     <string name="rtl_toast">إدخال من اليمين إلى اليسار</string>
     <string name="ltr_toast">إدخال من اليسار إلى اليمين</string>

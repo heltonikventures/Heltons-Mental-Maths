@@ -12,7 +12,7 @@
     <string name="start">Commencer</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Duel</string>
-    <string name="share_game_toast_no_operation">Sélectionne au moins une opération</string>
+    <string name="no_operation_toast">Sélectionne au moins une opération</string>
     <string name="random_game">Partie aléatoire</string>
     <string name="history">Historique</string>
     <string name="phone_pad">Clavier téléphonique</string>
@@ -51,6 +51,8 @@
     <string name="support">Soutenir</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">Pas de Top 10 en mode entraînement</string>
+    <string name="score_empty_toast">Pas encore de score avec ces paramètres</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Saisie de droite à gauche</string>
     <string name="ltr_toast">Saisie de gauche à droite</string>

@@ -12,7 +12,7 @@
     <string name="start">Započni</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Podijeli igru</string>
-    <string name="share_game_toast_no_operation">Odaberite barem jednu računsku operaciju</string>
+    <string name="no_operation_toast">Odaberite barem jednu računsku operaciju</string>
     <string name="random_game">Nasumična igra</string>
     <string name="history">Povijest</string>
     <string name="phone_pad">Telefonska tipkovnica</string>
@@ -51,6 +51,8 @@
     <string name="support">Podrži</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Najboljih 10</string>
+    <string name="score_training_toast">Način za vježbu nema popis najboljih 10</string>
+    <string name="score_empty_toast">Još nema bodova za ove postavke</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Unos zdesna nalijevo</string>
     <string name="ltr_toast">Unos slijeva nadesno</string>

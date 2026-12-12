@@ -12,7 +12,7 @@
     <string name="start">শুরু করুন</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">গেম শেয়ার করুন</string>
-    <string name="share_game_toast_no_operation">অন্তত একটি অপারেশন নির্বাচন করুন</string>
+    <string name="no_operation_toast">অন্তত একটি অপারেশন নির্বাচন করুন</string>
     <string name="random_game">র‍্যান্ডম গেম</string>
     <string name="history">ইতিহাস</string>
     <string name="phone_pad">ফোন প্যাড</string>
@@ -51,6 +51,8 @@
     <string name="support">অ্যাপকে সহায়তা করুন</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">শীর্ষ ১০</string>
+    <string name="score_training_toast">অনুশীলন মোডে শীর্ষ ১০ নেই</string>
+    <string name="score_empty_toast">এই সেটিংসে এখনও কোনো স্কোর নেই</string>
     <!-- Game Screen -->
     <string name="rtl_toast">ডান-থেকে-বাম ইনপুট</string>
     <string name="ltr_toast">বাম-থেকে-ডান ইনপুট</string>

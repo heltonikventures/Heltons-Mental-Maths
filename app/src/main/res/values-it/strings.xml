@@ -12,7 +12,7 @@
     <string name="start">Inizia</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Condividi gioco</string>
-    <string name="share_game_toast_no_operation">Seleziona almeno un\'operazione</string>
+    <string name="no_operation_toast">Seleziona almeno un\'operazione</string>
     <string name="random_game">Gioco casuale</string>
     <string name="history">Cronologia</string>
     <string name="phone_pad">Tastierino telefono</string>
@@ -51,6 +51,8 @@
     <string name="support">Sostieni</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Top 10</string>
+    <string name="score_training_toast">Nessuna Top 10 in modalità allenamento</string>
+    <string name="score_empty_toast">Ancora nessun punteggio per queste impostazioni</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Input da destra a sinistra</string>
     <string name="ltr_toast">Input da sinistra a destra</string>

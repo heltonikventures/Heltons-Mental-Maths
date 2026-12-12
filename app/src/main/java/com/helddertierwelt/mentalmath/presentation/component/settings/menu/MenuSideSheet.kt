@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -99,7 +98,6 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
-import com.helddertierwelt.mentalmath.presentation.component.game.QuickToastHost
 import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
 import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
@@ -120,6 +118,7 @@ import kotlin.time.Duration.Companion.milliseconds
 fun MenuSideSheet(
     navController: NavController,
     keyboard: SettingsKeyboard,
+    onShowToast: (ToastEvent) -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
     val viewModelStoreOwner = LocalActivity.current as ViewModelStoreOwner
@@ -143,13 +142,12 @@ fun MenuSideSheet(
 
     var isInteractionEnabled by remember { mutableStateOf(true) }
     var isFirstRender by remember { mutableStateOf(true) }
-    var toastEvent by remember { mutableStateOf<ToastEvent?>(null) }
     val isRandomGameButtonClicked = settingsViewModel.isRandomGameButtonClicked.collectAsState().value
     val isDailyChallengeButtonClicked = settingsViewModel.isDailyChallengeButtonClicked.collectAsState().value
     val dailyStatus = settingsViewModel.dailyStatus.collectAsState().value
     val notificationToastText = stringResource(R.string.notification_toast_text)
     val vibrationToastText = stringResource(R.string.vibration_toast_text)
-    val shareNoOperationToastText = stringResource(R.string.share_game_toast_no_operation)
+    val noOperationToastText = stringResource(R.string.no_operation_toast)
     val dailyNextToastText = stringResource(R.string.daily_toast_next)
     val hourText = stringResource(R.string.hour)
     val minuteText = stringResource(R.string.minute)
@@ -302,7 +300,7 @@ fun MenuSideSheet(
                             } else {
                                 "$minutesLeft$minuteText"
                             }
-                            toastEvent = ToastEvent(AppLocale.format(dailyNextToastText, countdown), durationMs = 2000)
+                            onShowToast(ToastEvent(AppLocale.format(dailyNextToastText, countdown), durationMs = 2000))
                         }
 
                         DailyChallengeRow(
@@ -356,7 +354,7 @@ fun MenuSideSheet(
                             onDisabledClick = {
                                 if (!isTraining) {
                                     settingsViewModel.playFeedback(FeedbackType.TAP)
-                                    toastEvent = ToastEvent(shareNoOperationToastText, durationMs = 2000)
+                                    onShowToast(ToastEvent(noOperationToastText, durationMs = 2000))
                                 }
                             },
                             intentProvider = {
@@ -565,7 +563,7 @@ fun MenuSideSheet(
                                                 calculateAnchorTime(it)
                                             )
                                             if (it == NotificationMode.DAILY) {
-                                                toastEvent = ToastEvent(notificationToastText, durationMs = 3500)
+                                                onShowToast(ToastEvent(notificationToastText, durationMs = 3500))
                                             }
                                         } else {
                                             settingsViewModel.showPopUp(SettingsViewModel.PopUp.NotificationPermission)
@@ -758,14 +756,6 @@ fun MenuSideSheet(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
-        }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(start = 24.dp, end = 24.dp, bottom = 80.dp)
-        ) {
-            QuickToastHost(event = toastEvent)
         }
     }
 }

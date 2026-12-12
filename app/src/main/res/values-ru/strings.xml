@@ -12,7 +12,7 @@
     <string name="start">Начать</string>
     <!-- Settings Screen: Menu -->
     <string name="share_game">Поделиться игрой</string>
-    <string name="share_game_toast_no_operation">Выберите хотя бы одну операцию</string>
+    <string name="no_operation_toast">Выберите хотя бы одну операцию</string>
     <string name="random_game">Случайная игра</string>
     <string name="history">История</string>
     <string name="phone_pad">Телефонная клавиатура</string>
@@ -51,6 +51,8 @@
     <string name="support">Поддержать</string>
     <!-- Settings Screen: Leaderboard -->
     <string name="top_ten_scores">Топ-10</string>
+    <string name="score_training_toast">В режиме тренировки нет топ-10</string>
+    <string name="score_empty_toast">Для этих настроек пока нет результатов</string>
     <!-- Game Screen -->
     <string name="rtl_toast">Ввод справа налево</string>
     <string name="ltr_toast">Ввод слева направо</string>

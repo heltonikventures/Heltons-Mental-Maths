@@ -40,7 +40,12 @@ fun Modifier.menuEntry(keyboard: SettingsKeyboard, entry: MenuEntry, onConfirm: 
     Modifier.keyboardCursor(keyboard.menuEntry == entry)
 }
 
-fun onMenuKey(key: NavigationKey, keyboard: SettingsKeyboard, settingsViewModel: SettingsViewModel) {
+fun onMenuKey(
+    key: NavigationKey,
+    keyboard: SettingsKeyboard,
+    settingsViewModel: SettingsViewModel,
+    onScoreUnavailable: () -> Unit,
+) {
     val entry = keyboard.menuEntry
     val isOnTopBar = keyboard.position == SettingsPosition.MENU_BUTTON || keyboard.position == SettingsPosition.SCORE_BUTTON
 
@@ -67,7 +72,7 @@ fun onMenuKey(key: NavigationKey, keyboard: SettingsKeyboard, settingsViewModel:
             if (keyboard.position == SettingsPosition.MENU_BUTTON) {
                 toggleMenu(keyboard, settingsViewModel)
             } else if (keyboard.position == SettingsPosition.SCORE_BUTTON) {
-                toggleScore(keyboard, settingsViewModel)
+                toggleScore(keyboard, settingsViewModel, onScoreUnavailable)
             } else if (entry != null) {
                 keyboard.menuActions[entry]?.invoke()
             }
@@ -85,7 +90,7 @@ fun onMenuKey(key: NavigationKey, keyboard: SettingsKeyboard, settingsViewModel:
 
         NavigationKey.LEFT_TOP_BUTTON, NavigationKey.BACK -> toggleMenu(keyboard, settingsViewModel)
 
-        NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel)
+        NavigationKey.RIGHT_TOP_BUTTON -> toggleScore(keyboard, settingsViewModel, onScoreUnavailable)
 
         NavigationKey.ENTER,
         NavigationKey.ADDITION,
