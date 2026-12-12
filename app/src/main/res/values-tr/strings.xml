@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Bağlantıdaki oyun başlatılsın mı?</string>
     <string name="app_link_popup_description_new_game">Hazır ayarlar ve rastgele bir seed ile yeni bir oyun oynayın.\n\nMevcut oyun ilerlemesi kaybolur.</string>
     <string name="app_link_popup_description_challenge">Aynı oyunu tekrar oynayarak arkadaşınızın puanını geçmeye çalışın.\n\nMevcut oyun ilerlemesi kaybolur.</string>
+    <string name="app_link_training_popup_title">Bağlantıdaki alıştırma başlatılsın mı?</string>
+    <string name="app_link_popup_description_training">Hazır ayarlar ve sorularla bir alıştırma başlatın.\n\nMevcut oyun ilerlemesi kaybolur.</string>
     <string name="app_link_popup_confirmation_text">Başla</string>
     <string name="already_played_popup_title">Bu oyun zaten oynandı</string>
     <string name="already_played_popup_description">Aynı ayarlar ve seed ile bir oyunu zaten oynadınız.\n\nFarklı bir bağlantı deneyin veya yeni bir oyun başlatın.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Ben: %1$s | Sen: ??\nSeed: %2$d</string>
     <string name="result_share_message">Ben: %1$s | Sen: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Mental Math\'te %1$s puanımı geçmeye çalış.\nOyunumu seed %2$d ile tekrar oyna:\n\n%3$s</string>
+    <string name="share_completed_training">Mental Math\'te alıştırma yaptım!\nAlıştırmamı seed %1$d ile tekrar yap:\n\n%2$s</string>
     <string name="share_new_game">Hadi bir tur Mental Math oynayalım!\nAyarlarım ve seed\'imle yeni bir oyun için aşağıdaki bağlantıya tıkla:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Hadi Mental Math\'te birlikte alıştırma yapalım!\nAyarlarım ve seed\'imle bir alıştırma başlatmak için aşağıdaki bağlantıya tıkla:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Günlük Meydan Okuma</string>
     <string name="daily_done_popup_title">Bugünlük bu kadar</string>

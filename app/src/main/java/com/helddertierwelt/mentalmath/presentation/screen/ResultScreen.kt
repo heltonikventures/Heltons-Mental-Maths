@@ -113,6 +113,7 @@ fun ResultScreen(
     val keyboard = rememberResultKeyboard()
     val shareChallengeText = stringResource(R.string.share_challenge)
     val shareDailyChallengeText = stringResource(R.string.share_daily_challenge)
+    val shareCompletedTrainingText = stringResource(R.string.share_completed_training)
     val summaryCardLayer = rememberGraphicsLayer()
     val scrollState = rememberScrollState()
     val navigatedFromHistory = resultViewModel.navigatedFromHistory.collectAsState().value
@@ -124,6 +125,7 @@ fun ResultScreen(
             resultViewModel.lastGameRecord.collectAsState().value
         }
 
+    val isTraining = resultGameRecord.gameMode == GameMode.TRAINING
     val isDailyGame = DailyChallenge.isDailyGame(resultGameRecord.toGameConfig(), resultGameRecord.startedAt)
     val dailyDate = DailyChallenge.dateOf(resultGameRecord.seed)
     val dailyDateText = if (dailyDate != null) {
@@ -165,14 +167,15 @@ fun ResultScreen(
     }
 
     fun createChallengeLink(): String {
-        return SettingsLinkUtil.createLink(
-            LinkGame(resultGameRecord.toGameConfig(), challengerScore = resultGameRecord.score)
-        )
+        val challengerScore = if (isTraining) null else resultGameRecord.score
+        return SettingsLinkUtil.createLink(LinkGame(resultGameRecord.toGameConfig(), challengerScore))
     }
 
     fun shareChallenge() {
         resultViewModel.playFeedback(FeedbackType.TAP)
-        val shareText = if (isDailyGame) {
+        val shareText = if (isTraining) {
+            AppLocale.format(shareCompletedTrainingText, resultGameRecord.seed, createChallengeLink())
+        } else if (isDailyGame) {
             AppLocale.format(
                 shareDailyChallengeText,
                 dailyDateText,
@@ -244,14 +247,12 @@ fun ResultScreen(
         modifier = Modifier.resultKeyboardInput(
             keyboard = keyboard,
             scrollState = scrollState,
-            isShareAvailable = resultGameRecord.gameMode != GameMode.TRAINING,
             onDone = { finishResult() },
             onShare = { shareChallenge() },
         ),
         topBar = {
             ResultTopBar(
                 R.string.result,
-                showShare = resultGameRecord.gameMode != GameMode.TRAINING,
                 onShareClick = { shareChallenge() },
                 keyboard = keyboard,
             )

@@ -166,6 +166,8 @@ Thank you for contributing!
     <string name="app_link_game_popup_title">Start game from link?</string>
     <string name="app_link_popup_description_new_game">Play a new game with predefined settings and a random seed.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_description_challenge">Try to beat your friend\'s score by replaying the same game.\n\nAny current game progress will be lost.</string>
+    <string name="app_link_training_popup_title">Start training from link?</string>
+    <string name="app_link_popup_description_training">Start a training session with predefined settings and problems.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_confirmation_text">Start</string>
 
     <string name="already_played_popup_title">Game already played</string>
@@ -240,7 +242,9 @@ Thank you for contributing!
     <string name="result_share_message_waiting">Me: %1$s | You: ??\nSeed: %2$d</string>
     <string name="result_share_message">Me: %1$s | You: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Try to beat my score of %1$s in Mental Math.\nReplay my game with seed %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">I’ve been training in Mental Math!\nReplay my training session with seed %1$d:\n\n%2$s</string>
     <string name="share_new_game">Let’s play a round Mental Math!\nClick the link below to start a fresh game with my settings and seed:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Let’s train together in Mental Math!\nClick the link below to start a training session with my settings and seed:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Daily Challenge</string>
     <string name="daily_done_popup_title">Done for today</string>

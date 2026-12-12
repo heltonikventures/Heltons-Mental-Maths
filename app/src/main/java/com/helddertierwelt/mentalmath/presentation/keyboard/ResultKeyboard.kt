@@ -57,7 +57,6 @@ fun Modifier.donationEntry(keyboard: ResultKeyboard, onConfirm: () -> Unit): Mod
 fun Modifier.resultKeyboardInput(
     keyboard: ResultKeyboard,
     scrollState: ScrollState,
-    isShareAvailable: Boolean,
     onDone: () -> Unit,
     onShare: () -> Unit,
 ): Modifier = composed {
@@ -66,11 +65,7 @@ fun Modifier.resultKeyboardInput(
 
     Modifier.onNavigationKey(onTouch = { keyboard.position = ResultPosition.LIST }) { key ->
         val position = keyboard.position
-        val positionsTopToBottom = mutableListOf<ResultPosition>()
-        if (isShareAvailable) {
-            positionsTopToBottom += ResultPosition.SHARE
-        }
-        positionsTopToBottom += ResultPosition.LIST
+        val positionsTopToBottom = mutableListOf(ResultPosition.SHARE, ResultPosition.LIST)
         if (keyboard.donationAction != null) {
             positionsTopToBottom += ResultPosition.DONATION
         }
@@ -102,11 +97,7 @@ fun Modifier.resultKeyboardInput(
                 }
             }
 
-            NavigationKey.RIGHT_TOP_BUTTON -> {
-                if (isShareAvailable) {
-                    onShare()
-                }
-            }
+            NavigationKey.RIGHT_TOP_BUTTON -> onShare()
 
             NavigationKey.ENTER, NavigationKey.BACK -> onDone()
 

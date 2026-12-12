@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">هل تريد بدء اللعبة من الرابط؟</string>
     <string name="app_link_popup_description_new_game">ابدأ لعبة جديدة بإعدادات مسبقة وقيمة عشوائية.\n\nسيُفقَد أيّ تقدمٍ أحرزته في اللعبة الحالية.</string>
     <string name="app_link_popup_description_challenge">حاول تحطيم رقم صديقك القياسي بإعادة لعب نفس اللعبة.\n\nسيُفقَد أيّ تقدمٍ أحرزته في اللعبة.</string>
+    <string name="app_link_training_popup_title">هل تريد بدء التدريب من الرابط؟</string>
+    <string name="app_link_popup_description_training">ابدأ تدريبًا بإعدادات ومسائل محددة مسبقًا.\n\nسيُفقَد أيّ تقدمٍ أحرزته في اللعبة الحالية.</string>
     <string name="app_link_popup_confirmation_text">بدء</string>
     <string name="already_played_popup_title">لُعِبَت اللعبة فعلًا</string>
     <string name="already_played_popup_description">لقد لعبت بالفعل لعبةً بنفس الإعدادات ونفس البذرة.\n\nيرجى تجربة رابط مختلف أو بدء لعبة جديدة.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">أنا: %1$s | أنت: ؟؟\nالبذرة: %2$d</string>
     <string name="result_share_message">أنا: %1$s | أنت: %2$s\nالبذرة: %3$d</string>
     <string name="share_challenge">حاول أنْ تتفوّق على نتيجتي البالغة %1$s في تطبيق الحساب الذهني.\nأعد تشغيل لعبتي باستخدام البذرة %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">لقد تدرّبتُ على الحساب الذهني!\nأعد تشغيل تدريبي باستخدام البذرة %1$d:\n\n%2$s</string>
     <string name="share_new_game">هيّا نلعب جولةً من الحساب الذهني!\nانقر على الرابط أدناه لبدء لعبةٍ جديدةٍ بإعداداتي ورقم البذرة:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">هيّا نتدرّب معًا على الحساب الذهني!\nانقر على الرابط أدناه لبدء تدريبٍ بإعداداتي ورقم البذرة:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">التحدي اليومي</string>
     <string name="daily_done_popup_title">أنجزت تحدي اليوم</string>

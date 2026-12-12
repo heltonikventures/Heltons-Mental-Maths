@@ -62,6 +62,11 @@ class LinkGameTest {
         challengerScore = 10f
     )
 
+    private val sharedTraining = LinkGame(
+        config = sharedGame.config.copy(gameMode = GameMode.TRAINING),
+        challengerScore = null
+    )
+
     @Test
     fun openingALinkAsksToStartTheGame() {
         openLink(sharedGame).use {
@@ -76,6 +81,21 @@ class LinkGameTest {
 
             assertTrue(app.gameState().isGameStarted)
             assertEquals(sharedGame.config.seed, app.gameState().seed)
+        }
+    }
+
+    @Test
+    fun aTrainingLinkCanBeStartedAgain() {
+        repeat(2) {
+            openLink(sharedTraining).use { app ->
+                confirmLinkPopUp(titleId = R.string.app_link_training_popup_title)
+
+                assertTrue(app.gameState().isGameStarted)
+                assertEquals(GameMode.TRAINING, app.gameState().gameMode)
+                assertEquals(sharedTraining.config.seed, app.gameState().seed)
+
+                finishTraining(app)
+            }
         }
     }
 
@@ -104,12 +124,22 @@ class LinkGameTest {
         return ActivityScenario.launch(intent)
     }
 
-    private fun confirmLinkPopUp() {
-        waitForText(R.string.app_link_game_popup_title)
+    private fun confirmLinkPopUp(titleId: Int = R.string.app_link_game_popup_title) {
+        waitForText(titleId)
         val confirmButton = hasText(context.getString(R.string.app_link_popup_confirmation_text)) and
                 hasAnyAncestor(isDialog())
         composeRule.onNode(confirmButton).performClick()
         composeRule.waitForIdle()
+    }
+
+    private fun finishTraining(app: ActivityScenario<MainActivity>) {
+        app.onActivity { activity ->
+            val gameViewModel = ViewModelProvider(activity)[GameViewModel::class.java]
+            gameViewModel.onEnter()
+            gameViewModel.endGame()
+        }
+        waitForText(R.string.result)
+        composeRule.onNode(isDialog()).assertDoesNotExist()
     }
 
     private fun waitForText(textId: Int) {

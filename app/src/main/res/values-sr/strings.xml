@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Pokrenuti igru iz linka?</string>
     <string name="app_link_popup_description_new_game">Igrajte novu igru sa unapred definisanim podešavanjima i nasumičnim Seed-om.\n\nTrenutni napredak igre će biti izgubljen.</string>
     <string name="app_link_popup_description_challenge">Pokušajte da nadmašite rezultat svog prijatelja ponovnim igranjem iste igre.\n\nTrenutni napredak igre će biti izgubljen.</string>
+    <string name="app_link_training_popup_title">Pokrenuti vežbu iz linka?</string>
+    <string name="app_link_popup_description_training">Pokrenite vežbu sa unapred definisanim podešavanjima i zadacima.\n\nTrenutni napredak igre će biti izgubljen.</string>
     <string name="app_link_popup_confirmation_text">Počni</string>
     <string name="already_played_popup_title">Igra je već odigrana</string>
     <string name="already_played_popup_description">Već ste igrali igru sa istim podešavanjima i Seed-om.\n\nPokušajte sa drugim linkom ili započnite novu igru.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Ja: %1$s | Ti: ??\nSeed: %2$d</string>
     <string name="result_share_message">Ja: %1$s | Ti: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Pokušaj da nadmašiš moj rezultat od %1$s u aplikaciji Mentalna matematika.\nPonovi moju igru sa Seed-om %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">Vežbam u aplikaciji Mentalna matematika!\nPonovi moju vežbu sa Seed-om %1$d:\n\n%2$s</string>
     <string name="share_new_game">Hajde da odigramo partiju Mentalne matematike!\nKlikni na link ispod da započneš novu igru sa mojim podešavanjima i Seed-om:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Hajde da vežbamo zajedno u aplikaciji Mentalna matematika!\nKlikni na link ispod da započneš vežbu sa mojim podešavanjima i Seed-om:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Dnevni izazov</string>
     <string name="daily_done_popup_title">Gotovo za danas</string>

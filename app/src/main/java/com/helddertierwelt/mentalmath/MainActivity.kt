@@ -39,6 +39,7 @@ import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.isValidQueryParameter
+import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.AlreadyPlayedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.DailyNotAvailablePopUp
@@ -113,6 +114,7 @@ class MainActivity : ComponentActivity() {
                         DeepLinkPopUp(
                             linkScore = linkGame.challengerScore,
                             isDailyChallenge = popUp.isDailyChallenge,
+                            isTraining = linkGame.config.gameMode == GameMode.TRAINING,
                             onDismissRequest = { mainActivityViewModel.closePopUp() },
                             onConfirm = {
                                 resultViewModel.closeAllPopUps()
@@ -180,12 +182,13 @@ class MainActivity : ComponentActivity() {
             val today = LocalDate.now()
             val isDailyFromFuture = dailyDate != null && dailyDate > today
             val isTodaysDaily = dailyDate == today
+            val isTraining = linkGame.config.gameMode == GameMode.TRAINING
             val wasAlreadyPlayed = settingsViewModel.wasAlreadyPlayed(linkGame.config) ||
                     (isTodaysDaily && !settingsViewModel.loadDailyStatus().isPlayable)
 
             val popUp = when {
                 isDailyFromFuture -> MainActivityViewModel.PopUp.DailyNotAvailable
-                wasAlreadyPlayed -> MainActivityViewModel.PopUp.AlreadyPlayed
+                wasAlreadyPlayed && !isTraining -> MainActivityViewModel.PopUp.AlreadyPlayed
                 else -> MainActivityViewModel.PopUp.DeepLink(linkGame, isDailyChallenge = isTodaysDaily)
             }
             mainActivityViewModel.showPopUp(popUp)

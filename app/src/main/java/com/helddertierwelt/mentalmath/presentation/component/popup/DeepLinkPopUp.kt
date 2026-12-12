@@ -28,6 +28,7 @@ import com.helddertierwelt.mentalmath.presentation.theme.red
 fun DeepLinkPopUp(
     linkScore: Float?,
     isDailyChallenge: Boolean,
+    isTraining: Boolean,
     onDismissRequest: () -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit
@@ -36,8 +37,14 @@ fun DeepLinkPopUp(
         onDismissRequest = onDismissRequest,
         onConfirm = onConfirm,
         onCancel = onCancel,
-        title = stringResource(R.string.app_link_game_popup_title),
-        description = if (isDailyChallenge) {
+        title = if (isTraining) {
+            stringResource(R.string.app_link_training_popup_title)
+        } else {
+            stringResource(R.string.app_link_game_popup_title)
+        },
+        description = if (isTraining) {
+            stringResource(R.string.app_link_popup_description_training)
+        } else if (isDailyChallenge) {
             stringResource(R.string.app_link_popup_description_daily)
         } else if (linkScore == null) {
             stringResource(R.string.app_link_popup_description_new_game)

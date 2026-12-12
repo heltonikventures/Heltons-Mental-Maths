@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Avviare gioco dal link?</string>
     <string name="app_link_popup_description_new_game">Gioca una nuova partita con impostazioni predefinite e un seed casuale.\n\nI progressi della partita attuale andranno perduti.</string>
     <string name="app_link_popup_description_challenge">Prova a battere il punteggio del tuo amico rigiocando la stessa partita.\n\nI progressi della partita attuale andranno perduti.</string>
+    <string name="app_link_training_popup_title">Avviare allenamento dal link?</string>
+    <string name="app_link_popup_description_training">Inizia un allenamento con impostazioni e problemi predefiniti.\n\nI progressi della partita attuale andranno perduti.</string>
     <string name="app_link_popup_confirmation_text">Inizia</string>
     <string name="already_played_popup_title">Partita già giocata</string>
     <string name="already_played_popup_description">Hai già giocato una partita con le stesse impostazioni e lo stesso seed.\n\nProva un altro link o avvia una nuova partita.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Io: %1$s | Tu: ??\nSeed: %2$d</string>
     <string name="result_share_message">Io: %1$s | Tu: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Prova a battere il mio punteggio di %1$s su Mental Math.\nRigioca la mia partita con il seed %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">Ho fatto un allenamento su Mental Math!\nRipeti il mio allenamento con il seed %1$d:\n\n%2$s</string>
     <string name="share_new_game">Facciamo una partita a Mental Math!\nClicca sul link qui sotto per iniziare un nuovo gioco con le mie impostazioni e lo stesso seed:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Alleniamoci insieme su Mental Math!\nClicca sul link qui sotto per iniziare un allenamento con le mie impostazioni e lo stesso seed:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Sfida giornaliera</string>
     <string name="daily_done_popup_title">Per oggi è fatta</string>

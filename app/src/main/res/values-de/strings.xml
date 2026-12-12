@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Spiel von Link starten?</string>
     <string name="app_link_popup_description_new_game">Starte ein Spiel mit vordefinierten Einstellungen und einem zufälligen Seed.\n\nEin laufendes Spiel wird dadurch beendet.</string>
     <string name="app_link_popup_description_challenge">Spiel das Spiel deines Freundes nach und versuch seinen Score zu überbieten!\n\nEin laufendes Spiel wird dadurch beendet.</string>
+    <string name="app_link_training_popup_title">Training von Link starten?</string>
+    <string name="app_link_popup_description_training">Starte ein Training mit vordefinierten Einstellungen und Aufgaben.\n\nEin laufendes Spiel wird dadurch beendet.</string>
     <string name="app_link_popup_confirmation_text">Starten</string>
     <string name="already_played_popup_title">Spiel bereits gespielt</string>
     <string name="already_played_popup_description">Du hast bereits ein Spiel mit den gleichen Einstellungen und Seed gespielt.\n\nProbiere einen anderen Link oder starte ein neues Spiel.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Ich: %1$s | Du: ??\nSeed: %2$d</string>
     <string name="result_share_message">Ich: %1$s | Du: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Kannst du meinen Score %1$s in Mental Math überbieten?\nSpiele meine Runde mit dem Seed %2$d nach:\n\n%3$s</string>
+    <string name="share_completed_training">Ich habe in Mental Math trainiert!\nSpiele mein Training mit dem Seed %1$d nach:\n\n%2$s</string>
     <string name="share_new_game">Spiele eine Runde Mental Math mit mir!\nÖffne den Link, um ein neues Spiel mit meinen Einstellungen und folgendem Seed zu starten:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Trainiere mit mir in Mental Math!\nÖffne den Link, um ein Training mit meinen Einstellungen und folgendem Seed zu starten:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Tägliche Challenge</string>
     <string name="daily_done_popup_title">Heute erledigt</string>

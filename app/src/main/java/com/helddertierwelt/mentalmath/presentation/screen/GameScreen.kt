@@ -217,7 +217,9 @@ fun GameScreen(
                                 currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= GameLimits.TRAINING_MAX_PROBLEMS
                             },
                             ResultViewModel.PopUp.DailyChallengeDone.takeIf { isDailyGame },
-                            ResultViewModel.PopUp.LinkGameResult.takeIf { currentGameState.isLinkGame }
+                            ResultViewModel.PopUp.LinkGameResult.takeIf {
+                                currentGameState.isLinkGame && currentGameState.gameMode != GameMode.TRAINING
+                            }
                         )
                     )
 

@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Начать игру по ссылке?</string>
     <string name="app_link_popup_description_new_game">Начните игру с заданными настройками и случайным сидом.\n\nТекущая игра будет при этом завершена.</string>
     <string name="app_link_popup_description_challenge">Повторите игру своего друга и попробуйте побить его результат!\n\nТекущая игра будет при этом завершена.</string>
+    <string name="app_link_training_popup_title">Начать тренировку по ссылке?</string>
+    <string name="app_link_popup_description_training">Начните тренировку с заданными настройками и задачами.\n\nТекущая игра будет при этом завершена.</string>
     <string name="app_link_popup_confirmation_text">Начать</string>
     <string name="already_played_popup_title">Игра уже сыграна</string>
     <string name="already_played_popup_description">Вы уже сыграли игру с такими же настройками и сидом.\n\nПопробуйте другую ссылку или начните новую игру.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Я: %1$s | Ты: ??\nСид: %2$d</string>
     <string name="result_share_message">Я: %1$s | Ты: %2$s\nСид: %3$d</string>
     <string name="share_challenge">Сможешь побить мой результат %1$s в Mental Math?\nСыграй мой раунд с сидом %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">Я тренируюсь в Mental Math!\nПовтори мою тренировку с сидом %1$d:\n\n%2$s</string>
     <string name="share_new_game">Сыграй раунд Mental Math со мной!\nОткрой ссылку, чтобы начать новую игру с моими настройками и следующим сидом:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Потренируйся со мной в Mental Math!\nОткрой ссылку, чтобы начать тренировку с моими настройками и следующим сидом:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Испытание дня</string>
     <string name="daily_done_popup_title">На сегодня всё</string>

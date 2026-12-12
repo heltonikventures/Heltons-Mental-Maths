@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Elindítod a játékot a hivatkozásból?</string>
     <string name="app_link_popup_description_new_game">Indíts új játékot előre beállított beállításokkal és véletlenszerű seeddel.\n\nA jelenlegi játékállás elvész.</string>
     <string name="app_link_popup_description_challenge">Próbáld megdönteni a barátod pontszámát ugyanannak a játéknak az újrajátszásával.\n\nA jelenlegi játékállás elvész.</string>
+    <string name="app_link_training_popup_title">Elindítod a gyakorlást a hivatkozásból?</string>
+    <string name="app_link_popup_description_training">Indíts gyakorlást előre megadott beállításokkal és feladatokkal.\n\nA jelenlegi játékállás elvész.</string>
     <string name="app_link_popup_confirmation_text">Indítás</string>
     <string name="already_played_popup_title">A játékot már játszottad</string>
     <string name="already_played_popup_description">Már játszottál egy játékot ugyanezekkel a beállításokkal és seeddel.\n\nPróbálj ki egy másik hivatkozást, vagy indíts új játékot.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Én: %1$s | Te: ??\nSeed: %2$d</string>
     <string name="result_share_message">Én: %1$s | Te: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Próbáld meg felülmúlni a(z) %1$s pontos eredményemet a Mental Math játékban.\nJátszd újra ugyanazt a játékot a(z) %2$d seed használatával:\n\n%3$s</string>
+    <string name="share_completed_training">Gyakoroltam a Mental Math játékban!\nIsmételd meg a gyakorlásomat a(z) %1$d seed használatával:\n\n%2$s</string>
     <string name="share_new_game">Játsszunk egyet a Mental Math játékban!\nKattints az alábbi hivatkozásra egy új játék indításához az én beállításaimmal és ugyanazzal a seeddel:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Gyakoroljunk együtt a Mental Math játékban!\nKattints az alábbi hivatkozásra egy gyakorlás indításához az én beállításaimmal és ugyanazzal a seeddel:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Napi kihívás</string>
     <string name="daily_done_popup_title">Mára megvan</string>

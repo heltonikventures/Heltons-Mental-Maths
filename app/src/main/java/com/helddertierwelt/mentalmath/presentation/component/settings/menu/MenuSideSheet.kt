@@ -214,6 +214,7 @@ fun MenuSideSheet(
         }
 
         val shareNewGameMessage = stringResource(R.string.share_new_game)
+        val shareNewTrainingMessage = stringResource(R.string.share_new_training)
         Card(
             shape = RoundedCornerShape(0.dp),
             modifier = Modifier
@@ -351,11 +352,9 @@ fun MenuSideSheet(
                             iconResId = R.drawable.swords_24dp,
                             contentDescription = "Share Game",
                             text = stringResource(R.string.share_game),
-                            isEnabled = settingsViewModel.isAnyOperationEnabled() && !isTraining,
+                            isEnabled = settingsViewModel.isAnyOperationEnabled(),
                             onDisabledClick = {
-                                if (!isTraining) {
-                                    onShowToast(ToastEvent(noOperationToastText, durationMs = 2000))
-                                }
+                                onShowToast(ToastEvent(noOperationToastText, durationMs = 2000))
                             },
                             intentProvider = {
                                 Intent.createChooser(
@@ -364,7 +363,8 @@ fun MenuSideSheet(
                                         val seed = newSeed()
                                         val seedLink = settingsViewModel.generateSeedLink(seed)
                                         if (seedLink != null) {
-                                            val shareText = AppLocale.format(shareNewGameMessage, seed, seedLink)
+                                            val shareMessage = if (isTraining) shareNewTrainingMessage else shareNewGameMessage
+                                            val shareText = AppLocale.format(shareMessage, seed, seedLink)
                                             Log.d("SettingsScreen", "Sharing seed game: $shareText")
                                             putExtra(Intent.EXTRA_TEXT, shareText)
                                         }

@@ -73,10 +73,12 @@ class SettingsLinkUtilTest {
     }
 
     @Test
-    fun linksToATrainingAreRejected() {
-        val training = sharedGame.withConfig { copy(gameMode = GameMode.TRAINING) }
+    fun linksToATrainingAreAccepted() {
+        val training = sharedGame.withConfig { copy(gameMode = GameMode.TRAINING) }.copy(challengerScore = null)
+        val link = serialize(training)
 
-        assertFalse(isValidQueryParameter(serialize(training)))
+        assertTrue(isValidQueryParameter(link))
+        assertEquals(training, deserialize(link))
     }
 
     @Test

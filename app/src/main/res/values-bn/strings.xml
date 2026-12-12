@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">লিঙ্ক থেকে গেম শুরু করবেন?</string>
     <string name="app_link_popup_description_new_game">পূর্বনির্ধারিত সেটিংস এবং একটি র‍্যান্ডম সিড দিয়ে নতুন গেম খেলুন।\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
     <string name="app_link_popup_description_challenge">একই গেম পুনরায় খেলে আপনার বন্ধুর স্কোরকে হারানোর চেষ্টা করুন।\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
+    <string name="app_link_training_popup_title">লিঙ্ক থেকে অনুশীলন শুরু করবেন?</string>
+    <string name="app_link_popup_description_training">পূর্বনির্ধারিত সেটিংস এবং অঙ্ক দিয়ে একটি অনুশীলন শুরু করুন।\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
     <string name="app_link_popup_confirmation_text">শুরু করুন</string>
     <string name="already_played_popup_title">গেমটি আগেই খেলা হয়েছে</string>
     <string name="already_played_popup_description">আপনি ইতিমধ্যেই একই সেটিংস এবং সিড দিয়ে একটি গেম খেলেছেন।\n\nঅনুগ্রহ করে অন্য একটি লিঙ্ক চেষ্টা করুন বা নতুন গেম শুরু করুন।</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">আমি: %1$s | আপনি: ??\nসিড: %2$d</string>
     <string name="result_share_message">আমি: %1$s | আপনি: %2$s\nসিড: %3$d</string>
     <string name="share_challenge">মানসিক গণিত-এ আমার %1$s স্কোর টপকে যাওয়ার চেষ্টা করুন।\n%2$d সিড দিয়ে আমার গেমটি পুনরায় খেলুন:\n\n%3$s</string>
+    <string name="share_completed_training">আমি মানসিক গণিত-এ অনুশীলন করেছি!\n%1$d সিড দিয়ে আমার অনুশীলনটি পুনরায় করুন:\n\n%2$s</string>
     <string name="share_new_game">চলুন এক রাউন্ড মানসিক গণিত খেলি!\nআমার সেটিংস এবং সিড দিয়ে একটি নতুন গেম শুরু করতে নিচের লিঙ্কে ক্লিক করুন:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">চলুন একসাথে মানসিক গণিত অনুশীলন করি!\nআমার সেটিংস এবং সিড দিয়ে একটি অনুশীলন শুরু করতে নিচের লিঙ্কে ক্লিক করুন:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">দৈনিক চ্যালেঞ্জ</string>
     <string name="daily_done_popup_title">আজকের মতো শেষ</string>

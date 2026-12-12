@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Começar jogo do link?</string>
     <string name="app_link_popup_description_new_game">Jogue um novo jogo com configurações predefinidas e uma semente aleatória.\n\nQualquer progresso de jogo atual será perdido.</string>
     <string name="app_link_popup_description_challenge">Tente vencer a pontuação do seu amigo repetindo o mesmo jogo.\n\nQualquer progresso de jogo atual será perdido.</string>
+    <string name="app_link_training_popup_title">Começar treino do link?</string>
+    <string name="app_link_popup_description_training">Comece um treino com configurações e problemas predefinidos.\n\nQualquer progresso de jogo atual será perdido.</string>
     <string name="app_link_popup_confirmation_text">Começar</string>
     <string name="already_played_popup_title">Jogo já jogado</string>
     <string name="already_played_popup_description">Você já jogou um jogo com as mesmas configurações e semente.\n\nPor favor, tente um link diferente ou comece um novo jogo.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Eu: %1$s | Você: ??\nSemente: %2$d</string>
     <string name="result_share_message">Eu: %1$s | Você: %2$s\nSemente: %3$d</string>
     <string name="share_challenge">Tente bater minha pontuação de %1$s no Mental Math.\nJogue o meu jogo com a semente %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">Treinei no Mental Math!\nRepita o meu treino com a semente %1$d:\n\n%2$s</string>
     <string name="share_new_game">Vamos jogar uma rodada de Matemática Mental!\nClique no link abaixo para começar um novo jogo com minhas configurações e semente:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Vamos treinar juntos no Mental Math!\nClique no link abaixo para começar um treino com minhas configurações e semente:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Desafio Diário</string>
     <string name="daily_done_popup_title">Por hoje é só</string>

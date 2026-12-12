@@ -47,7 +47,6 @@ import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 @Composable
 fun ResultTopBar(
     titleId: Int,
-    showShare: Boolean,
     onShareClick: () -> Unit,
     keyboard: ResultKeyboard,
 ) {
@@ -72,26 +71,24 @@ fun ResultTopBar(
             titleContentColor = MaterialTheme.colorScheme.onPrimary,
         ),
         actions = {
-            if (showShare) {
-                IconButton(
-                    onClick = onShareClick,
+            IconButton(
+                onClick = onShareClick,
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .size(dimens.components.topBarButton)
+                    .keyboardCursor(keyboard.position == ResultPosition.SHARE)
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.share_24dp),
+                    contentDescription = "Share",
+                    tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier
-                        .padding(end = 16.dp)
-                        .size(dimens.components.topBarButton)
-                        .keyboardCursor(keyboard.position == ResultPosition.SHARE)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.share_24dp),
-                        contentDescription = "Share",
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier
-                            .size(dimens.icons.topBarAction)
-                            .scale(
-                                scaleX = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f,
-                                scaleY = 1f
-                            )
-                    )
-                }
+                        .size(dimens.icons.topBarAction)
+                        .scale(
+                            scaleX = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f,
+                            scaleY = 1f
+                        )
+                )
             }
         }
     )

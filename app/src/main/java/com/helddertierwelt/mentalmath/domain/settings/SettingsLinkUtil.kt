@@ -127,7 +127,7 @@ object SettingsLinkUtil {
 
             val gameMode = bigIntString.take(1)
             Log.d("SettingsLinkUtil", "gameMode: $gameMode")
-            if (gameMode !in setOf("0", "1", "2", "3")) return false
+            if (gameMode !in setOf("0", "1", "2", "3", "4")) return false
 
             val modeLimit = bigIntString[1].digitToInt()
             Log.d("SettingsLinkUtil", "modeLimit: $modeLimit")

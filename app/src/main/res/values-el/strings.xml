@@ -108,6 +108,8 @@
     <string name="app_link_game_popup_title">Έναρξη παιχνιδιού από σύνδεσμο;</string>
     <string name="app_link_popup_description_new_game">Παίξτε ένα νέο παιχνίδι με προκαθορισμένες ρυθμίσεις και τυχαίο Seed.\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
     <string name="app_link_popup_description_challenge">Προσπαθήστε να ξεπεράσετε το σκορ κάποιου φίλου σας επαναλαμβάνοντας το ίδιο παιχνίδι.\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
+    <string name="app_link_training_popup_title">Έναρξη εξάσκησης από σύνδεσμο;</string>
+    <string name="app_link_popup_description_training">Ξεκινήστε μια εξάσκηση με προκαθορισμένες ρυθμίσεις και ασκήσεις.\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
     <string name="app_link_popup_confirmation_text">Έναρξη</string>
     <string name="already_played_popup_title">Η παρτίδα έχει ήδη παιχτεί</string>
     <string name="already_played_popup_description">Έχετε ήδη παίξει μια παρτίδα με τις ίδιες ρυθμίσεις και το ίδιο Seed.\n\nΠαρακαλούμε δοκιμάστε ένα διαφορετικό link ή αρχίστε νέα παρτίδα.</string>
@@ -177,7 +179,9 @@
     <string name="result_share_message_waiting">Εγώ: %1$s | Εσύ: ??\nSeed: %2$d</string>
     <string name="result_share_message">Εγώ: %1$s | Εσύ: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Δοκιμάστε να ξεπεράσετε το σκορ μου %1$s στο Mental Math.\nΕπαναλάβετε το παιχνίδι μου με το Seed %2$d:\n\n%3$s</string>
+    <string name="share_completed_training">Έκανα εξάσκηση στο Mental Math!\nΕπαναλάβετε την εξάσκησή μου με το Seed %1$d:\n\n%2$s</string>
     <string name="share_new_game">Ας παίξουμε μια παρτίδα Mental Math!\nΚάντε κλικ στο παρακάτω link για να αρχίσετε μια φρέσκια παρτίδα με τις ρυθμίσεις μου και το Seed:\n%1$d\n\n%2$s</string>
+    <string name="share_new_training">Ας εξασκηθούμε μαζί στο Mental Math!\nΚάντε κλικ στο παρακάτω link για να αρχίσετε μια εξάσκηση με τις ρυθμίσεις μου και το Seed:\n%1$d\n\n%2$s</string>
 
     <string name="daily_challenge">Ημερήσια Πρόκληση</string>
     <string name="daily_done_popup_title">Τέλος για σήμερα</string>
