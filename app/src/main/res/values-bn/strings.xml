@@ -5,6 +5,7 @@
     <string name="mode_instruction">মোড এবং লিমিট নির্বাচন করুন</string>
     <string name="second">সে.</string>
     <string name="minute">মি.</string>
+    <string name="hour">ঘ.</string>
     <string name="retry_one">1 বার পুনরায় চেষ্টা</string>
     <string name="retry_other">%s বার পুনরায় চেষ্টা</string>
     <string name="operator_instruction">অপারেশন এবং কঠোরতা নির্বাচন করুন</string>
@@ -37,11 +38,11 @@
     <string name="recommend">সুপা\u200Bরিশ করুন</string>
     <string name="donate">দান করুন</string>
     <string name="reset_app">অ্যাপ রিসেট করুন</string>
-    <string name="unknown_error">একটি অজানা ত্রুটি ঘটেছে।</string>
-    <string name="no_browser">এই লিঙ্কটি খোলার জন্য কোনো অ্যাপ নেই।</string>
-    <string name="no_share">এই কন্টেন্ট শেয়ার করার জন্য কোনো অ্যাপ নেই।</string>
+    <string name="unknown_error">একটি অজানা ত্রুটি ঘটেছে</string>
+    <string name="no_browser">এই লিঙ্কটি খোলার জন্য কোনো অ্যাপ নেই</string>
+    <string name="no_share">এই কন্টেন্ট শেয়ার করার জন্য কোনো অ্যাপ নেই</string>
     <string name="no_app_store">এই পেজটি খোলার জন্য কোনো অ্যাপ স্টোর নেই।</string>
-    <string name="keyboard_controls_toast_text">কীবোর্ড নিয়ন্ত্রণ: মেনুতে “সম্পর্কে” দেখুন।</string>
+    <string name="keyboard_controls_toast_text">কীবোর্ড নিয়ন্ত্রণ: মেনুতে “সম্পর্কে” দেখুন</string>
     <string name="no_mail">ইমেল পাঠানোর জন্য কোনো অ্যাপ নেই।</string>
     <string name="game_settings">গেমের সেটিংস</string>
     <string name="app_settings">অ্যাপের সেটিংস</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">আমি: %1$s | আপনি: %2$s\nসিড: %3$d</string>
     <string name="share_challenge">মানসিক গণিত-এ আমার %1$s স্কোর টপকে যাওয়ার চেষ্টা করুন।\n%2$d সিড দিয়ে আমার গেমটি পুনরায় খেলুন:\n\n%3$s</string>
     <string name="share_new_game">চলুন এক রাউন্ড মানসিক গণিত খেলি!\nআমার সেটিংস এবং সিড দিয়ে একটি নতুন গেম শুরু করতে নিচের লিঙ্কে ক্লিক করুন:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">দৈনিক চ্যালেঞ্জ</string>
+    <string name="daily_done_popup_title">আজকের মতো শেষ</string>
+    <string name="daily_done_popup_description">%1$s-এর দৈনিক চ্যালেঞ্জ\nস্কোর: %2$s | স্ট্রিক: %3$s\n\nআগামীকাল নতুন চ্যালেঞ্জ নিয়ে আবার দেখা হবে!</string>
+    <string name="daily_streak_one">1 দিন</string>
+    <string name="daily_streak_other">%s দিন</string>
+    <string name="share_daily_challenge">%1$s-এর দৈনিক চ্যালেঞ্জ\nমানসিক গণিত-এ আমার %2$s স্কোর টপকে যাওয়ার চেষ্টা করুন।\n%3$d সিড দিয়ে আমার গেমটি খেলুন:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">আজকের চ্যালেঞ্জে আপনার বন্ধুর স্কোরকে হারানোর চেষ্টা করুন!\n\nএটি আপনার স্ট্রিকে যোগ হবে।\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
+    <string name="daily_not_available_popup_title">এখনও শুরু হয়নি</string>
+    <string name="daily_not_available_popup_description">আপনার টাইম জোনে এই দৈনিক চ্যালেঞ্জ এখনও শুরু হয়নি।\nঅনুগ্রহ করে আগামীকাল লিঙ্কটি আবার খুলুন।</string>
+    <string name="daily_completed">আজ সম্পন্ন হয়েছে</string>
+    <string name="daily_cancelled">অসমাপ্ত</string>
+    <string name="daily_toast_next">পরবর্তী চ্যালেঞ্জ %1$s পরে</string>
 </resources>

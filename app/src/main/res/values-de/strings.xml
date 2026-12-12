@@ -5,6 +5,7 @@
     <string name="mode_instruction">Modus und Limit auswählen</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="hour">h</string>
     <string name="retry_one">1 erneuter Versuch</string>
     <string name="retry_other">%s erneute Versuche</string>
     <string name="operator_instruction">Operationen und Schwierigkeit auswählen</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Empfehlen</string>
     <string name="donate">Spenden</string>
     <string name="reset_app">Zurücksetzen</string>
-    <string name="unknown_error">Ein unbekannter Fehler ist aufgetreten.</string>
-    <string name="no_browser">Keine App verfügbar, um diesen Link zu öffnen.</string>
-    <string name="no_share">Keine App verfügbar, um diesen Inhalt zu teilen.</string>
+    <string name="unknown_error">Ein unbekannter Fehler ist aufgetreten</string>
+    <string name="no_browser">Keine App verfügbar, um diesen Link zu öffnen</string>
+    <string name="no_share">Keine App verfügbar, um diesen Inhalt zu teilen</string>
     <string name="no_app_store">Kein App Store verfügbar, um diese Seite zu öffnen.</string>
-    <string name="keyboard_controls_toast_text">Tastatursteuerung: siehe „Über die App“ im Menü.</string>
+    <string name="keyboard_controls_toast_text">Tastatursteuerung: siehe „Über die App“ im Menü</string>
     <string name="no_mail">Keine App verfügbar, um E-Mails zu senden.</string>
     <string name="game_settings">Spiel Einstellungen</string>
     <string name="app_settings">App Einstellungen</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Ich: %1$s | Du: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Kannst du meinen Score %1$s in Mental Math überbieten?\nSpiele meine Runde mit dem Seed %2$d nach:\n\n%3$s</string>
     <string name="share_new_game">Spiele eine Runde Mental Math mit mir!\nÖffne den Link, um ein neues Spiel mit meinen Einstellungen und folgendem Seed zu starten:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Tägliche Challenge</string>
+    <string name="daily_done_popup_title">Heute erledigt</string>
+    <string name="daily_done_popup_description">Tägliche Challenge vom %1$s\nScore: %2$s | Serie: %3$s\n\nMorgen wartet eine neue Challenge auf dich!</string>
+    <string name="daily_streak_one">1 Tag</string>
+    <string name="daily_streak_other">%s Tage</string>
+    <string name="share_daily_challenge">Tägliche Challenge vom %1$s\nKannst du meinen Score %2$s in Mental Math überbieten?\nSpiele meine Runde mit dem Seed %3$d nach:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Versuch den Score deines Freundes in der heutigen Challenge zu überbieten!\n\nSie zählt für deine Serie.\nEin laufendes Spiel wird dadurch beendet.</string>
+    <string name="daily_not_available_popup_title">Noch nicht verfügbar</string>
+    <string name="daily_not_available_popup_description">Diese tägliche Challenge hat in deiner Zeitzone noch nicht begonnen.\nÖffne den Link morgen noch einmal.</string>
+    <string name="daily_completed">Heute erledigt</string>
+    <string name="daily_cancelled">Abgebrochen</string>
+    <string name="daily_toast_next">Nächste Challenge in %1$s</string>
 </resources>

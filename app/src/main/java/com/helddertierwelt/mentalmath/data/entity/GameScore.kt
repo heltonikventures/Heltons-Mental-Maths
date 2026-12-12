@@ -20,5 +20,5 @@ package com.helddertierwelt.mentalmath.data.entity
 
 data class GameScore(
     val id: Int,
-    val activeScore: Float
+    val score: Float
 )

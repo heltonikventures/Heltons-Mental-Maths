@@ -301,7 +301,7 @@ class GameViewModelTest {
         val record = gameRecordDao.records.single()
         assertFalse(state.isGameStarted)
         assertEquals(42L, record.seed)
-        assertEquals(0f, record.activeScore)
+        assertEquals(0f, record.score)
     }
 
     @Test
@@ -314,7 +314,7 @@ class GameViewModelTest {
 
         val record = gameRecordDao.records.single()
         assertEquals(42L, record.seed)
-        assertEquals(0f, record.activeScore)
+        assertEquals(0f, record.score)
     }
 
     @Test
@@ -329,7 +329,7 @@ class GameViewModelTest {
 
         val record = gameRecordDao.records.single()
         assertEquals(10, record.totalAnswers)
-        assertTrue(record.activeScore > 0f)
+        assertTrue(record.score > 0f)
     }
 
     @Test
@@ -587,8 +587,7 @@ class GameViewModelTest {
         val record = gameRecordDao.records.single()
         assertEquals(2, record.totalAnswers)
         assertEquals(1, record.correctAnswers)
-        assertEquals(50f, record.activeScore)
-        assertEquals(50f, record.totalScore)
+        assertEquals(50f, record.score)
         assertEquals(state.solvedProblems, record.solvedProblems)
     }
 
@@ -858,7 +857,7 @@ class GameViewModelTest {
             answerWrong()
         }
 
-        val score = gameRecordDao.records.single().activeScore
+        val score = gameRecordDao.records.single().score
         assertTrue(score > 20f)
         assertTrue(score <= 30f)
     }
@@ -872,7 +871,7 @@ class GameViewModelTest {
             answerWrong()
         }
 
-        assertEquals(0f, gameRecordDao.records.single().activeScore)
+        assertEquals(0f, gameRecordDao.records.single().score)
     }
 
     private fun runGameTest(testBody: () -> Unit) = runTest {

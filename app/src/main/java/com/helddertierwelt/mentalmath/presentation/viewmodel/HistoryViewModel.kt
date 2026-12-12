@@ -131,7 +131,7 @@ class HistoryViewModel @Inject constructor(
                 .thenByDescending { it.multiplicationRangeStart }
                 .thenByDescending { it.divisionRangeEnd }
                 .thenByDescending { it.divisionRangeStart }
-                .thenByDescending { it.activeScore }
+                .thenByDescending { it.score }
         )
 
         return when (_sortMode.value) {

@@ -30,6 +30,7 @@ import com.helddertierwelt.mentalmath.data.db.GameRecordDatabase
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_1_2
 import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_2_3
+import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_3_4
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
@@ -108,6 +109,24 @@ class GameRecordMigrationTest {
     }
 
     @Test
+    fun gamesFromVersion3AreMigrated() {
+        migrationHelper.createDatabase(TEST_DATABASE, 3).use { database ->
+            database.insertGameFromVersion3(id = 1, solvedProblems = "1|7,−,3,4,CORRECT;6,×,2,13,INCORRECT;9,÷,3,,SKIPPED")
+            database.insertGameFromVersion3(id = 2, solvedProblems = "[]")
+        }
+
+        migrateToLatestVersion()
+
+        assertEquals(
+            listOf(
+                expectedGame(id = 1, gameMode = GameMode.PROBLEMS, solvedProblems = migratedSolvedProblems),
+                expectedGame(id = 2, gameMode = GameMode.PROBLEMS, solvedProblems = emptyList())
+            ),
+            readAllGames()
+        )
+    }
+
+    @Test
     fun newGamesGetNewIdsAfterMigration() {
         migrationHelper.createDatabase(TEST_DATABASE, 1).use { database ->
             database.insertLegacyGame(id = 5, isModeEnabled = true, problemsColumn = "taskResults", "[]")
@@ -120,7 +139,7 @@ class GameRecordMigrationTest {
     }
 
     private fun migrateToLatestVersion() {
-        migrationHelper.runMigrationsAndValidate(TEST_DATABASE, 3, true, MIGRATION_1_2, MIGRATION_2_3).close()
+        migrationHelper.runMigrationsAndValidate(TEST_DATABASE, 4, true, MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).close()
     }
 
     private fun readAllGames(): List<GameRecord> {
@@ -129,7 +148,7 @@ class GameRecordMigrationTest {
 
     private fun <T> withMigratedDao(block: suspend (GameRecordDao) -> T): T {
         val database = Room.databaseBuilder(context, GameRecordDatabase::class.java, TEST_DATABASE)
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .build()
         try {
             return runBlocking { block(database.gameRecordDao()) }
@@ -159,6 +178,22 @@ class GameRecordMigrationTest {
         )
     }
 
+    private fun SupportSQLiteDatabase.insertGameFromVersion3(id: Int, solvedProblems: String) {
+        execSQL(
+            """
+            INSERT INTO game_records (
+                id, gameMode, modeLimit,
+                additionRangeStart, additionRangeEnd, subtractionRangeStart, subtractionRangeEnd,
+                multiplicationRangeStart, multiplicationRangeEnd, divisionRangeStart, divisionRangeEnd,
+                totalAnswers, correctAnswers, activeTime, totalTime, activeScore, totalScore, seed,
+                solvedProblems
+            )
+            VALUES (?, 'PROBLEMS', 2, 1, 3, 2, 4, 3, 5, 4, 6, 3, 1, 45000, 50000, 12.5, 11.25, 987654321, ?)
+            """.trimIndent(),
+            arrayOf<Any?>(id, solvedProblems)
+        )
+    }
+
     private fun expectedGame(id: Int, gameMode: GameMode, solvedProblems: List<SolvedProblem>) = GameRecord(
         id = id,
         gameMode = gameMode,
@@ -174,9 +209,7 @@ class GameRecordMigrationTest {
         totalAnswers = 3,
         correctAnswers = 1,
         activeTime = 45000,
-        totalTime = 50000,
-        activeScore = 12.5f,
-        totalScore = 11.25f,
+        score = 12.5f,
         seed = 987654321,
         solvedProblems = solvedProblems
     )

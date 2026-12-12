@@ -22,7 +22,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -72,6 +72,7 @@ val green = Color(0xFF39A241)
 val red = Color(0xFFD34747)
 val yellow = Color(0xFFFBC02D)
 val blue = Color(0xFF1976D2)
+val orange = Color(0xFFF57C00)
 
 @Composable
 fun MentalMathTheme(
@@ -87,7 +88,7 @@ fun MentalMathTheme(
     val windowSize = LocalWindowInfo.current.containerSize
     val windowWidth = with(LocalDensity.current) { windowSize.width.toDp() }
     val windowHeight = with(LocalDensity.current) { windowSize.height.toDp() }
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isExpandedWidth = windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_EXPANDED_LOWER_BOUND)
     val isCompactHeight = !windowSizeClass.isHeightAtLeastBreakpoint(HEIGHT_DP_MEDIUM_LOWER_BOUND)
     val dimens = remember(windowWidth, windowHeight, isExpandedWidth, isCompactHeight) {

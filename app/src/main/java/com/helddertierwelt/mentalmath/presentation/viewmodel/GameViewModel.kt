@@ -59,6 +59,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import kotlin.math.max
 import kotlin.math.min
@@ -184,6 +188,9 @@ class GameViewModel @Inject constructor(
                 modeLimit = config.modeLimit,
                 enabledOperators = config.operatorRanges,
                 seed = config.seed,
+                startedAt = OffsetDateTime
+                    .ofInstant(Instant.ofEpochMilli(timeProvider.now()), ZoneId.systemDefault())
+                    .truncatedTo(ChronoUnit.SECONDS),
                 isLinkGame = isLinkGame,
                 inputDirectionMode = settingsState.inputDirectionMode,
                 formMode = settingsState.formMode
@@ -631,8 +638,7 @@ class GameViewModel @Inject constructor(
 
         saveState(
             state.copy(
-                activeTime = elapsedTime - state.totalPauseDuration,
-                totalTime = elapsedTime
+                activeTime = elapsedTime - state.totalPauseDuration
             )
         )
 
@@ -721,8 +727,7 @@ class GameViewModel @Inject constructor(
             val id = startedGameRecordId?.await()?.toInt() ?: state.gameRecordId
             val gameRecord = createGameRecord(
                 state = state,
-                activeScore = calculateScore(state, state.activeTime),
-                totalScore = calculateScore(state, state.totalTime)
+                score = calculateScore(state, state.activeTime)
             ).copy(id = id)
 
             val newId = gameRecordRepository.insertGameRecord(gameRecord)
@@ -758,14 +763,13 @@ class GameViewModel @Inject constructor(
         }
     }
 
-    private fun createGameRecord(state: GameState, activeScore: Float = 0f, totalScore: Float = 0f): GameRecord {
+    private fun createGameRecord(state: GameState, score: Float = 0f): GameRecord {
         return state.toGameConfig().toGameRecord().copy(
             totalAnswers = state.totalAnswers,
             correctAnswers = state.correctAnswers,
-            totalTime = state.totalTime,
             activeTime = state.activeTime,
-            activeScore = activeScore,
-            totalScore = totalScore,
+            score = score,
+            startedAt = state.startedAt,
             solvedProblems = state.solvedProblems
         )
     }

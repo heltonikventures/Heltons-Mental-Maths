@@ -22,6 +22,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.helddertierwelt.mentalmath.data.entity.DailyGame
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -79,7 +80,7 @@ interface GameRecordDao {
             multiplicationRangeEnd = :multiplicationRangeEnd AND
             divisionRangeStart = :divisionRangeStart AND
             divisionRangeEnd = :divisionRangeEnd AND
-            activeScore > 0
+            score > 0
         )"""
     )
     suspend fun hasGamesWithScore(
@@ -97,7 +98,7 @@ interface GameRecordDao {
 
     @Query(
         """
-    SELECT id, activeScore
+    SELECT id, score
     FROM game_records
     WHERE
         gameMode = :gameMode AND
@@ -110,8 +111,8 @@ interface GameRecordDao {
         multiplicationRangeEnd = :multiplicationRangeEnd AND
         divisionRangeStart = :divisionRangeStart AND
         divisionRangeEnd = :divisionRangeEnd AND
-        activeScore > 0
-    ORDER BY activeScore DESC, id DESC
+        score > 0
+    ORDER BY score DESC, id DESC
     LIMIT 10
     """
     )
@@ -131,20 +132,31 @@ interface GameRecordDao {
     @Query("DELETE FROM game_records")
     suspend fun deleteAll()
 
-    @Query("SELECT * FROM game_records WHERE activeScore > 0 ORDER BY id DESC")
+    @Query("SELECT * FROM game_records WHERE score > 0 ORDER BY id DESC")
     suspend fun findAll(): List<GameRecord>
 
     @Query("SELECT COUNT(*) FROM game_records WHERE totalAnswers > 0")
     suspend fun countCompletedGames(): Int
 
     @Query(
+        """
+    SELECT seed, totalAnswers
+    FROM game_records
+    WHERE
+        seed BETWEEN :firstSeed AND :lastSeed AND
+        seed = CAST(REPLACE(SUBSTR(startedAt, 1, 10), '-', '') AS INTEGER) AND
+        gameMode = 'PROBLEMS'
+    ORDER BY seed DESC, totalAnswers DESC
+    """
+    )
+    suspend fun findDailyGames(firstSeed: Long, lastSeed: Long): List<DailyGame>
+
+    @Query(
         """UPDATE game_records SET 
         totalAnswers = 0,
         correctAnswers = 0,
         activeTime = 0,
-        totalTime = 0,
-        activeScore = 0,
-        totalScore = 0,
+        score = 0,
         solvedProblems = '1|'
         """
     )

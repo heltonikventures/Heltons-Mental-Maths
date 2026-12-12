@@ -5,6 +5,7 @@
     <string name="mode_instruction">Επιλογή λειτουργίας και ορίου</string>
     <string name="second">δευτ.</string>
     <string name="minute">λεπ.</string>
+    <string name="hour">ώ.</string>
     <string name="retry_one">1 επιπλέον προσπάθεια</string>
     <string name="retry_other">Επιπλέον προσπάθειες: %s</string>
     <string name="operator_instruction">Επιλογή τελεστών και δυσκολίας</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Σύστ​αση</string>
     <string name="donate">Δωρεά</string>
     <string name="reset_app">Επαναφορά Εφαρμογής</string>
-    <string name="unknown_error">Παρουσιάστηκε άγνωστο σφάλμα.</string>
-    <string name="no_browser">Δεν υπάρχει διαθέσιμη εφαρμογή για το άνοιγμα αυτού του συνδέσμου.</string>
-    <string name="no_share">Δεν υπάρχει διαθέσιμη εφαρμογή για την κοινοποίηση αυτού του περιεχομένου.</string>
+    <string name="unknown_error">Παρουσιάστηκε άγνωστο σφάλμα</string>
+    <string name="no_browser">Δεν υπάρχει διαθέσιμη εφαρμογή για το άνοιγμα αυτού του συνδέσμου</string>
+    <string name="no_share">Δεν υπάρχει διαθέσιμη εφαρμογή για την κοινοποίηση αυτού του περιεχομένου</string>
     <string name="no_app_store">Δεν υπάρχει διαθέσιμο κατάστημα εφαρμογών για το άνοιγμα αυτής της σελίδας.</string>
-    <string name="keyboard_controls_toast_text">Χειρισμός με πληκτρολόγιο: δείτε «Σχετικά» στο μενού.</string>
+    <string name="keyboard_controls_toast_text">Χειρισμός με πληκτρολόγιο: δείτε «Σχετικά» στο μενού</string>
     <string name="no_mail">Δεν υπάρχει διαθέσιμη εφαρμογή για την αποστολή emails.</string>
     <string name="game_settings">Ρυθμίσεις παιχνιδιού</string>
     <string name="app_settings">Ρυθμίσεις εφαρμογής</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Εγώ: %1$s | Εσύ: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Δοκιμάστε να ξεπεράσετε το σκορ μου %1$s στο Mental Math.\nΕπαναλάβετε το παιχνίδι μου με το Seed %2$d:\n\n%3$s</string>
     <string name="share_new_game">Ας παίξουμε μια παρτίδα Mental Math!\nΚάντε κλικ στο παρακάτω link για να αρχίσετε μια φρέσκια παρτίδα με τις ρυθμίσεις μου και το Seed:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Ημερήσια Πρόκληση</string>
+    <string name="daily_done_popup_title">Τέλος για σήμερα</string>
+    <string name="daily_done_popup_description">Ημερήσια Πρόκληση της %1$s\nΣκορ: %2$s | Σερί: %3$s\n\nΤα λέμε αύριο με νέα πρόκληση!</string>
+    <string name="daily_streak_one">1 ημέρα</string>
+    <string name="daily_streak_other">%s ημέρες</string>
+    <string name="share_daily_challenge">Ημερήσια Πρόκληση της %1$s\nΔοκιμάστε να ξεπεράσετε το σκορ μου %2$s στο Mental Math.\nΠαίξτε την ίδια παρτίδα με το Seed %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Προσπαθήστε να ξεπεράσετε το σκορ κάποιου φίλου σας στη σημερινή πρόκληση!\n\nΜετράει για το σερί σας.\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
+    <string name="daily_not_available_popup_title">Δεν είναι ακόμα διαθέσιμη</string>
+    <string name="daily_not_available_popup_description">Αυτή η Ημερήσια Πρόκληση δεν έχει ξεκινήσει ακόμα στη ζώνη ώρας σας.\nΑνοίξτε ξανά τον σύνδεσμο αύριο.</string>
+    <string name="daily_completed">Ολοκληρώθηκε</string>
+    <string name="daily_cancelled">Διακόπηκε</string>
+    <string name="daily_toast_next">Επόμενη πρόκληση σε %1$s</string>
 </resources>

@@ -67,11 +67,13 @@ import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGamePopUpInfo
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.presentation.component.popup.DailyChallengeDonePopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.MemoryCompletedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.SurvivalCompletedPopUp
@@ -92,6 +94,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @Composable
 fun ResultScreen(
@@ -108,6 +112,7 @@ fun ResultScreen(
     // variables
     val keyboard = rememberResultKeyboard()
     val shareChallengeText = stringResource(R.string.share_challenge)
+    val shareDailyChallengeText = stringResource(R.string.share_daily_challenge)
     val summaryCardLayer = rememberGraphicsLayer()
     val scrollState = rememberScrollState()
     val navigatedFromHistory = resultViewModel.navigatedFromHistory.collectAsState().value
@@ -119,11 +124,19 @@ fun ResultScreen(
             resultViewModel.lastGameRecord.collectAsState().value
         }
 
+    val isDailyGame = DailyChallenge.isDailyGame(resultGameRecord.toGameConfig(), resultGameRecord.startedAt)
+    val dailyDate = DailyChallenge.dateOf(resultGameRecord.seed)
+    val dailyDateText = if (dailyDate != null) {
+        dailyDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(AppLocale.westernDigits))
+    } else {
+        ""
+    }
+
     // variables for PopUps
     val popUp = resultViewModel.popUps.collectAsState().value.firstOrNull()
     val seed by resultViewModel.seedFromLink.collectAsState()
     val linkScore = resultViewModel.scoreFromLink.collectAsState().value
-    val currentScore = resultViewModel.lastGameRecord.collectAsState().value.activeScore
+    val currentScore = resultViewModel.lastGameRecord.collectAsState().value.score
 
     suspend fun shareSummaryCard(shareText: String) {
         try {
@@ -153,21 +166,30 @@ fun ResultScreen(
 
     fun createChallengeLink(): String {
         return SettingsLinkUtil.createLink(
-            LinkGame(resultGameRecord.toGameConfig(), challengerScore = resultGameRecord.activeScore)
+            LinkGame(resultGameRecord.toGameConfig(), challengerScore = resultGameRecord.score)
         )
     }
 
     fun shareChallenge() {
         resultViewModel.playFeedback(FeedbackType.TAP)
-        coroutineScope.launch {
-            shareSummaryCard(
-                AppLocale.format(
-                    shareChallengeText,
-                    formatScore(resultGameRecord.activeScore),
-                    resultGameRecord.seed,
-                    createChallengeLink()
-                )
+        val shareText = if (isDailyGame) {
+            AppLocale.format(
+                shareDailyChallengeText,
+                dailyDateText,
+                formatScore(resultGameRecord.score),
+                resultGameRecord.seed,
+                createChallengeLink()
             )
+        } else {
+            AppLocale.format(
+                shareChallengeText,
+                formatScore(resultGameRecord.score),
+                resultGameRecord.seed,
+                createChallengeLink()
+            )
+        }
+        coroutineScope.launch {
+            shareSummaryCard(shareText)
         }
     }
 
@@ -336,6 +358,7 @@ fun ResultScreen(
                 }
             )
         }
+
         ResultViewModel.PopUp.MemoryCompleted -> {
             LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
             MemoryCompletedPopUp(
@@ -346,6 +369,7 @@ fun ResultScreen(
                 }
             )
         }
+
         ResultViewModel.PopUp.TrainingCompleted -> {
             LaunchedEffect(popUp) { playPopUpFeedback(FeedbackType.RESULT_PERFECT) }
             TrainingCompletedPopUp(
@@ -356,6 +380,38 @@ fun ResultScreen(
                 }
             )
         }
+
+        ResultViewModel.PopUp.DailyChallengeDone -> {
+            val dailyStreak = resultViewModel.dailyStreak.collectAsState().value
+            val streakText = if (dailyStreak == 1) {
+                stringResource(R.string.daily_streak_one)
+            } else {
+                AppLocale.format(stringResource(R.string.daily_streak_other), dailyStreak)
+            }
+
+            LaunchedEffect(popUp) {
+                if (!currentPopUpFeedbackPlayed) {
+                    currentPopUpFeedbackPlayed = true
+                    resultViewModel.playResultFeedback()
+                }
+            }
+            DailyChallengeDonePopUp(
+                streak = dailyStreak,
+                description = AppLocale.format(
+                    stringResource(R.string.daily_done_popup_description),
+                    dailyDateText,
+                    formatScore(currentScore),
+                    streakText
+                ),
+                onDismissRequest = { resultViewModel.closePopUp(popUp) },
+                onCancel = {
+                    resultViewModel.playFeedback(FeedbackType.TAP)
+                    resultViewModel.closePopUp(popUp)
+                },
+                onConfirm = { shareChallenge() }
+            )
+        }
+
         ResultViewModel.PopUp.LinkGameResult -> {
             val gamePopUpInfo = getGamePopUpInfo(currentScore, linkScore, seed)
             val shareMessage = if (linkScore == null) {

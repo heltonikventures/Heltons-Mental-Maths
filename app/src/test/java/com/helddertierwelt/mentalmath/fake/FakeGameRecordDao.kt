@@ -19,6 +19,7 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 package com.helddertierwelt.mentalmath.fake
 
 import com.helddertierwelt.mentalmath.data.dao.GameRecordDao
+import com.helddertierwelt.mentalmath.data.entity.DailyGame
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
@@ -46,12 +47,25 @@ class FakeGameRecordDao : GameRecordDao {
 
     override suspend fun findAll(): List<GameRecord> {
         return records
-            .filter { it.activeScore > 0 }
+            .filter { it.score > 0 }
             .sortedByDescending { it.id }
     }
 
     override suspend fun countCompletedGames(): Int {
         return records.count { it.totalAnswers > 0 }
+    }
+
+    override suspend fun findDailyGames(firstSeed: Long, lastSeed: Long): List<DailyGame> {
+        return records
+            .filter { record ->
+                val startedAt = record.startedAt
+                startedAt != null &&
+                        record.seed in firstSeed..lastSeed &&
+                        record.seed.toString() == startedAt.toLocalDate().toString().replace("-", "") &&
+                        record.gameMode == GameMode.PROBLEMS
+            }
+            .sortedWith(compareByDescending<GameRecord> { it.seed }.thenByDescending { it.totalAnswers })
+            .map { DailyGame(seed = it.seed, totalAnswers = it.totalAnswers) }
     }
 
     override suspend fun deleteAll() {
@@ -64,9 +78,7 @@ class FakeGameRecordDao : GameRecordDao {
                 totalAnswers = 0,
                 correctAnswers = 0,
                 activeTime = 0,
-                totalTime = 0,
-                activeScore = 0f,
-                totalScore = 0f,
+                score = 0f,
                 solvedProblems = emptyList()
             )
         }
@@ -112,7 +124,7 @@ class FakeGameRecordDao : GameRecordDao {
             subtractionRangeStart, subtractionRangeEnd,
             multiplicationRangeStart, multiplicationRangeEnd,
             divisionRangeStart, divisionRangeEnd
-        ).any { it.activeScore > 0 }
+        ).any { it.score > 0 }
     }
 
     override suspend fun findBestGameScores(
@@ -134,10 +146,10 @@ class FakeGameRecordDao : GameRecordDao {
             multiplicationRangeStart, multiplicationRangeEnd,
             divisionRangeStart, divisionRangeEnd
         )
-            .filter { it.activeScore > 0 }
-            .sortedWith(compareByDescending<GameRecord> { it.activeScore }.thenByDescending { it.id })
+            .filter { it.score > 0 }
+            .sortedWith(compareByDescending<GameRecord> { it.score }.thenByDescending { it.id })
             .take(10)
-            .map { GameScore(id = it.id, activeScore = it.activeScore) }
+            .map { GameScore(id = it.id, score = it.score) }
     }
 
     private fun findRecordsWithSettings(

@@ -160,10 +160,10 @@ object SettingsLinkUtil {
             if (seed.toLongOrNull() == null) return false
 
             if (bigIntString.length == 35) {
-                val activeScoreRaw = bigIntString.substring(29, 35).toInt()
-                val activeScore = activeScoreRaw / 100f
-                Log.d("SettingsLinkUtil", "activeScoreRaw: $activeScoreRaw, activeScore: $activeScore")
-                if (activeScore !in 0f..9999.99f) return false
+                val scoreRaw = bigIntString.substring(29, 35).toInt()
+                val score = scoreRaw / 100f
+                Log.d("SettingsLinkUtil", "scoreRaw: $scoreRaw, score: $score")
+                if (score !in 0f..9999.99f) return false
             }
 
             return true

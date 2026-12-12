@@ -5,6 +5,7 @@
     <string name="mode_instruction">Mod ve limiti seçin</string>
     <string name="second">sn</string>
     <string name="minute">dk</string>
+    <string name="hour">sa</string>
     <string name="retry_one">1 yeniden deneme</string>
     <string name="retry_other">%s yeniden deneme</string>
     <string name="operator_instruction">İşlemleri ve zorluğu seçin</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Tavsiye​et</string>
     <string name="donate">Bağış Yap</string>
     <string name="reset_app">Uygulamayı Sıfırla</string>
-    <string name="unknown_error">Bilinmeyen bir hata oluştu.</string>
-    <string name="no_browser">Bu bağlantıyı açacak bir uygulama yok.</string>
-    <string name="no_share">Bu içeriği paylaşacak bir uygulama yok.</string>
+    <string name="unknown_error">Bilinmeyen bir hata oluştu</string>
+    <string name="no_browser">Bu bağlantıyı açacak bir uygulama yok</string>
+    <string name="no_share">Bu içeriği paylaşacak bir uygulama yok</string>
     <string name="no_app_store">Bu sayfayı açacak bir uygulama mağazası yok.</string>
-    <string name="keyboard_controls_toast_text">Klavye kontrolleri: menüdeki “Hakkında” bölümüne bak.</string>
+    <string name="keyboard_controls_toast_text">Klavye kontrolleri: menüdeki “Hakkında” bölümüne bak</string>
     <string name="no_mail">E-posta gönderecek bir uygulama yok.</string>
     <string name="game_settings">Oyun Ayarları</string>
     <string name="app_settings">Uygulama Ayarları</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Ben: %1$s | Sen: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Mental Math\'te %1$s puanımı geçmeye çalış.\nOyunumu seed %2$d ile tekrar oyna:\n\n%3$s</string>
     <string name="share_new_game">Hadi bir tur Mental Math oynayalım!\nAyarlarım ve seed\'imle yeni bir oyun için aşağıdaki bağlantıya tıkla:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Günlük Meydan Okuma</string>
+    <string name="daily_done_popup_title">Bugünlük bu kadar</string>
+    <string name="daily_done_popup_description">%1$s tarihli Günlük Meydan Okuma\nPuan: %2$s | Seri: %3$s\n\nYarın yeni bir meydan okumayla görüşmek üzere!</string>
+    <string name="daily_streak_one">1 gün</string>
+    <string name="daily_streak_other">%s gün</string>
+    <string name="share_daily_challenge">%1$s tarihli Günlük Meydan Okuma\nMental Math\'te %2$s puanımı geçebilir misin?\nAynı oyunu %3$d seed\'iyle oyna:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Bugünkü meydan okumada arkadaşınızın puanını geçmeye çalışın!\n\nBu meydan okuma serinize dahil edilir.\nMevcut oyun ilerlemesi kaybolur.</string>
+    <string name="daily_not_available_popup_title">Henüz başlamadı</string>
+    <string name="daily_not_available_popup_description">Bu Günlük Meydan Okuma, bulunduğunuz saat diliminde henüz başlamadı.\nLütfen bağlantıyı yarın tekrar açın.</string>
+    <string name="daily_completed">Bugün tamamlandı</string>
+    <string name="daily_cancelled">Yarıda bırakıldı</string>
+    <string name="daily_toast_next">Sonraki meydan okumaya %1$s kaldı</string>
 </resources>

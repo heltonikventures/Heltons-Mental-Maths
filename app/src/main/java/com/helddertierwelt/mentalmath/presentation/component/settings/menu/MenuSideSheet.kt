@@ -73,13 +73,18 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.BuildConfig
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler
 import com.helddertierwelt.mentalmath.data.notification.NotificationScheduler.calculateAnchorTime
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
+import com.helddertierwelt.mentalmath.domain.game.DailyStatus
 import com.helddertierwelt.mentalmath.domain.game.newSeed
 import com.helddertierwelt.mentalmath.domain.game.randomGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
@@ -101,7 +106,12 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.GameViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.HistoryViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun MenuSideSheet(
@@ -116,6 +126,7 @@ fun MenuSideSheet(
     val historyViewModel: HistoryViewModel = hiltViewModel(viewModelStoreOwner)
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     val sheetWidthPx = with(LocalDensity.current) { dimens.components.menuSheetWidth.toPx() }
     val minOffset = -sheetWidthPx
@@ -130,8 +141,13 @@ fun MenuSideSheet(
     var isInteractionEnabled by remember { mutableStateOf(true) }
     var isFirstRender by remember { mutableStateOf(true) }
     val isRandomGameButtonClicked = settingsViewModel.isRandomGameButtonClicked.collectAsState().value
+    val isDailyChallengeButtonClicked = settingsViewModel.isDailyChallengeButtonClicked.collectAsState().value
+    val dailyStatus = settingsViewModel.dailyStatus.collectAsState().value
     val notificationToastText = stringResource(R.string.notification_toast_text)
     val vibrationToastText = stringResource(R.string.vibration_toast_text)
+    val dailyNextToastText = stringResource(R.string.daily_toast_next)
+    val hourText = stringResource(R.string.hour)
+    val minuteText = stringResource(R.string.minute)
 
     LaunchedEffect(Unit) {
         settingsViewModel.settingsState.collect { settingsState ->
@@ -161,6 +177,18 @@ fun MenuSideSheet(
         }
         isInteractionEnabled = true
         settingsViewModel.setIsRandomGameButtonClicked(false)
+        settingsViewModel.setIsDailyChallengeButtonClicked(false)
+    }
+
+    LaunchedEffect(isSheetOpen) {
+        if (isSheetOpen) {
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    settingsViewModel.refreshDailyStatus()
+                    delay(DailyChallenge.timeUntilNextDay(ZonedDateTime.now()).toMillis().milliseconds)
+                }
+            }
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -249,6 +277,70 @@ fun MenuSideSheet(
                             entry = MenuEntry.LOGO
                         )
 
+                        // Daily Challenge
+                        fun startDailyChallenge(status: DailyStatus) {
+                            resultViewModel.closeAllPopUps()
+                            settingsViewModel.playFeedback(FeedbackType.START)
+                            navController.navigate("game") {
+                                popUpTo(0) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                            gameViewModel.startGame(DailyChallenge.configFor(status.today), settingsViewModel.settingsState.value)
+                        }
+
+                        fun showDailyCountdown(status: DailyStatus) {
+                            settingsViewModel.playFeedback(FeedbackType.TAP)
+                            val timeLeft = DailyChallenge.timeUntilNextDaily(status, ZonedDateTime.now())
+                            val minutesLeft = max(1, ceil(timeLeft.seconds / 60.0).toInt())
+                            val countdown = if (minutesLeft >= 60) {
+                                "${minutesLeft / 60}$hourText ${minutesLeft % 60}$minuteText"
+                            } else {
+                                "$minutesLeft$minuteText"
+                            }
+                            Toast.makeText(context, AppLocale.format(dailyNextToastText, countdown), Toast.LENGTH_SHORT).show()
+                        }
+
+                        DailyChallengeRow(
+                            isPlayable = dailyStatus?.isPlayable ?: true,
+                            isLastCompleted = dailyStatus?.isLastCompleted ?: false,
+                            streak = dailyStatus?.streak ?: 0,
+                            keyboard = keyboard,
+                            isEnabled = !isDailyChallengeButtonClicked && !isRandomGameButtonClicked,
+                            onClick = {
+                                settingsViewModel.setIsDailyChallengeButtonClicked(true)
+                                coroutineScope.launch {
+                                    val currentStatus = settingsViewModel.loadDailyStatus()
+                                    if (currentStatus.isPlayable) {
+                                        startDailyChallenge(currentStatus)
+                                    } else {
+                                        showDailyCountdown(currentStatus)
+                                        settingsViewModel.setIsDailyChallengeButtonClicked(false)
+                                    }
+                                }
+                            }
+                        )
+
+                        // Random Game
+                        fun startRandomGame() {
+                            settingsViewModel.setIsRandomGameButtonClicked(true)
+                            resultViewModel.closeAllPopUps()
+                            settingsViewModel.playFeedback(FeedbackType.START)
+                            navController.navigate("game") {
+                                popUpTo(0) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                            gameViewModel.startGame(randomGameConfig(), settingsViewModel.settingsState.value)
+                        }
+                        ActionRow(
+                            iconResId = R.drawable.casino_24dp,
+                            contentDescription = "Random Game",
+                            text = stringResource(R.string.random_game),
+                            keyboard = keyboard,
+                            entry = MenuEntry.RANDOM_GAME,
+                            isEnabled = !isDailyChallengeButtonClicked && !isRandomGameButtonClicked,
+                            onClick = { startRandomGame() }
+                        )
+
                         // Share Game Link
                         IntentRow(
                             iconResId = R.drawable.swords_24dp,
@@ -275,27 +367,6 @@ fun MenuSideSheet(
                             errorMessage = stringResource(R.string.no_share),
                             keyboard = keyboard,
                             entry = MenuEntry.SHARE_GAME
-                        )
-
-                        // Random Game
-                        fun startRandomGame() {
-                            settingsViewModel.setIsRandomGameButtonClicked(true)
-                            resultViewModel.closeAllPopUps()
-                            settingsViewModel.playFeedback(FeedbackType.START)
-                            navController.navigate("game") {
-                                popUpTo(0) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                            gameViewModel.startGame(randomGameConfig(), settingsViewModel.settingsState.value)
-                        }
-                        ActionRow(
-                            iconResId = R.drawable.casino_24dp,
-                            contentDescription = "Random Game",
-                            text = stringResource(R.string.random_game),
-                            keyboard = keyboard,
-                            entry = MenuEntry.RANDOM_GAME,
-                            isEnabled = !isRandomGameButtonClicked,
-                            onClick = { startRandomGame() }
                         )
 
                         // History

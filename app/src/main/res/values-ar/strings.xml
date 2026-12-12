@@ -5,6 +5,7 @@
     <string name="mode_instruction">حدد الوضع والحد</string>
     <string name="second">ث</string>
     <string name="minute">د</string>
+    <string name="hour">س</string>
     <string name="retry_one">محاولة إضافية واحدة</string>
     <string name="retry_other">المحاولات الإضافية: %s</string>
     <string name="operator_instruction">اختر العمليات ومستوى الصعوبة</string>
@@ -37,11 +38,11 @@
     <string name="recommend">وصِّ بالتطبيق</string>
     <string name="donate">تبرَّع</string>
     <string name="reset_app">إعادة ضبط التطبيق</string>
-    <string name="unknown_error">حدث خطأ غير معروف.</string>
-    <string name="no_browser">لا يوجد تطبيق متاح لفتح هذا الرابط.</string>
-    <string name="no_share">لا يوجد تطبيق متاح لمشاركة هذا المحتوى.</string>
+    <string name="unknown_error">حدث خطأ غير معروف</string>
+    <string name="no_browser">لا يوجد تطبيق متاح لفتح هذا الرابط</string>
+    <string name="no_share">لا يوجد تطبيق متاح لمشاركة هذا المحتوى</string>
     <string name="no_app_store">لا توجد سوق تطبيقات متاحة لفتح هذه الصفحة.</string>
-    <string name="keyboard_controls_toast_text">التحكم بلوحة المفاتيح: انظر «حول التطبيق» في القائمة.</string>
+    <string name="keyboard_controls_toast_text">التحكم بلوحة المفاتيح: انظر «حول التطبيق» في القائمة</string>
     <string name="no_mail">لا يوجد تطبيق متاح لإرسال رسائل البريد الإلكتروني.</string>
     <string name="game_settings">إعدادات اللعبة</string>
     <string name="app_settings">إعدادات التطبيق</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">أنا: %1$s | أنت: %2$s\nالبذرة: %3$d</string>
     <string name="share_challenge">حاول أنْ تتفوّق على نتيجتي البالغة %1$s في تطبيق الحساب الذهني.\nأعد تشغيل لعبتي باستخدام البذرة %2$d:\n\n%3$s</string>
     <string name="share_new_game">هيّا نلعب جولةً من الحساب الذهني!\nانقر على الرابط أدناه لبدء لعبةٍ جديدةٍ بإعداداتي ورقم البذرة:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">التحدي اليومي</string>
+    <string name="daily_done_popup_title">أنجزت تحدي اليوم</string>
+    <string name="daily_done_popup_description">التحدي اليومي بتاريخ %1$s\nالنتيجة: %2$s | الأيام المتتالية: %3$s\n\nنراك غدًا مع تحدٍّ جديد!</string>
+    <string name="daily_streak_one">1</string>
+    <string name="daily_streak_other">%s</string>
+    <string name="share_daily_challenge">التحدي اليومي بتاريخ %1$s\nحاول أن تتفوّق على نتيجتي البالغة %2$s في تطبيق الحساب الذهني.\nالعب جولتي نفسها باستخدام البذرة %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">حاول أن تتفوّق على نتيجة صديقك في تحدي اليوم!\n\nيُحتسب هذا التحدي ضمن أيامك المتتالية.\nسيُفقَد أيّ تقدمٍ أحرزته في اللعبة الحالية.</string>
+    <string name="daily_not_available_popup_title">غير متاح بعد</string>
+    <string name="daily_not_available_popup_description">لم يبدأ هذا التحدي اليومي بعد في منطقتك الزمنية.\nيرجى فتح الرابط مجددًا غدًا.</string>
+    <string name="daily_completed">أُنجز اليوم</string>
+    <string name="daily_cancelled">لم يكتمل</string>
+    <string name="daily_toast_next">التحدي التالي بعد %1$s</string>
 </resources>

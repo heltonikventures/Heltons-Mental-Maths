@@ -26,6 +26,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
 import kotlinx.parcelize.Parceler
 import kotlinx.parcelize.Parcelize
 import kotlinx.parcelize.TypeParceler
+import java.time.OffsetDateTime
 
 // IntRange is not Parcelable, so it is written as its first and last value
 object IntRangeParceler : Parceler<IntRange> {
@@ -41,8 +42,20 @@ object IntRangeParceler : Parceler<IntRange> {
     }
 }
 
+object OffsetDateTimeParceler : Parceler<OffsetDateTime?> {
+    override fun create(parcel: Parcel): OffsetDateTime? {
+        val value = parcel.readString()
+        return if (value == null) null else OffsetDateTime.parse(value)
+    }
+
+    override fun OffsetDateTime?.write(parcel: Parcel, flags: Int) {
+        parcel.writeString(this?.toString())
+    }
+}
+
 @Parcelize
 @TypeParceler<IntRange, IntRangeParceler>()
+@TypeParceler<OffsetDateTime?, OffsetDateTimeParceler>()
 data class GameState(
 
     val gameRecordId: Int = 0,
@@ -69,7 +82,6 @@ data class GameState(
     val isGameStarted: Boolean = false,
     val isTimerRunning: Boolean = false,
     val activeTime: Long = 0,
-    val totalTime: Long = 0,
     val startTimeStamp: Long = 0,
     val pausedAt: Long = Long.MAX_VALUE,
     val totalPauseDuration: Long = 0L,
@@ -80,6 +92,7 @@ data class GameState(
     val memoryPhaseStartActiveTime: Long = 0L,
     val memoryTimeLeft: Long = 0L,
     val seed: Long = 0L,
+    val startedAt: OffsetDateTime? = null,
     val isLinkGame: Boolean = false,
     val inputDirectionMode: InputDirectionMode = InputDirectionMode.LEFT_TO_RIGHT,
     val formMode: FormMode = FormMode.HORIZONTAL

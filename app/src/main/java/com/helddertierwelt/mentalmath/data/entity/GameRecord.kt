@@ -25,6 +25,7 @@ import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import java.time.OffsetDateTime
 
 @Entity(
     tableName = "game_records",
@@ -42,7 +43,8 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
                 "divisionRangeStart",
                 "divisionRangeEnd"
             ]
-        )
+        ),
+        Index(value = ["seed", "startedAt", "totalAnswers", "gameMode"])
     ]
 )
 data class GameRecord(
@@ -69,12 +71,12 @@ data class GameRecord(
     val correctAnswers: Int = 0,
 
     val activeTime: Long = 0L,
-    val totalTime: Long = 0L,
 
-    val activeScore: Float = 0f,
-    val totalScore: Float = 0f,
+    val score: Float = 0f,
 
     val seed: Long = 0L,
+
+    val startedAt: OffsetDateTime? = null,
 
     val solvedProblems: List<SolvedProblem> = emptyList()
 )

@@ -5,6 +5,7 @@
     <string name="mode_instruction">Выберите режим и лимит</string>
     <string name="second">с</string>
     <string name="minute">мин</string>
+    <string name="hour">ч</string>
     <string name="retry_one">1 повторная попытка</string>
     <string name="retry_other">Повторные попытки: %s</string>
     <string name="operator_instruction">Выберите операции и сложность</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Рекомендовать</string>
     <string name="donate">Пожертвовать</string>
     <string name="reset_app">Сбросить</string>
-    <string name="unknown_error">Произошла неизвестная ошибка.</string>
-    <string name="no_browser">Нет приложения для открытия этой ссылки.</string>
-    <string name="no_share">Нет приложения, чтобы поделиться этим контентом.</string>
+    <string name="unknown_error">Произошла неизвестная ошибка</string>
+    <string name="no_browser">Нет приложения для открытия этой ссылки</string>
+    <string name="no_share">Нет приложения, чтобы поделиться этим контентом</string>
     <string name="no_app_store">Нет доступного магазина приложений для открытия этой страницы.</string>
-    <string name="keyboard_controls_toast_text">Управление с клавиатуры: см. «О приложении» в меню.</string>
+    <string name="keyboard_controls_toast_text">Управление с клавиатуры: см. «О приложении» в меню</string>
     <string name="no_mail">Нет приложения для отправки писем.</string>
     <string name="game_settings">Настройки игры</string>
     <string name="app_settings">Настройки приложения</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Я: %1$s | Ты: %2$s\nСид: %3$d</string>
     <string name="share_challenge">Сможешь побить мой результат %1$s в Mental Math?\nСыграй мой раунд с сидом %2$d:\n\n%3$s</string>
     <string name="share_new_game">Сыграй раунд Mental Math со мной!\nОткрой ссылку, чтобы начать новую игру с моими настройками и следующим сидом:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Испытание дня</string>
+    <string name="daily_done_popup_title">На сегодня всё</string>
+    <string name="daily_done_popup_description">Испытание дня за %1$s\nСчёт: %2$s | Дней подряд: %3$s\n\nЗавтра будет новое испытание!</string>
+    <string name="daily_streak_one">1</string>
+    <string name="daily_streak_other">%s</string>
+    <string name="share_daily_challenge">Испытание дня за %1$s\nСможешь побить мой результат %2$s в Mental Math?\nСыграй мой раунд с сидом %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Попробуйте побить результат своего друга в сегодняшнем испытании!\n\nОно засчитывается в вашу серию.\nТекущая игра будет при этом завершена.</string>
+    <string name="daily_not_available_popup_title">Пока недоступно</string>
+    <string name="daily_not_available_popup_description">В вашем часовом поясе это испытание ещё не началось.\nОткройте ссылку ещё раз завтра.</string>
+    <string name="daily_completed">Сегодня пройдено</string>
+    <string name="daily_cancelled">Прервано</string>
+    <string name="daily_toast_next">Следующее испытание через %1$s</string>
 </resources>

@@ -24,16 +24,18 @@ import androidx.room.TypeConverters
 import com.helddertierwelt.mentalmath.data.dao.GameRecordDao
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.converter.GameModeConverter
+import com.helddertierwelt.mentalmath.data.converter.OffsetDateTimeConverter
 import com.helddertierwelt.mentalmath.data.converter.SolvedProblemConverter
 
 @Database(
     entities = [GameRecord::class],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 @TypeConverters(
     SolvedProblemConverter::class,
-    GameModeConverter::class
+    GameModeConverter::class,
+    OffsetDateTimeConverter::class
 )
 abstract class GameRecordDatabase : RoomDatabase() {
     abstract fun gameRecordDao(): GameRecordDao

@@ -27,6 +27,9 @@ Deine 10 besten Scores werden für jede Kombination von Einstellungen separat an
 Spielverlauf
 Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. Die Liste lässt sich nach Zeit oder Einstellungen sortieren und nach Modus und Operationen filtern. Tippe auf ein Spiel, um die Ergebnisse noch einmal im Detail anzusehen.
 
+Tägliche Challenge & Zufälliges Spiel
+Jeden Tag gibt es eine neue Challenge mit denselben 20 Aufgaben für alle. Spiele sie täglich, um deine Serie am Laufen zu halten. Oder starte ein zufälliges Spiel mit zufälligen Einstellungen für mehr Abwechslung.
+
 Übungs-Erinnerungen
 Erhalte regelmäßige Erinnerungen für dein Kopfrechentraining. Die Benachrichtigungen werden am frühen Abend (nach 18 Uhr) gesendet und können täglich, alle drei Tage oder wöchentlich geplant werden.
 

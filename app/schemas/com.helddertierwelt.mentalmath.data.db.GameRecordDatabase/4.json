@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "1fa0f73ce0b24176de718fc7a81fa211",
+    "entities": [
+      {
+        "tableName": "game_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `gameMode` TEXT NOT NULL, `modeLimit` INTEGER NOT NULL, `additionRangeStart` INTEGER NOT NULL, `additionRangeEnd` INTEGER NOT NULL, `subtractionRangeStart` INTEGER NOT NULL, `subtractionRangeEnd` INTEGER NOT NULL, `multiplicationRangeStart` INTEGER NOT NULL, `multiplicationRangeEnd` INTEGER NOT NULL, `divisionRangeStart` INTEGER NOT NULL, `divisionRangeEnd` INTEGER NOT NULL, `totalAnswers` INTEGER NOT NULL, `correctAnswers` INTEGER NOT NULL, `activeTime` INTEGER NOT NULL, `score` REAL NOT NULL, `seed` INTEGER NOT NULL, `startedAt` TEXT, `solvedProblems` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gameMode",
+            "columnName": "gameMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modeLimit",
+            "columnName": "modeLimit",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "additionRangeStart",
+            "columnName": "additionRangeStart",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "additionRangeEnd",
+            "columnName": "additionRangeEnd",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subtractionRangeStart",
+            "columnName": "subtractionRangeStart",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subtractionRangeEnd",
+            "columnName": "subtractionRangeEnd",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "multiplicationRangeStart",
+            "columnName": "multiplicationRangeStart",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "multiplicationRangeEnd",
+            "columnName": "multiplicationRangeEnd",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "divisionRangeStart",
+            "columnName": "divisionRangeStart",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "divisionRangeEnd",
+            "columnName": "divisionRangeEnd",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalAnswers",
+            "columnName": "totalAnswers",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "correctAnswers",
+            "columnName": "correctAnswers",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeTime",
+            "columnName": "activeTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "score",
+            "columnName": "score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seed",
+            "columnName": "seed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "startedAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "solvedProblems",
+            "columnName": "solvedProblems",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_game_records_gameMode_modeLimit_additionRangeStart_additionRangeEnd_subtractionRangeStart_subtractionRangeEnd_multiplicationRangeStart_multiplicationRangeEnd_divisionRangeStart_divisionRangeEnd",
+            "unique": false,
+            "columnNames": [
+              "gameMode",
+              "modeLimit",
+              "additionRangeStart",
+              "additionRangeEnd",
+              "subtractionRangeStart",
+              "subtractionRangeEnd",
+              "multiplicationRangeStart",
+              "multiplicationRangeEnd",
+              "divisionRangeStart",
+              "divisionRangeEnd"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_game_records_gameMode_modeLimit_additionRangeStart_additionRangeEnd_subtractionRangeStart_subtractionRangeEnd_multiplicationRangeStart_multiplicationRangeEnd_divisionRangeStart_divisionRangeEnd` ON `${TABLE_NAME}` (`gameMode`, `modeLimit`, `additionRangeStart`, `additionRangeEnd`, `subtractionRangeStart`, `subtractionRangeEnd`, `multiplicationRangeStart`, `multiplicationRangeEnd`, `divisionRangeStart`, `divisionRangeEnd`)"
+          },
+          {
+            "name": "index_game_records_seed_startedAt_totalAnswers_gameMode",
+            "unique": false,
+            "columnNames": [
+              "seed",
+              "startedAt",
+              "totalAnswers",
+              "gameMode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_game_records_seed_startedAt_totalAnswers_gameMode` ON `${TABLE_NAME}` (`seed`, `startedAt`, `totalAnswers`, `gameMode`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1fa0f73ce0b24176de718fc7a81fa211')"
+    ]
+  }
+}

@@ -24,6 +24,7 @@ import com.helddertierwelt.mentalmath.data.dao.GameRecordDao
 import com.helddertierwelt.mentalmath.data.db.GameRecordDatabase
 import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_1_2
 import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_2_3
+import com.helddertierwelt.mentalmath.data.module.GameRecordMigrations.MIGRATION_3_4
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import dagger.Module
 import dagger.Provides
@@ -47,7 +48,8 @@ object GameRecordDatabaseModule {
             "game_record.db"
         ).addMigrations(
             MIGRATION_1_2,
-            MIGRATION_2_3
+            MIGRATION_2_3,
+            MIGRATION_3_4
         ).build()
     }
 

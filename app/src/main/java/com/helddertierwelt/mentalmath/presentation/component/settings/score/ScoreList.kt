@@ -90,7 +90,7 @@ fun ScoreList(
                     fontWeight = Bold
                 )
                 Text(
-                    text = formatScore(gameScore.activeScore),
+                    text = formatScore(gameScore.score),
                     color = color,
                     fontSize = dimens.fonts.sideSheetEntry,
                     textAlign = TextAlign.End,

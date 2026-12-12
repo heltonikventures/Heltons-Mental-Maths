@@ -5,6 +5,7 @@
     <string name="mode_instruction">Mode de jeu et limite</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="hour">h</string>
     <string name="retry_one">1 nouvel essai</string>
     <string name="retry_other">Nouveaux essais : %s</string>
     <string name="operator_instruction">Operations et difficulté</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Recommander</string>
     <string name="donate">Don</string>
     <string name="reset_app">Réinitialiser</string>
-    <string name="unknown_error">Une erreur inconnue s\'est produite.</string>
-    <string name="no_browser">Aucune application disponible pour ouvrir ce lien.</string>
-    <string name="no_share">Aucune application disponible pour partager ce contenu.</string>
+    <string name="unknown_error">Une erreur inconnue s\'est produite</string>
+    <string name="no_browser">Aucune application disponible pour ouvrir ce lien</string>
+    <string name="no_share">Aucune application disponible pour partager ce contenu</string>
     <string name="no_app_store">Aucune boutique d’applications disponible pour ouvrir cette page.</string>
-    <string name="keyboard_controls_toast_text">Commandes clavier : voir « À propos » dans le menu.</string>
+    <string name="keyboard_controls_toast_text">Commandes clavier : voir « À propos » dans le menu</string>
     <string name="no_mail">Aucune application disponible pour envoyer des e-mails.</string>
     <string name="game_settings">Paramètres du jeu</string>
     <string name="app_settings">Paramètres de l’application</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Moi : %1$s | Toi : %2$s\nSeed : %3$d</string>
     <string name="share_challenge">%1$s points sur Mental Math, essaye de me battre !\nRejoue ma partie avec le seed %2$d:\n\n%3$s</string>
     <string name="share_new_game">Une partie sur Mental Math ?\nSuit le lien pour démarrer une partie avec ma configuration et mon seed :\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Défi quotidien</string>
+    <string name="daily_done_popup_title">Terminé pour aujourd’hui</string>
+    <string name="daily_done_popup_description">Défi quotidien du %1$s\nScore : %2$s | Série : %3$s\n\nReviens demain pour un nouveau défi !</string>
+    <string name="daily_streak_one">1 jour</string>
+    <string name="daily_streak_other">%s jours</string>
+    <string name="share_daily_challenge">Défi quotidien du %1$s\n%2$s points sur Mental Math, essaye de me battre !\nRejoue ma partie avec le seed %3$d :\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Essaye de battre le score de ton ami au défi d’aujourd’hui !\n\nCette partie compte pour ta série.\nSi une partie est en cours, sa progression sera perdue.</string>
+    <string name="daily_not_available_popup_title">Pas encore disponible</string>
+    <string name="daily_not_available_popup_description">Ce défi quotidien n’a pas encore commencé dans ton fuseau horaire.\nRouvre le lien demain.</string>
+    <string name="daily_completed">Défi terminé</string>
+    <string name="daily_cancelled">Interrompu</string>
+    <string name="daily_toast_next">Prochain défi dans %1$s</string>
 </resources>

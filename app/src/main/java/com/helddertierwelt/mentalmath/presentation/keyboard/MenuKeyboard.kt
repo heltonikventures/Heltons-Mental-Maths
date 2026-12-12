@@ -26,7 +26,7 @@ import com.helddertierwelt.mentalmath.domain.settings.SettingsGroup
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 
 enum class MenuEntry {
-    LOGO, SHARE_GAME, RANDOM_GAME, HISTORY,
+    LOGO, DAILY_CHALLENGE, RANDOM_GAME, SHARE_GAME, HISTORY,
     GAME_SETTINGS, FORM, INPUT_DIRECTION, INPUT_MODE,
     APP_SETTINGS, THEME, SOUND, VIBRATION, NOTIFICATION, LANGUAGE,
     SUPPORT, FEEDBACK, RECOMMEND, DONATE,
@@ -98,8 +98,9 @@ fun onMenuKey(key: NavigationKey, keyboard: SettingsKeyboard, settingsViewModel:
 private fun visibleMenuEntries(expandedGroup: SettingsGroup?): List<MenuEntry> {
     val entries = mutableListOf(
         MenuEntry.LOGO,
-        MenuEntry.SHARE_GAME,
+        MenuEntry.DAILY_CHALLENGE,
         MenuEntry.RANDOM_GAME,
+        MenuEntry.SHARE_GAME,
         MenuEntry.HISTORY,
         MenuEntry.GAME_SETTINGS
     )

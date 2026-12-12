@@ -325,16 +325,89 @@ object GameRecordMigrations {
         }
     }
 
-    /*
-     * TODO for the next migration (MIGRATION_3_4):
-     * Resetting the app in version 29 wrote the old JSON "[]" into solvedProblems
-     * instead of the new format "1|". Run this as the first step of the migration:
-     *
-     *   UPDATE game_records SET solvedProblems = '1|' WHERE solvedProblems = '[]'
-     *
-     * Otherwise any migration that parses solvedProblems itself will fail on these rows.
-     * Afterwards the "[]" check in SolvedProblemConverter.toSolvedProblemList can be removed.
-     */
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE game_records_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    gameMode TEXT NOT NULL,
+                    modeLimit INTEGER NOT NULL,
+                    additionRangeStart INTEGER NOT NULL,
+                    additionRangeEnd INTEGER NOT NULL,
+                    subtractionRangeStart INTEGER NOT NULL,
+                    subtractionRangeEnd INTEGER NOT NULL,
+                    multiplicationRangeStart INTEGER NOT NULL,
+                    multiplicationRangeEnd INTEGER NOT NULL,
+                    divisionRangeStart INTEGER NOT NULL,
+                    divisionRangeEnd INTEGER NOT NULL,
+                    totalAnswers INTEGER NOT NULL,
+                    correctAnswers INTEGER NOT NULL,
+                    activeTime INTEGER NOT NULL,
+                    score REAL NOT NULL,
+                    seed INTEGER NOT NULL,
+                    startedAt TEXT,
+                    solvedProblems TEXT NOT NULL
+                )
+                """.trimIndent()
+            )
+
+            db.execSQL(
+                """
+                INSERT INTO game_records_new (
+                    id, gameMode, modeLimit,
+                    additionRangeStart, additionRangeEnd,
+                    subtractionRangeStart, subtractionRangeEnd,
+                    multiplicationRangeStart, multiplicationRangeEnd,
+                    divisionRangeStart, divisionRangeEnd,
+                    totalAnswers, correctAnswers,
+                    activeTime, score,
+                    seed,
+                    solvedProblems
+                )
+                SELECT
+                    id, gameMode, modeLimit,
+                    additionRangeStart, additionRangeEnd,
+                    subtractionRangeStart, subtractionRangeEnd,
+                    multiplicationRangeStart, multiplicationRangeEnd,
+                    divisionRangeStart, divisionRangeEnd,
+                    totalAnswers, correctAnswers,
+                    activeTime, activeScore,
+                    seed,
+                    CASE WHEN solvedProblems = '[]' THEN '1|' ELSE solvedProblems END
+                FROM game_records
+                """.trimIndent()
+            )
+
+            db.execSQL("DROP TABLE game_records")
+            db.execSQL("ALTER TABLE game_records_new RENAME TO game_records")
+
+            db.execSQL(
+                """
+                CREATE INDEX index_game_records_gameMode_modeLimit_additionRangeStart_additionRangeEnd_subtractionRangeStart_subtractionRangeEnd_multiplicationRangeStart_multiplicationRangeEnd_divisionRangeStart_divisionRangeEnd
+                ON game_records (
+                    gameMode,
+                    modeLimit,
+                    additionRangeStart,
+                    additionRangeEnd,
+                    subtractionRangeStart,
+                    subtractionRangeEnd,
+                    multiplicationRangeStart,
+                    multiplicationRangeEnd,
+                    divisionRangeStart,
+                    divisionRangeEnd
+                )
+                """.trimIndent()
+            )
+
+            db.execSQL(
+                """
+                CREATE INDEX index_game_records_seed_startedAt_totalAnswers_gameMode
+                ON game_records (seed, startedAt, totalAnswers, gameMode)
+                """.trimIndent()
+            )
+        }
+    }
 
     private data class LegacyGameRecord(
         val id: Int,

@@ -36,10 +36,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.isValidQueryParameter
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.AlreadyPlayedPopUp
+import com.helddertierwelt.mentalmath.presentation.component.popup.DailyNotAvailablePopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.DeepLinkPopUp
 import com.helddertierwelt.mentalmath.presentation.screen.Navigation
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -49,6 +51,7 @@ import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
 import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -109,6 +112,7 @@ class MainActivity : ComponentActivity() {
                         val linkGame = popUp.linkGame
                         DeepLinkPopUp(
                             linkScore = linkGame.challengerScore,
+                            isDailyChallenge = popUp.isDailyChallenge,
                             onDismissRequest = { mainActivityViewModel.closePopUp() },
                             onConfirm = {
                                 resultViewModel.closeAllPopUps()
@@ -143,6 +147,17 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    // Daily challenge not available yet pop up
+                    MainActivityViewModel.PopUp.DailyNotAvailable -> {
+                        DailyNotAvailablePopUp(
+                            onDismissRequest = { mainActivityViewModel.closePopUp() },
+                            onConfirm = {
+                                mainActivityViewModel.playFeedback(FeedbackType.TAP)
+                                mainActivityViewModel.closePopUp()
+                            }
+                        )
+                    }
+
                     null -> {}
                 }
             }
@@ -161,12 +176,19 @@ class MainActivity : ComponentActivity() {
         val encodedSettingsString = data?.getQueryParameter("s")
         if (encodedSettingsString != null && isValidQueryParameter(encodedSettingsString)) {
             val linkGame = deserialize(encodedSettingsString)
+            val dailyDate = DailyChallenge.dailyDateOf(linkGame.config)
+            val today = LocalDate.now()
+            val isDailyFromFuture = dailyDate != null && dailyDate > today
+            val isTodaysDaily = dailyDate == today
+            val wasAlreadyPlayed = settingsViewModel.wasAlreadyPlayed(linkGame.config) ||
+                    (isTodaysDaily && !settingsViewModel.loadDailyStatus().isPlayable)
 
-            if (settingsViewModel.wasAlreadyPlayed(linkGame.config)) {
-                mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.AlreadyPlayed)
-            } else {
-                mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DeepLink(linkGame))
+            val popUp = when {
+                isDailyFromFuture -> MainActivityViewModel.PopUp.DailyNotAvailable
+                wasAlreadyPlayed -> MainActivityViewModel.PopUp.AlreadyPlayed
+                else -> MainActivityViewModel.PopUp.DeepLink(linkGame, isDailyChallenge = isTodaysDaily)
             }
+            mainActivityViewModel.showPopUp(popUp)
 
         } else {
             Log.d("DeepLink", "SettingsString is invalid or missing.")

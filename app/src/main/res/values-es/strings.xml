@@ -15,4 +15,17 @@
     <string name="donation_popup_description">Mental Math es gratis, sin anuncios, de código abierto y no recopila ningún dato.\n\nSi te gusta la app, puedes apoyar el proyecto con una donación.</string>
     <string name="not_now">Ahora no</string>
     <string name="donation_hint">Gratis y sin anuncios.</string>
+
+    <string name="daily_challenge">Desafío diario</string>
+    <string name="daily_done_popup_title">Listo por hoy</string>
+    <string name="daily_done_popup_description">Desafío diario del %1$s\nPuntuación: %2$s | Racha: %3$s\n\n¡Mañana te espera un nuevo desafío!</string>
+    <string name="daily_streak_one">1 día</string>
+    <string name="daily_streak_other">%s días</string>
+    <string name="share_daily_challenge">Desafío diario del %1$s\n¿Puedes superar mi puntuación de %2$s en Mental Math?\nJuega la misma partida con la semilla %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">¡Intenta superar la puntuación de tu amigo en el desafío de hoy!\n\nCuenta para tu racha.\nSi tienes una partida en curso, perderás el progreso.</string>
+    <string name="daily_not_available_popup_title">Aún no disponible</string>
+    <string name="daily_not_available_popup_description">Este desafío diario todavía no ha empezado en tu zona horaria.\nVuelve a abrir el enlace mañana.</string>
+    <string name="daily_completed">Listo por hoy</string>
+    <string name="daily_cancelled">Interrumpido</string>
+    <string name="daily_toast_next">Próximo desafío en %1$s</string>
 </resources>

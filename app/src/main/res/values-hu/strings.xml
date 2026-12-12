@@ -5,6 +5,7 @@
     <string name="mode_instruction">Válassz játékmódot és korlátot</string>
     <string name="second">mp</string>
     <string name="minute">p</string>
+    <string name="hour">ó</string>
     <string name="retry_one">1 újabb próbálkozás</string>
     <string name="retry_other">%s újabb próbálkozás</string>
     <string name="operator_instruction">Válassz műveleteket és nehézségi szintet</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Aján\u200Blás</string>
     <string name="donate">Adomány\u200Bozás</string>
     <string name="reset_app">Alkalmazás visszaállítása</string>
-    <string name="unknown_error">Ismeretlen hiba történt.</string>
-    <string name="no_browser">Nincs elérhető alkalmazás a hivatkozás megnyitásához.</string>
-    <string name="no_share">Nincs elérhető alkalmazás a tartalom megosztásához.</string>
+    <string name="unknown_error">Ismeretlen hiba történt</string>
+    <string name="no_browser">Nincs elérhető alkalmazás a hivatkozás megnyitásához</string>
+    <string name="no_share">Nincs elérhető alkalmazás a tartalom megosztásához</string>
     <string name="no_app_store">Nincs elérhető alkalmazásbolt az oldal megnyitásához.</string>
-    <string name="keyboard_controls_toast_text">Billentyűzetes vezérlés: lásd a „Rólunk” pontot a menüben.</string>
+    <string name="keyboard_controls_toast_text">Billentyűzetes vezérlés: lásd a „Rólunk” pontot a menüben</string>
     <string name="no_mail">Nincs elérhető alkalmazás e-mailek küldéséhez.</string>
     <string name="game_settings">Játékbeállítások</string>
     <string name="app_settings">Alkalmazásbeállítások</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Én: %1$s | Te: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Próbáld meg felülmúlni a(z) %1$s pontos eredményemet a Mental Math játékban.\nJátszd újra ugyanazt a játékot a(z) %2$d seed használatával:\n\n%3$s</string>
     <string name="share_new_game">Játsszunk egyet a Mental Math játékban!\nKattints az alábbi hivatkozásra egy új játék indításához az én beállításaimmal és ugyanazzal a seeddel:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Napi kihívás</string>
+    <string name="daily_done_popup_title">Mára megvan</string>
+    <string name="daily_done_popup_description">Napi kihívás: %1$s\nPontszám: %2$s | Sorozat: %3$s\n\nHolnap új kihívással várunk!</string>
+    <string name="daily_streak_one">1 nap</string>
+    <string name="daily_streak_other">%s nap</string>
+    <string name="share_daily_challenge">Napi kihívás: %1$s\nFelül tudod múlni a Mental Mathben elért %2$s pontos eredményemet?\nJátszd le ugyanezt a játékot ezzel a seeddel: %3$d\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Próbáld megdönteni a barátod pontszámát a mai kihívásban!\n\nEz beleszámít a sorozatodba.\nA jelenlegi játékállás elvész.</string>
+    <string name="daily_not_available_popup_title">Még nem elérhető</string>
+    <string name="daily_not_available_popup_description">Ez a napi kihívás a te időzónádban még nem kezdődött el.\nNyisd meg újra a hivatkozást holnap.</string>
+    <string name="daily_completed">Mára megvan</string>
+    <string name="daily_cancelled">Megszakítva</string>
+    <string name="daily_toast_next">Következő kihívás %1$s múlva</string>
 </resources>

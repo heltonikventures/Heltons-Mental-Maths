@@ -30,6 +30,8 @@ import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.data.repository.SettingsRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackController
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
+import com.helddertierwelt.mentalmath.domain.game.DailyStatus
 import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsGroup
@@ -49,6 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
@@ -90,6 +93,12 @@ class SettingsViewModel @Inject constructor(
 
     private val _isRandomGameButtonClicked = MutableStateFlow(false)
     val isRandomGameButtonClicked = _isRandomGameButtonClicked.asStateFlow()
+
+    private val _isDailyChallengeButtonClicked = MutableStateFlow(false)
+    val isDailyChallengeButtonClicked = _isDailyChallengeButtonClicked.asStateFlow()
+
+    private val _dailyStatus = MutableStateFlow<DailyStatus?>(null)
+    val dailyStatus = _dailyStatus.asStateFlow()
 
     private val _isScoreClicked = MutableStateFlow(false)
     val isScoreClicked = _isScoreClicked.asStateFlow()
@@ -265,6 +274,22 @@ class SettingsViewModel @Inject constructor(
         _isRandomGameButtonClicked.value = value
     }
 
+    fun setIsDailyChallengeButtonClicked(value: Boolean) {
+        _isDailyChallengeButtonClicked.value = value
+    }
+
+    fun refreshDailyStatus() {
+        viewModelScope.launch(Dispatchers.IO) {
+            loadDailyStatus()
+        }
+    }
+
+    suspend fun loadDailyStatus(): DailyStatus {
+        val status = DailyChallenge.status(gameRecordRepository.findPlayedDailies(), LocalDate.now())
+        _dailyStatus.value = status
+        return status
+    }
+
     fun setIsScoreClicked(value: Boolean) {
         _isScoreClicked.value = value
     }
@@ -329,6 +354,8 @@ class SettingsViewModel @Inject constructor(
         _isScoreClicked.value = false
         _isStartButtonClicked.value = false
         _isRandomGameButtonClicked.value = false
+        _isDailyChallengeButtonClicked.value = false
+        _dailyStatus.value = null
         _isSliderActive.value = false
         saveState()
     }

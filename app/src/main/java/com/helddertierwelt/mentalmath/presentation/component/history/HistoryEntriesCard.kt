@@ -100,9 +100,9 @@ fun HistoryEntriesCard(
                         formatRange(game.rangeOf(Operation.DIVISION))
                     )
                     val scoreString = if (game.gameMode == GameMode.TRAINING) {
-                        formatPercentage(game.activeScore)
+                        formatPercentage(game.score)
                     } else {
-                        formatScore(game.activeScore)
+                        formatScore(game.score)
                     }
                     val allStrings = listOf(limit) + rangeStrings + scoreString
 

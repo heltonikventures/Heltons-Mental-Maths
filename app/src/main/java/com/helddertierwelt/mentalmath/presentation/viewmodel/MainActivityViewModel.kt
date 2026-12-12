@@ -32,8 +32,9 @@ class MainActivityViewModel @Inject constructor(
     private val feedbackPlayer: FeedbackPlayer,
     ) : ViewModel() {
     sealed interface PopUp {
-        data class DeepLink(val linkGame: LinkGame) : PopUp
+        data class DeepLink(val linkGame: LinkGame, val isDailyChallenge: Boolean) : PopUp
         data object AlreadyPlayed : PopUp
+        data object DailyNotAvailable : PopUp
     }
 
     private val _popUp = MutableStateFlow<PopUp?>(null)

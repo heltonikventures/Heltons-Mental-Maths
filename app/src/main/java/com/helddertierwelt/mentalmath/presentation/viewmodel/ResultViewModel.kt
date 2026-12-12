@@ -26,6 +26,7 @@ import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackPlayer
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -50,6 +52,7 @@ class ResultViewModel @Inject constructor(
         data object SurvivalCompleted : PopUp
         data object MemoryCompleted : PopUp
         data object TrainingCompleted : PopUp
+        data object DailyChallengeDone : PopUp
         data object LinkGameResult : PopUp
     }
 
@@ -67,6 +70,9 @@ class ResultViewModel @Inject constructor(
 
     private val _bestGameScores = MutableStateFlow<List<GameScore>>(emptyList())
     val bestGameScores = _bestGameScores.asStateFlow()
+
+    private val _dailyStreak = MutableStateFlow(0)
+    val dailyStreak = _dailyStreak.asStateFlow()
 
     val loadedGameRecord: StateFlow<GameRecord> = gameRecordRepository.loadedGameRecord
     val lastGameRecord: StateFlow<GameRecord> = gameRecordRepository.lastGameRecord
@@ -117,6 +123,11 @@ class ResultViewModel @Inject constructor(
         setNavigatedFromHistory(false)
         setScoreFromLink(linkGame.challengerScore)
         setSeedFromLink(linkGame.config.seed)
+    }
+
+    suspend fun loadDailyStreak() {
+        val playedDailies = gameRecordRepository.findPlayedDailies()
+        _dailyStreak.value = DailyChallenge.status(playedDailies, LocalDate.now()).streak
     }
 
     fun loadBestGameScores() {

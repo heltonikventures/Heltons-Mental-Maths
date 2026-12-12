@@ -231,13 +231,13 @@ fun SummaryCard(
             val top10 = resultViewModel.bestGameScores.collectAsState().value
             val rank = top10.indexOfFirst { it.id == statisticsGameRecord.id }
             val top10Rank = if (rank >= 0 && !isTraining) rank + 1 else null
-            val activeScore = if (isTraining) {
-                formatPercentage(statisticsGameRecord.activeScore)
+            val scoreText = if (isTraining) {
+                formatPercentage(statisticsGameRecord.score)
             } else {
-                formatScore(statisticsGameRecord.activeScore)
+                formatScore(statisticsGameRecord.score)
             }
             ScoreRow(
-                score = activeScore,
+                score = scoreText,
                 rank = top10Rank,
                 iconColor = yellow,
                 tooltipText = stringResource(R.string.score)

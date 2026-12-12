@@ -24,6 +24,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.helddertierwelt.mentalmath.data.dao.GameRecordDao
 import com.helddertierwelt.mentalmath.data.db.GameRecordDatabase
+import com.helddertierwelt.mentalmath.data.entity.DailyGame
 import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.domain.game.Operation
@@ -39,6 +40,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 
 @RunWith(AndroidJUnit4::class)
 class GameRecordDaoTest {
@@ -56,9 +59,7 @@ class GameRecordDaoTest {
         totalAnswers = 20,
         correctAnswers = 18,
         activeTime = 60_000,
-        totalTime = 65_000,
-        activeScore = 10f,
-        totalScore = 9f,
+        score = 10f,
         seed = 42,
         solvedProblems = listOf(
             SolvedProblem(3, Operation.ADDITION, 2, userInput = "5", status = ProblemStatus.CORRECT),
@@ -95,7 +96,7 @@ class GameRecordDaoTest {
     @Test
     fun historyContainsOnlyScoredGamesNewestFirst() = runBlocking {
         val firstId = dao.insert(game).toInt()
-        dao.insert(game.copy(activeScore = 0f))
+        dao.insert(game.copy(score = 0f))
         val thirdId = dao.insert(game).toInt()
 
         assertEquals(listOf(thirdId, firstId), dao.findAll().map { it.id })
@@ -104,8 +105,8 @@ class GameRecordDaoTest {
     @Test
     fun historyContainsTrainingsOnlyWithScore() = runBlocking {
         val training = game.copy(gameMode = GameMode.TRAINING, totalAnswers = 5)
-        dao.insert(training.copy(activeScore = 0f))
-        val scoredId = dao.insert(training.copy(activeScore = 60f)).toInt()
+        dao.insert(training.copy(score = 0f))
+        val scoredId = dao.insert(training.copy(score = 60f)).toInt()
 
         assertEquals(listOf(scoredId), dao.findAll().map { it.id })
     }
@@ -113,8 +114,8 @@ class GameRecordDaoTest {
     @Test
     fun completedGamesIncludeGamesWithoutScore() = runBlocking {
         dao.insert(game)
-        dao.insert(game.copy(activeScore = 0f))
-        dao.insert(game.copy(totalAnswers = 0, activeScore = 0f))
+        dao.insert(game.copy(score = 0f))
+        dao.insert(game.copy(totalAnswers = 0, score = 0f))
 
         assertEquals(2, dao.countCompletedGames())
     }
@@ -140,7 +141,7 @@ class GameRecordDaoTest {
 
     @Test
     fun gamesWithoutScoreDoNotCountAsScored() = runBlocking {
-        dao.insert(game.copy(activeScore = 0f))
+        dao.insert(game.copy(score = 0f))
         dao.insert(gameWithOtherSettings)
 
         assertFalse(hasGamesWithScore(game))
@@ -156,9 +157,9 @@ class GameRecordDaoTest {
 
     @Test
     fun bestScoresAreSortedHighestFirst() = runBlocking {
-        val lowId = dao.insert(game.copy(activeScore = 5f)).toInt()
-        val highId = dao.insert(game.copy(activeScore = 20f)).toInt()
-        val middleId = dao.insert(game.copy(activeScore = 10f)).toInt()
+        val lowId = dao.insert(game.copy(score = 5f)).toInt()
+        val highId = dao.insert(game.copy(score = 20f)).toInt()
+        val middleId = dao.insert(game.copy(score = 10f)).toInt()
 
         val expectedScores = listOf(
             GameScore(highId, 20f),
@@ -178,11 +179,11 @@ class GameRecordDaoTest {
 
     @Test
     fun bestScoresContainOnlyTheTopTenWithScoreAndSameSettings() = runBlocking {
-        repeat(12) { index -> dao.insert(game.copy(activeScore = index + 1f)) }
-        dao.insert(game.copy(activeScore = 0f))
-        dao.insert(gameWithOtherSettings.copy(activeScore = 100f))
+        repeat(12) { index -> dao.insert(game.copy(score = index + 1f)) }
+        dao.insert(game.copy(score = 0f))
+        dao.insert(gameWithOtherSettings.copy(score = 100f))
 
-        val bestScores = findBestGameScores(game).map { it.activeScore }
+        val bestScores = findBestGameScores(game).map { it.score }
 
         assertEquals((12 downTo 3).map { it.toFloat() }, bestScores)
     }
@@ -198,9 +199,7 @@ class GameRecordDaoTest {
             totalAnswers = 0,
             correctAnswers = 0,
             activeTime = 0,
-            totalTime = 0,
-            activeScore = 0f,
-            totalScore = 0f,
+            score = 0f,
             solvedProblems = emptyList()
         )
         assertEquals(resetGame, dao.findById(id))
@@ -209,11 +208,40 @@ class GameRecordDaoTest {
     }
 
     @Test
-    fun gameResetByVersion29CanStillBeLoaded() = runBlocking {
-        val id = dao.insert(game).toInt()
-        database.openHelper.writableDatabase.execSQL("UPDATE game_records SET solvedProblems = '[]'")
+    fun startTimeIsLoadedWithItsOffset() = runBlocking {
+        val startedAt = OffsetDateTime.of(2026, 12, 10, 0, 30, 15, 0, ZoneOffset.ofHours(1))
+        val id = dao.insert(game.copy(startedAt = startedAt)).toInt()
 
-        assertEquals(emptyList<SolvedProblem>(), dao.findById(id)?.solvedProblems)
+        assertEquals(startedAt, dao.findById(id)?.startedAt)
+    }
+
+    @Test
+    fun dailiesAreFoundNewestFirstAndCompletedFirst() = runBlocking {
+        dao.insert(dailyGame(seed = 20261209, playedAt = "2026-12-09T20:00:00+01:00", totalAnswers = 20))
+        dao.insert(dailyGame(seed = 20261210, playedAt = "2026-12-10T08:00:00+01:00", totalAnswers = 3))
+        dao.insert(dailyGame(seed = 20261210, playedAt = "2026-12-10T09:00:00+01:00", totalAnswers = 20))
+
+        assertEquals(
+            listOf(DailyGame(20261210, 20), DailyGame(20261210, 3), DailyGame(20261209, 20)),
+            findDailyGames()
+        )
+    }
+
+    @Test
+    fun dailyCountsForTheLocalDayItWasStarted() = runBlocking {
+        dao.insert(dailyGame(seed = 20261210, playedAt = "2026-12-10T00:30:00+01:00", totalAnswers = 20))
+
+        assertEquals(listOf(DailyGame(20261210, 20)), findDailyGames())
+    }
+
+    @Test
+    fun gamesThatAreNoDailiesAreNotFound() = runBlocking {
+        dao.insert(dailyGame(seed = 20261209, playedAt = "2026-12-10T20:00:00+01:00", totalAnswers = 20))
+        dao.insert(dailyGame(seed = 20261210, playedAt = "2026-12-10T20:00:00+01:00", totalAnswers = 20).copy(gameMode = GameMode.TIMED))
+        dao.insert(dailyGame(seed = 20261210, playedAt = "2026-12-10T20:00:00+01:00", totalAnswers = 20).copy(startedAt = null))
+        dao.insert(game.copy(startedAt = OffsetDateTime.parse("2026-12-10T20:00:00+01:00")))
+
+        assertTrue(findDailyGames().isEmpty())
     }
 
     @Test
@@ -234,6 +262,14 @@ class GameRecordDaoTest {
         assertNull(dao.findById(id))
         assertFalse(wasAlreadyPlayed(game))
     }
+
+    private fun dailyGame(seed: Long, playedAt: String, totalAnswers: Int) = game.copy(
+        seed = seed,
+        startedAt = OffsetDateTime.parse(playedAt),
+        totalAnswers = totalAnswers
+    )
+
+    private suspend fun findDailyGames() = dao.findDailyGames(20170101, 99991231)
 
     private suspend fun wasAlreadyPlayed(game: GameRecord) = dao.wasAlreadyPlayed(
         game.gameMode, game.modeLimit,

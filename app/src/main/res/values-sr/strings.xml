@@ -5,6 +5,7 @@
     <string name="mode_instruction">Izaberite režim i broj zadataka</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="hour">h</string>
     <string name="retry_one">1 dodatni pokušaj</string>
     <string name="retry_other">Dodatni pokušaji: %s</string>
     <string name="operator_instruction">Izaberite operacije i nivo težine</string>
@@ -37,11 +38,11 @@
     <string name="recommend">Preporuči</string>
     <string name="donate">Doniraj</string>
     <string name="reset_app">Resetuj aplikaciju</string>
-    <string name="unknown_error">Došlo je do nepoznate greške.</string>
-    <string name="no_browser">Nijedna aplikacija nije dostupna za otvaranje ovog linka.</string>
-    <string name="no_share">Nijedna aplikacija nije dostupna za deljenje ovog sadržaja.</string>
+    <string name="unknown_error">Došlo je do nepoznate greške</string>
+    <string name="no_browser">Nijedna aplikacija nije dostupna za otvaranje ovog linka</string>
+    <string name="no_share">Nijedna aplikacija nije dostupna za deljenje ovog sadržaja</string>
     <string name="no_app_store">Nijedna prodavnica aplikacija nije dostupna za otvaranje ove stranice.</string>
-    <string name="keyboard_controls_toast_text">Upravljanje tastaturom: pogledaj „O aplikaciji” u meniju.</string>
+    <string name="keyboard_controls_toast_text">Upravljanje tastaturom: pogledaj „O aplikaciji” u meniju</string>
     <string name="no_mail">Nijedna aplikacija nije dostupna za slanje imejlova.</string>
     <string name="game_settings">Postavke igre</string>
     <string name="app_settings">Postavke aplikacije</string>
@@ -173,4 +174,17 @@
     <string name="result_share_message">Ja: %1$s | Ti: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Pokušaj da nadmašiš moj rezultat od %1$s u aplikaciji Mentalna matematika.\nPonovi moju igru sa Seed-om %2$d:\n\n%3$s</string>
     <string name="share_new_game">Hajde da odigramo partiju Mentalne matematike!\nKlikni na link ispod da započneš novu igru sa mojim podešavanjima i Seed-om:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Dnevni izazov</string>
+    <string name="daily_done_popup_title">Gotovo za danas</string>
+    <string name="daily_done_popup_description">Dnevni izazov od %1$s\nRezultat: %2$s | Dana zaredom: %3$s\n\nVidimo se sutra uz novi izazov!</string>
+    <string name="daily_streak_one">1</string>
+    <string name="daily_streak_other">%s</string>
+    <string name="share_daily_challenge">Dnevni izazov od %1$s\nPokušaj da nadmašiš moj rezultat od %2$s u aplikaciji Mentalna matematika.\nOdigraj istu igru sa Seed-om %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Pokušajte da nadmašite rezultat svog prijatelja u današnjem izazovu!\n\nUlazi u vaš niz uzastopnih dana.\nTrenutni napredak igre će biti izgubljen.</string>
+    <string name="daily_not_available_popup_title">Još nije dostupno</string>
+    <string name="daily_not_available_popup_description">Ovaj dnevni izazov još nije počeo u vašoj vremenskoj zoni.\nOtvorite link ponovo sutra.</string>
+    <string name="daily_completed">Gotovo za danas</string>
+    <string name="daily_cancelled">Prekinuto</string>
+    <string name="daily_toast_next">Sledeći izazov za %1$s</string>
 </resources>

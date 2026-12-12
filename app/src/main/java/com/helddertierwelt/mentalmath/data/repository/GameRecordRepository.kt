@@ -23,8 +23,10 @@ import com.helddertierwelt.mentalmath.data.entity.GameRecord
 import com.helddertierwelt.mentalmath.data.entity.GameScore
 import com.helddertierwelt.mentalmath.data.entity.storedRangeEnd
 import com.helddertierwelt.mentalmath.data.entity.storedRangeStart
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.game.PlayedDaily
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,9 +53,7 @@ class GameRecordRepository @Inject constructor(
             totalAnswers = 0,
             correctAnswers = 0,
             activeTime = 0L,
-            totalTime = 0L,
-            activeScore = 0f,
-            totalScore = 0f,
+            score = 0f,
             solvedProblems = emptyList(),
             seed = 0
         )
@@ -76,9 +76,7 @@ class GameRecordRepository @Inject constructor(
             totalAnswers = 0,
             correctAnswers = 0,
             activeTime = 0L,
-            totalTime = 0L,
-            activeScore = 0f,
-            totalScore = 0f,
+            score = 0f,
             solvedProblems = emptyList(),
             seed = 0
         )
@@ -158,6 +156,18 @@ class GameRecordRepository @Inject constructor(
         return gameRecordDao.countCompletedGames()
     }
 
+    suspend fun findPlayedDailies(): List<PlayedDaily> {
+        val dailyGames = gameRecordDao.findDailyGames(DailyChallenge.FIRST_SEED, DailyChallenge.LAST_SEED)
+        return dailyGames.mapNotNull { dailyGame ->
+            val date = DailyChallenge.dateOf(dailyGame.seed)
+            if (date != null) {
+                PlayedDaily(date = date, isCompleted = dailyGame.totalAnswers >= DailyChallenge.PROBLEM_COUNT)
+            } else {
+                null
+            }
+        }
+    }
+
     suspend fun resetAllGameRecords() {
         gameRecordDao.resetAllRecords()
     }
@@ -178,9 +188,7 @@ class GameRecordRepository @Inject constructor(
             totalAnswers = 0,
             correctAnswers = 0,
             activeTime = 0L,
-            totalTime = 0L,
-            activeScore = 0f,
-            totalScore = 0f,
+            score = 0f,
             solvedProblems = emptyList(),
             seed = 0
         )
@@ -202,9 +210,7 @@ class GameRecordRepository @Inject constructor(
             totalAnswers = 0,
             correctAnswers = 0,
             activeTime = 0L,
-            totalTime = 0L,
-            activeScore = 0f,
-            totalScore = 0f,
+            score = 0f,
             solvedProblems = emptyList(),
             seed = 0
         )

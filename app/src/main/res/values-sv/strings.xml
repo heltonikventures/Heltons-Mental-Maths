@@ -3,6 +3,7 @@
     <string name="app_name">Mental Math</string>
     <string name="mode_instruction">Välj läge och begränsning</string>
     <string name="second">s</string>
+    <string name="hour">h</string>
     <string name="start">Starta</string>
     <string name="share_game">Dela spel</string>
     <string name="random_game">Slumpmässigt spel</string>
@@ -49,8 +50,8 @@
     <string name="recommend">Rekommendera</string>
     <string name="donate">Donera</string>
     <string name="reset_app">Nollställ appen</string>
-    <string name="unknown_error">Ett okänt fel inträffade.</string>
-    <string name="no_browser">Ingen tillgänglig app kan öppna länken.</string>
+    <string name="unknown_error">Ett okänt fel inträffade</string>
+    <string name="no_browser">Ingen tillgänglig app kan öppna länken</string>
     <string name="notification_popup_title">Aviseringar är inaktiverade</string>
     <string name="reset_app_popup_description">Raderar alla resultat och inställningar.</string>
     <string name="reset_app_popup_confirmation_text">Nollställ</string>

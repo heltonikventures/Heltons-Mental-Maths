@@ -58,8 +58,10 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.navigation.NavController
 import com.helddertierwelt.mentalmath.R
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.game.GameLimits
 import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
+import com.helddertierwelt.mentalmath.domain.game.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.enums.FormMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.InputDirectionMode
@@ -198,6 +200,10 @@ fun GameScreen(
 
                     settingsViewModel.countCompletedGame()
                     val currentGameState = gameViewModel.gameState.value
+                    val isDailyGame = DailyChallenge.isDailyGame(currentGameState.toGameConfig(), currentGameState.startedAt)
+                    if (isDailyGame) {
+                        resultViewModel.loadDailyStreak()
+                    }
                     resultViewModel.setShowLoadedGameRecord(false)
                     resultViewModel.showPopUps(
                         listOfNotNull(
@@ -210,6 +216,7 @@ fun GameScreen(
                             ResultViewModel.PopUp.TrainingCompleted.takeIf {
                                 currentGameState.gameMode == GameMode.TRAINING && currentGameState.completedProblems >= GameLimits.TRAINING_MAX_PROBLEMS
                             },
+                            ResultViewModel.PopUp.DailyChallengeDone.takeIf { isDailyGame },
                             ResultViewModel.PopUp.LinkGameResult.takeIf { currentGameState.isLinkGame }
                         )
                     )

@@ -53,6 +53,7 @@ Thank you for contributing!
     <string name="mode_instruction">Select mode and limit</string>
     <string name="second">s</string>
     <string name="minute">min</string>
+    <string name="hour">h</string>
     <!-- Used for 0, 2, 3 and ∞ retries. Use a neutral form like "Retries: %s" if your language has several plural forms. -->
     <string name="retry_one">1 Retry</string>
     <string name="retry_other">%s Retries</string>
@@ -87,11 +88,11 @@ Thank you for contributing!
     <string name="recommend">Recom\u200Bmend</string>
     <string name="donate">Donate</string>
     <string name="reset_app">Reset App</string>
-    <string name="unknown_error">An unknown error occurred.</string>
-    <string name="no_browser">No app available to open this link.</string>
-    <string name="no_share">No app available to share this content.</string>
+    <string name="unknown_error">An unknown error occurred</string>
+    <string name="no_browser">No app available to open this link</string>
+    <string name="no_share">No app available to share this content</string>
     <string name="no_app_store">No app store available to open this page.</string>
-    <string name="keyboard_controls_toast_text">Keyboard controls: see “About” in the menu.</string>
+    <string name="keyboard_controls_toast_text">Keyboard controls: see “About” in the menu</string>
     <string name="no_mail">No app available to send emails.</string>
     <string name="game_settings">Game Settings</string>
     <string name="app_settings">App Settings</string>
@@ -159,6 +160,7 @@ Thank you for contributing!
     <string name="quit_game_popup_cancel_text">Continue</string>
 
     <string name="app_link_game_popup_title">Start game from link?</string>
+    <string name="app_link_popup_description_new_game">Play a new game with predefined settings and a random seed.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_description_new_game">Play a new game with predefined settings and a random seed.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_description_challenge">Try to beat your friend\'s score by replaying the same game.\n\nAny current game progress will be lost.</string>
     <string name="app_link_popup_confirmation_text">Start</string>
@@ -236,5 +238,18 @@ Thank you for contributing!
     <string name="result_share_message">Me: %1$s | You: %2$s\nSeed: %3$d</string>
     <string name="share_challenge">Try to beat my score of %1$s in Mental Math.\nReplay my game with seed %2$d:\n\n%3$s</string>
     <string name="share_new_game">Let’s play a round Mental Math!\nClick the link below to start a fresh game with my settings and seed:\n%1$d\n\n%2$s</string>
+
+    <string name="daily_challenge">Daily Challenge</string>
+    <string name="daily_done_popup_title">Done for today</string>
+    <string name="daily_done_popup_description">Daily Challenge from %1$s\nScore: %2$s | Streak: %3$s\n\nCome back tomorrow for a new challenge!</string>
+    <string name="daily_streak_one">1 day</string>
+    <string name="daily_streak_other">%s days</string>
+    <string name="share_daily_challenge">Daily Challenge from %1$s\nTry to beat my score of %2$s in Mental Math.\nReplay my game with seed %3$d:\n\n%4$s</string>
+    <string name="app_link_popup_description_daily">Try to beat your friend\'s score in today\'s Daily Challenge!\n\nIt counts toward your streak.\nAny current game progress will be lost.</string>
+    <string name="daily_not_available_popup_title">Not available yet</string>
+    <string name="daily_not_available_popup_description">This Daily Challenge hasn’t started in your time zone yet.\nPlease open the link again tomorrow.</string>
+    <string name="daily_completed">Done for today</string>
+    <string name="daily_cancelled">Cancelled</string>
+    <string name="daily_toast_next">Next challenge in %1$s</string>
 
 </resources>
