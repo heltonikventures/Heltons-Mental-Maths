@@ -24,6 +24,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +35,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import kotlinx.coroutines.delay
@@ -42,7 +47,6 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun QuickToastHost(
     event: ToastEvent?,
-    durationMs: Long = 400,
 ) {
     val dimens = MentalMathTheme.dimens
     var visible by remember { mutableStateOf(false) }
@@ -50,7 +54,7 @@ fun QuickToastHost(
     LaunchedEffect(event?.id) {
         if (event != null) {
             visible = true
-            delay(durationMs.milliseconds)
+            delay(event.durationMs.milliseconds)
             visible = false
         }
     }
@@ -63,17 +67,21 @@ fun QuickToastHost(
         Text(
             text = event?.message.orEmpty(),
             modifier = Modifier
+                .semantics { liveRegion = LiveRegionMode.Polite }
+                .widthIn(max = 300.dp)
                 .background(
                     MaterialTheme.colorScheme.onPrimary,
                     RoundedCornerShape(dimens.components.cornerRadius)
                 )
                 .padding(horizontal = 8.dp, vertical = 4.dp),
-            color = MaterialTheme.colorScheme.onSecondary
+            color = MaterialTheme.colorScheme.onSecondary,
+            textAlign = TextAlign.Center
         )
     }
 }
 
 data class ToastEvent(
     val message: String,
+    val durationMs: Long = 1000,
     val id: Long = System.currentTimeMillis()
 )

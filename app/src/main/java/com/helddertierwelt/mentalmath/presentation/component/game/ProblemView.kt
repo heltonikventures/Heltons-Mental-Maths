@@ -44,10 +44,7 @@ fun ProblemView(
                 modifier = Modifier.matchParentSize(),
                 contentAlignment = Alignment.TopCenter
             ) {
-                QuickToastHost(
-                    event = toastEvent,
-                    durationMs = 1000
-                )
+                QuickToastHost(event = toastEvent)
             }
             Box(
                 modifier = Modifier.matchParentSize(),

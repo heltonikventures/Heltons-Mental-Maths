@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -98,6 +99,8 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.SoundMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.VibrationMode
+import com.helddertierwelt.mentalmath.presentation.component.game.QuickToastHost
+import com.helddertierwelt.mentalmath.presentation.component.game.ToastEvent
 import com.helddertierwelt.mentalmath.presentation.keyboard.MenuEntry
 import com.helddertierwelt.mentalmath.presentation.keyboard.SettingsKeyboard
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -140,6 +143,7 @@ fun MenuSideSheet(
 
     var isInteractionEnabled by remember { mutableStateOf(true) }
     var isFirstRender by remember { mutableStateOf(true) }
+    var toastEvent by remember { mutableStateOf<ToastEvent?>(null) }
     val isRandomGameButtonClicked = settingsViewModel.isRandomGameButtonClicked.collectAsState().value
     val isDailyChallengeButtonClicked = settingsViewModel.isDailyChallengeButtonClicked.collectAsState().value
     val dailyStatus = settingsViewModel.dailyStatus.collectAsState().value
@@ -297,7 +301,7 @@ fun MenuSideSheet(
                             } else {
                                 "$minutesLeft$minuteText"
                             }
-                            Toast.makeText(context, AppLocale.format(dailyNextToastText, countdown), Toast.LENGTH_SHORT).show()
+                            toastEvent = ToastEvent(AppLocale.format(dailyNextToastText, countdown), durationMs = 2000)
                         }
 
                         DailyChallengeRow(
@@ -554,11 +558,7 @@ fun MenuSideSheet(
                                                 calculateAnchorTime(it)
                                             )
                                             if (it == NotificationMode.DAILY) {
-                                                Toast.makeText(
-                                                    context,
-                                                    notificationToastText,
-                                                    Toast.LENGTH_LONG
-                                                ).show()
+                                                toastEvent = ToastEvent(notificationToastText, durationMs = 3500)
                                             }
                                         } else {
                                             settingsViewModel.showPopUp(SettingsViewModel.PopUp.NotificationPermission)
@@ -751,6 +751,14 @@ fun MenuSideSheet(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(start = 24.dp, end = 24.dp, bottom = 80.dp)
+        ) {
+            QuickToastHost(event = toastEvent)
         }
     }
 }
