@@ -7,7 +7,7 @@ Fünf Spielmodi
 • Im Sprint-Modus musst du eine feste Anzahl von Aufgaben (10, 20, 30, 40 oder 50) so schnell wie möglich lösen.
 • Im Zeitmodus musst du innerhalb einer bestimmten Zeit (1, 2, 3, 4 oder 5 Minuten) so viele Aufgaben wie möglich lösen.
 • Im Survival-Modus musst du mit 3 Leben 100 Aufgaben überstehen, wobei die Zeit pro Aufgabe immer knapper wird.
-• Im Gedächtnismodus musst du dir jede Zahl merken, da sie nur kurz zu sehen ist (0,5 bis 2,5 Sekunden pro Ziffer).
+• Im Gedächtnismodus musst du dir jede Zahl merken, da sie nur kurz zu sehen ist (0,5s bis 2,5s pro Ziffer).
 • Im Trainingsmodus trainierst du, solange du willst, mit einer festen Anzahl erneuter Versuche pro Aufgabe (0, 1, 2, 3 oder ∞).
 
 Fordere deine Freunde heraus

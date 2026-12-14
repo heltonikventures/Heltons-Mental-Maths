@@ -7,7 +7,7 @@ Five Game Modes
 • Sprint Mode lets you complete a fixed number of problems (10, 20, 30, 40, or 50) as fast as possible.
 • Timed Mode challenges you to solve as many problems as possible within a time limit (1, 2, 3, 4, or 5 minutes).
 • Survival Mode challenges you to survive 100 problems with 3 lives and a decreasing time limit for each problem.
-• Memory Mode shows each number only briefly (0.5 to 2.5 seconds per digit), so you have to keep the rest in your head.
+• Memory Mode shows each number only briefly (0.5s to 2.5s per digit), so you have to keep the rest in your head.
 • Training Mode lets you train as long as you want with a fixed number of retries per problem (0, 1, 2, 3, or ∞).
 
 Challenge your Friends
