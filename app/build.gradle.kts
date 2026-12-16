@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.androidx.room)
@@ -105,11 +103,6 @@ android {
 
 tasks.matching { it.name.contains("Profile", ignoreCase = true) }.configureEach {
     enabled = false
-}
-tasks.withType<KotlinJvmCompile>().configureEach {
-    compilerOptions {
-        freeCompilerArgs.add("-Xdeterministic")
-    }
 }
 
 dependencies {
