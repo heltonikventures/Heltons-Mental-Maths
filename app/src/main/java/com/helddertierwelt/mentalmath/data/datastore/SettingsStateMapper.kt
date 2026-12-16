@@ -142,7 +142,7 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
             SURVIVAL -> GameMode.SURVIVAL
             MEMORY -> GameMode.MEMORY
             TRAINING -> GameMode.TRAINING
-            SettingsStateProto.GameMode.UNRECOGNIZED -> GameMode.PROBLEMS
+            SettingsStateProto.GameMode.UNRECOGNIZED, null -> GameMode.PROBLEMS
         },
         limit = limit.roundToInt(),
         additionRange = plusMin.roundToInt()..plusMax.roundToInt(),
@@ -156,45 +156,45 @@ fun SettingsStateProto.toSettingsState(): SettingsState {
         inputMode = when (inputMode) {
             PHONE_KEYPAD -> InputMode.PHONE_KEYPAD
             NUMBER_PAD -> InputMode.NUMBER_PAD
-            SettingsStateProto.InputMode.UNRECOGNIZED -> InputMode.PHONE_KEYPAD
+            SettingsStateProto.InputMode.UNRECOGNIZED, null -> InputMode.PHONE_KEYPAD
         },
         inputDirectionMode = when (inputDirectionMode) {
             LEFT_TO_RIGHT -> InputDirectionMode.LEFT_TO_RIGHT
             RIGHT_TO_LEFT -> InputDirectionMode.RIGHT_TO_LEFT
-            SettingsStateProto.InputDirectionMode.UNRECOGNIZED -> InputDirectionMode.LEFT_TO_RIGHT
+            SettingsStateProto.InputDirectionMode.UNRECOGNIZED, null -> InputDirectionMode.LEFT_TO_RIGHT
         },
         formMode = when (formMode) {
             HORIZONTAL -> FormMode.HORIZONTAL
             VERTICAL -> FormMode.VERTICAL
-            SettingsStateProto.FormMode.UNRECOGNIZED -> FormMode.HORIZONTAL
+            SettingsStateProto.FormMode.UNRECOGNIZED, null -> FormMode.HORIZONTAL
         },
         numPadSide = when (numPadSide) {
             RIGHT -> NumPadSide.RIGHT
             LEFT -> NumPadSide.LEFT
-            SettingsStateProto.NumPadSide.UNRECOGNIZED -> NumPadSide.RIGHT
+            SettingsStateProto.NumPadSide.UNRECOGNIZED, null -> NumPadSide.RIGHT
         },
         soundMode = when (soundMode) {
             SOUND_OFF -> SoundMode.SOUND_OFF
             SOUND_ON -> SoundMode.SOUND_ON
-            SettingsStateProto.SoundMode.UNRECOGNIZED -> SoundMode.SOUND_OFF
+            SettingsStateProto.SoundMode.UNRECOGNIZED, null -> SoundMode.SOUND_OFF
         },
         vibrationMode = when (vibrationMode) {
             VIBRATION_OFF -> VibrationMode.VIBRATION_OFF
             VIBRATION_ON -> VibrationMode.VIBRATION_ON
-            SettingsStateProto.VibrationMode.UNRECOGNIZED -> VibrationMode.VIBRATION_OFF
+            SettingsStateProto.VibrationMode.UNRECOGNIZED, null -> VibrationMode.VIBRATION_OFF
         },
         themeMode = when (themeMode) {
             LIGHT -> ThemeMode.LIGHT
             DARK -> ThemeMode.DARK
             SYSTEM -> ThemeMode.SYSTEM
-            SettingsStateProto.ThemeMode.UNRECOGNIZED -> ThemeMode.SYSTEM
+            SettingsStateProto.ThemeMode.UNRECOGNIZED, null -> ThemeMode.SYSTEM
         },
         notificationMode = when (notificationMode) {
             OFF -> NotificationMode.OFF
             DAILY -> NotificationMode.DAILY
             THREEDAILY -> NotificationMode.THREEDAILY
             WEEKLY -> NotificationMode.WEEKLY
-            SettingsStateProto.NotificationMode.UNRECOGNIZED -> NotificationMode.OFF
+            SettingsStateProto.NotificationMode.UNRECOGNIZED, null -> NotificationMode.OFF
         }
     )
 }
