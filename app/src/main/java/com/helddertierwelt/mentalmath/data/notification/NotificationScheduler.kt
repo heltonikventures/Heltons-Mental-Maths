@@ -40,8 +40,9 @@ object NotificationScheduler {
         }
 
         val repeatInterval: Int = notificationMode.intervalDays
-        val triggerAt = nextTriggerTime(anchorTime, repeatInterval)
-        val delay = triggerAt - System.currentTimeMillis()
+        val now = System.currentTimeMillis()
+        val triggerAt = nextTriggerTime(anchorTime, repeatInterval, now)
+        val delay = triggerAt - now
 
         val workRequest =
             OneTimeWorkRequestBuilder<NotificationWorker>()
@@ -66,7 +67,7 @@ object NotificationScheduler {
         WorkManager.getInstance(context).cancelAllWorkByTag(MENTAL_MATH_REMINDER_TAG)
     }
 
-    private fun nextTriggerTime(anchorTimeMillis: Long, intervalDays: Int): Long {
+    internal fun nextTriggerTime(anchorTimeMillis: Long, intervalDays: Int, now: Long): Long {
         val trigger = Calendar.getInstance().apply {
             timeInMillis = anchorTimeMillis
             set(Calendar.HOUR_OF_DAY, REMINDER_HOUR)
@@ -74,7 +75,7 @@ object NotificationScheduler {
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
-        while (trigger.timeInMillis <= System.currentTimeMillis()) {
+        while (trigger.timeInMillis <= now) {
             trigger.add(Calendar.DAY_OF_YEAR, intervalDays)
         }
 
