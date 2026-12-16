@@ -53,8 +53,11 @@ class HistoryViewModel @Inject constructor(
     private val _modeFilter = MutableStateFlow<GameMode?>(null)
     val modeFilter = _modeFilter.asStateFlow()
 
-    private val _operationFilter = MutableStateFlow<Set<Operation>>(emptySet())
+    private val _operationFilter = MutableStateFlow<Map<Operation, IntRange?>>(emptyMap())
     val operationFilter = _operationFilter.asStateFlow()
+
+    private val _rangeFilterOperation = MutableStateFlow<Operation?>(null)
+    val rangeFilterOperation = _rangeFilterOperation.asStateFlow()
 
     fun loadAllGames() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -71,8 +74,12 @@ class HistoryViewModel @Inject constructor(
         _modeFilter.value = modeFilter
     }
 
-    fun setOperationFilter(operationFilter: Set<Operation>) {
+    fun setOperationFilter(operationFilter: Map<Operation, IntRange?>) {
         _operationFilter.value = operationFilter
+    }
+
+    fun setRangeFilterOperation(operation: Operation?) {
+        _rangeFilterOperation.value = operation
     }
 
     fun selectNextSortMode() {
@@ -106,8 +113,24 @@ class HistoryViewModel @Inject constructor(
             setOperationFilter(currentOperations - operation)
         } else {
             playFeedback(FeedbackType.ENABLE)
-            setOperationFilter(currentOperations + operation)
+            setOperationFilter(currentOperations + (operation to null))
         }
+    }
+
+    fun openRangeFilter(operation: Operation) {
+        playFeedback(FeedbackType.TAP)
+        setRangeFilterOperation(operation)
+    }
+
+    fun confirmRangeFilter(operation: Operation, range: IntRange) {
+        playFeedback(FeedbackType.TAP)
+        setOperationFilter(_operationFilter.value + (operation to range))
+        setRangeFilterOperation(null)
+    }
+
+    fun cancelRangeFilter() {
+        playFeedback(FeedbackType.TAP)
+        setRangeFilterOperation(null)
     }
 
     fun filteredAndSortedGames(): List<GameRecord> {
@@ -116,8 +139,11 @@ class HistoryViewModel @Inject constructor(
         val filteredGames = _allGames.value.filter { game ->
             val activeOperations = Operation.entries.filter { game.rangeOf(it) != null }.toSet()
             val modeMatches = modeFilter == null || game.gameMode == modeFilter
-            val operationsMatch = operationFilter.isEmpty() || activeOperations == operationFilter
-            modeMatches && operationsMatch
+            val operationsMatch = operationFilter.isEmpty() || activeOperations == operationFilter.keys
+            val rangesMatch = operationFilter.all { [operation, range] ->
+                range == null || game.rangeOf(operation) == range
+            }
+            modeMatches && operationsMatch && rangesMatch
         }
 
         val gamesSortedBySettings = filteredGames.sortedWith(
@@ -149,7 +175,8 @@ class HistoryViewModel @Inject constructor(
     fun resetHistory() {
         setSortMode(SortMode.TIME_DESCENDING)
         setModeFilter(null)
-        setOperationFilter(emptySet())
+        setOperationFilter(emptyMap())
+        setRangeFilterOperation(null)
         setIsEntryClicked(false)
         loadAllGames()
     }

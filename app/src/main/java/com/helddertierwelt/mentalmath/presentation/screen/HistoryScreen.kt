@@ -55,6 +55,7 @@ import com.helddertierwelt.mentalmath.presentation.component.history.HistoryDone
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryEntriesCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryHeadCard
 import com.helddertierwelt.mentalmath.presentation.component.history.HistoryTopBar
+import com.helddertierwelt.mentalmath.presentation.component.history.RangeFilterPopUp
 import com.helddertierwelt.mentalmath.presentation.keyboard.HistoryPosition
 import com.helddertierwelt.mentalmath.presentation.keyboard.historyKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.keyboard.keyboardCursor
@@ -81,6 +82,7 @@ fun HistoryScreen(
     val isEntryClicked = historyViewModel.isEntryClicked.collectAsState().value
     val modeFilter = historyViewModel.modeFilter.collectAsState().value
     val operationFilter = historyViewModel.operationFilter.collectAsState().value
+    val rangeFilterOperation = historyViewModel.rangeFilterOperation.collectAsState().value
     val filteredAndSortedGames = historyViewModel.filteredAndSortedGames()
 
     fun navigateBack() {
@@ -150,6 +152,7 @@ fun HistoryScreen(
                         operationFilter = operationFilter,
                         onModeClick = { historyViewModel.selectNextModeFilter() },
                         onOperationClick = { historyViewModel.toggleOperationFilter(it) },
+                        onOperationLongClick = { historyViewModel.openRangeFilter(it) },
                         keyboard = keyboard,
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -179,6 +182,16 @@ fun HistoryScreen(
             }
         }
     )
+
+    if (rangeFilterOperation != null) {
+        RangeFilterPopUp(
+            operation = rangeFilterOperation,
+            startRange = operationFilter[rangeFilterOperation] ?: 1..9,
+            isOpenedByKeyboard = keyboard.position != null,
+            onConfirm = { historyViewModel.confirmRangeFilter(rangeFilterOperation, it) },
+            onCancel = { historyViewModel.cancelRangeFilter() },
+        )
+    }
 
     val backPressedDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     DisposableEffect(Unit) {

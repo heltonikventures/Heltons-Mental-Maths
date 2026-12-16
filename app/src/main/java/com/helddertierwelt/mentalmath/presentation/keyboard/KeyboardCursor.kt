@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 
 fun Modifier.keyboardCursor(isVisible: Boolean): Modifier = composed {
@@ -46,6 +47,7 @@ fun Modifier.keyboardCursor(isVisible: Boolean): Modifier = composed {
 
     Modifier
         .bringIntoViewRequester(bringIntoViewRequester)
+        .zIndex(if (isVisible) 1f else 0f)
         .drawWithContent {
             drawContent()
             if (isVisible) {

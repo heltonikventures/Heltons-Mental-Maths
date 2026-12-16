@@ -21,7 +21,10 @@ package com.helddertierwelt.mentalmath.presentation.keyboard
 import android.widget.Toast
 import androidx.compose.foundation.focusable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.focus.FocusRequester
@@ -45,10 +48,14 @@ fun Modifier.onNavigationKey(
     onTouch: () -> Unit,
     isCursorVisible: () -> Boolean = { true },
     showCursor: () -> Unit = {},
+    hasLongPress: (NavigationKey) -> Boolean = { false },
+    onLongKey: (NavigationKey) -> Unit = {},
     onKey: (NavigationKey) -> Unit,
 ): Modifier = composed {
     val context = LocalContext.current
     val keyboardControlsToastText = stringResource(R.string.keyboard_controls_toast_text)
+    var heldKey by remember { mutableStateOf<NavigationKey?>(null) }
+    var heldPhysicalKey by remember { mutableStateOf<Key?>(null) }
 
     keyboardInput(onTouch) { event ->
         val key = event.toNavigationKey()
@@ -66,9 +73,23 @@ fun Modifier.onNavigationKey(
                 if (isFirstPress) {
                     showCursor()
                 }
+            } else if (isFirstPress && hasLongPress(key)) {
+                heldKey = key
+                heldPhysicalKey = event.key
+            } else if (!isFirstPress && heldKey == key) {
+                heldKey = null
+                heldPhysicalKey = null
+                onLongKey(key)
             } else if (isFirstPress || key in directionKeys) {
                 onKey(key)
             }
+        }
+
+        val releasedKey = heldKey
+        if (event.type == KeyEventType.KeyUp && releasedKey != null && event.key == heldPhysicalKey) {
+            heldKey = null
+            heldPhysicalKey = null
+            onKey(releasedKey)
         }
 
         val preventsSystemFocusNavigation = event.key == Key.Tab

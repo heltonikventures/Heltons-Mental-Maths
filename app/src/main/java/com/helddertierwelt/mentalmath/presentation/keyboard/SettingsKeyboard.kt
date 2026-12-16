@@ -225,7 +225,7 @@ private fun moveRangeHandle(operation: Operation, isLeftHandle: Boolean, setting
     settingsViewModel.checkForGamesWithScore()
 }
 
-private fun moveHandleOutward(range: IntRange, isLeftHandle: Boolean): IntRange {
+fun moveHandleOutward(range: IntRange, isLeftHandle: Boolean): IntRange {
     val lowest = 1
     val highest = 9
     return if (isLeftHandle) {

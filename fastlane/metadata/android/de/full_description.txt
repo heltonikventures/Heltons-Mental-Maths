@@ -25,7 +25,7 @@ Persönliches Scoreboard
 Deine 10 besten Scores werden für jede Kombination von Einstellungen separat angezeigt, sodass du deinen Fortschritt einfach verfolgen kannst. Dabei lassen sich die detaillierten Zusammenfassungen dieser Spiele jederzeit einsehen.
 
 Spielverlauf
-Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. Die Liste lässt sich nach Zeit oder Einstellungen sortieren und nach Modus und Operationen filtern. Tippe auf ein Spiel, um die Ergebnisse noch einmal im Detail anzusehen.
+Du kannst den kompletten Spielverlauf all deiner Spiele mit Punktzahl einsehen. Die Liste lässt sich nach Zeit oder Einstellungen sortieren und nach Modus, Operationen und Schwierigkeit filtern. Tippe auf ein Spiel, um die Ergebnisse noch einmal im Detail anzusehen.
 
 Tägliche Challenge & Zufälliges Spiel
 Jeden Tag gibt es eine neue Challenge mit denselben 20 Aufgaben für alle. Spiele sie täglich, um deine Serie am Laufen zu halten. Oder starte ein zufälliges Spiel mit zufälligen Einstellungen für mehr Abwechslung.

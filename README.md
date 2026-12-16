@@ -44,7 +44,7 @@ After each game, view a detailed summary that includes your selected settings, y
 Your top 10 results are displayed separately for each combination of settings, allowing you to easily track your progress. You can also review detailed summaries of your top games at any time.
 
 #### Game History
-Explore the complete history of all your scored games. You can sort the list by time or settings and filter it by mode and operations. Tap any game to view its results again in full detail.
+Explore the complete history of all your scored games. You can sort the list by time or settings and filter it by mode, operations and difficulty. Tap any game to view its results again in full detail.
 
 #### Daily Challenge & Random Game
 Play a new Daily Challenge every day with the same 20 problems for everyone and keep your streak going. Or start a Random Game with randomly chosen settings for some variety.
@@ -101,6 +101,7 @@ There are two key layouts, one for the numpad and one for keyboards without it, 
 | Start, Done, Confirm | Enter | Enter |
 | Back, Close, Cancel | Esc | Esc |
 | Toggle an operation | + − * / | + − * / |
+| Difficulty filter in the history | hold 5 or + − * / | hold Space or + − * / |
 
 </td>
 <td valign="top">

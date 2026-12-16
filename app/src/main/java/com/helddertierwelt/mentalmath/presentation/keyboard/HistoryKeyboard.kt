@@ -42,9 +42,22 @@ class HistoryKeyboard {
     var position by mutableStateOf<HistoryPosition?>(null)
 }
 
+enum class RangeFilterPosition {
+    SLIDER, CONFIRM, CANCEL
+}
+
+class RangeFilterKeyboard(startPosition: RangeFilterPosition?) {
+    var position by mutableStateOf(startPosition)
+}
+
 @Composable
 fun rememberHistoryKeyboard(): HistoryKeyboard {
     return remember { HistoryKeyboard() }
+}
+
+@Composable
+fun rememberRangeFilterKeyboard(startPosition: RangeFilterPosition?): RangeFilterKeyboard {
+    return remember { RangeFilterKeyboard(startPosition) }
 }
 
 fun Modifier.historyKeyboardInput(
@@ -56,6 +69,48 @@ fun Modifier.historyKeyboardInput(
     onTouch = { keyboard.position = null },
     isCursorVisible = { keyboard.position != null },
     showCursor = { keyboard.position = HistoryPosition.Filter(HistoryFilter.MODE) },
+    hasLongPress = { key ->
+        val position = keyboard.position
+        val isOnOperationFilter = position is HistoryPosition.Filter && position.filter != HistoryFilter.MODE
+        val operationKeys = listOf(
+            NavigationKey.ADDITION,
+            NavigationKey.SUBTRACTION,
+            NavigationKey.MULTIPLICATION,
+            NavigationKey.DIVISION
+        )
+        key in operationKeys || (key == NavigationKey.CONFIRM && isOnOperationFilter)
+    },
+    onLongKey = { key ->
+        val position = keyboard.position
+        when (key) {
+            NavigationKey.ADDITION -> {
+                keyboard.position = HistoryPosition.Filter(HistoryFilter.ADDITION)
+                historyViewModel.openRangeFilter(Operation.ADDITION)
+            }
+            NavigationKey.SUBTRACTION -> {
+                keyboard.position = HistoryPosition.Filter(HistoryFilter.SUBTRACTION)
+                historyViewModel.openRangeFilter(Operation.SUBTRACTION)
+            }
+            NavigationKey.MULTIPLICATION -> {
+                keyboard.position = HistoryPosition.Filter(HistoryFilter.MULTIPLICATION)
+                historyViewModel.openRangeFilter(Operation.MULTIPLICATION)
+            }
+            NavigationKey.DIVISION -> {
+                keyboard.position = HistoryPosition.Filter(HistoryFilter.DIVISION)
+                historyViewModel.openRangeFilter(Operation.DIVISION)
+            }
+            NavigationKey.CONFIRM -> if (position is HistoryPosition.Filter) {
+                when (position.filter) {
+                    HistoryFilter.ADDITION -> historyViewModel.openRangeFilter(Operation.ADDITION)
+                    HistoryFilter.SUBTRACTION -> historyViewModel.openRangeFilter(Operation.SUBTRACTION)
+                    HistoryFilter.MULTIPLICATION -> historyViewModel.openRangeFilter(Operation.MULTIPLICATION)
+                    HistoryFilter.DIVISION -> historyViewModel.openRangeFilter(Operation.DIVISION)
+                    HistoryFilter.MODE -> {}
+                }
+            }
+            else -> {}
+        }
+    },
 ) { key ->
     val position = keyboard.position
 
@@ -142,5 +197,56 @@ private fun keepCursorOnFilteredEntry(keyboard: HistoryKeyboard, historyViewMode
         } else {
             keyboard.position = entries.first()
         }
+    }
+}
+
+fun Modifier.rangeFilterKeyboardInput(
+    keyboard: RangeFilterKeyboard,
+    range: IntRange,
+    onRangeChange: (IntRange) -> Unit,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+): Modifier = onNavigationKey(
+    onTouch = { keyboard.position = null },
+    isCursorVisible = { keyboard.position != null },
+    showCursor = { keyboard.position = RangeFilterPosition.SLIDER },
+) { key ->
+    val position = keyboard.position
+
+    when (key) {
+        NavigationKey.UP, NavigationKey.DOWN -> {
+            if (position == RangeFilterPosition.SLIDER) {
+                keyboard.position = RangeFilterPosition.CONFIRM
+            } else {
+                keyboard.position = RangeFilterPosition.SLIDER
+            }
+        }
+
+        NavigationKey.LEFT, NavigationKey.RIGHT -> {
+            when (position) {
+                RangeFilterPosition.SLIDER -> onRangeChange(moveHandleOutward(range, isLeftHandle = key == NavigationKey.LEFT))
+                RangeFilterPosition.CONFIRM -> keyboard.position = RangeFilterPosition.CANCEL
+                RangeFilterPosition.CANCEL -> keyboard.position = RangeFilterPosition.CONFIRM
+                null -> {}
+            }
+        }
+
+        NavigationKey.CONFIRM -> {
+            when (position) {
+                RangeFilterPosition.SLIDER, RangeFilterPosition.CONFIRM -> onConfirm()
+                RangeFilterPosition.CANCEL -> onCancel()
+                null -> {}
+            }
+        }
+
+        NavigationKey.ENTER -> onConfirm()
+        NavigationKey.BACK -> onCancel()
+
+        NavigationKey.LEFT_TOP_BUTTON,
+        NavigationKey.RIGHT_TOP_BUTTON,
+        NavigationKey.ADDITION,
+        NavigationKey.SUBTRACTION,
+        NavigationKey.MULTIPLICATION,
+        NavigationKey.DIVISION -> {}
     }
 }

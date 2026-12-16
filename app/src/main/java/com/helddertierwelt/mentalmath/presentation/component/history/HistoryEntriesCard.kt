@@ -68,7 +68,11 @@ fun HistoryEntriesCard(
             contentColor = MaterialTheme.colorScheme.onPrimary
         )
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp, bottom = 4.dp)
+        ) {
             if (gameRecords.isEmpty()) {
                 val emptyTextId = if (hasGames) R.string.no_matching_games else R.string.no_games
                 Row(
