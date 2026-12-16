@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Az értesítések ki vannak kapcsolva</string>
     <string name="notification_popup_description">Az emlékeztetők beállításához engedélyezd az értesítéseket a rendszerbeállításokban.\n\nMegjegyzés: Az akkumulátor-optimalizálás továbbra is blokkolhatja az értesítéseket.</string>
     <string name="notification_popup_confirmation_text">Beállítások megnyitása</string>
-    <string name="notification_toast_text">Az emlékeztetők az intervallum után este kezdődnek</string>
+    <string name="notification_toast_text">Az emlékeztetők 17 órától kezdődnek az intervallum után</string>
+    <string name="notification_channel_name">Emlékeztetők</string>
+    <string name="notification_channel_description">Emlékeztetők a fejszámolás gyakorlásához</string>
+    <string name="notification_title">Emlékeztető</string>
+    <string name="notification_text">Szánj egy percet a fejszámolásra + − × ÷</string>
+    <string name="daily_notification_text_one">1 nap zsinórban! Ne szakadjon meg ma a sorozatod</string>
+    <string name="daily_notification_text_other">%s nap zsinórban! Ne szakadjon meg ma a sorozatod</string>
+    <string name="daily_reminder_popup_description">Játszd le a mai kihívást, hogy ne szakadjon meg a sorozatod!\n\nA jelenlegi játékállás elvész.</string>
+    <string name="daily_done_popup_reminder_tip">Tipp: Kapcsold be a menüben a napi emlékeztetőt, hogy ne maradj le egy kihívásról sem</string>
     <string name="reset_app_popup_title">Visszaállítod az alkalmazást?</string>
     <string name="reset_app_popup_description">Törli az összes pontszámot és beállítást.</string>
     <string name="reset_app_popup_confirmation_text">Visszaállítás</string>

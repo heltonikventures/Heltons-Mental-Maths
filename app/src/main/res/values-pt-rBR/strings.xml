@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Notificações estão desativadas</string>
     <string name="notification_popup_description">Por favor, ative as notificações nas configurações do sistema para definir lembretes.\n\nObservação: as configurações de otimização da bateria ainda podem bloquear notificações.</string>
     <string name="notification_popup_confirmation_text">Abrir configurações</string>
-    <string name="notification_toast_text">Lembretes começam na noite após o intervalo escolhido</string>
+    <string name="notification_toast_text">Lembretes começam a partir das 17h após o intervalo escolhido</string>
+    <string name="notification_channel_name">Lembretes</string>
+    <string name="notification_channel_description">Lembretes para praticar cálculo mental</string>
+    <string name="notification_title">Lembrete</string>
+    <string name="notification_text">Reserve um momento para praticar cálculo mental + − × ÷</string>
+    <string name="daily_notification_text_one">1 dia seguido! Mantenha sua sequência viva hoje</string>
+    <string name="daily_notification_text_other">%s dias seguidos! Mantenha sua sequência viva hoje</string>
+    <string name="daily_reminder_popup_description">Jogue o desafio de hoje e mantenha sua sequência viva!\n\nQualquer progresso de jogo atual será perdido.</string>
+    <string name="daily_done_popup_reminder_tip">Dica: ative o lembrete diário no menu para não perder nenhum desafio</string>
     <string name="reset_app_popup_title">Reiniciar app?</string>
     <string name="reset_app_popup_description">Excluir todas as pontuações e configurações.</string>
     <string name="reset_app_popup_confirmation_text">Reiniciar</string>

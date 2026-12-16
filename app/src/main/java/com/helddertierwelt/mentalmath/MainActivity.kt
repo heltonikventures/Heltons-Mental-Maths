@@ -35,6 +35,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
+import com.helddertierwelt.mentalmath.data.notification.EXTRA_DAILY_REMINDER
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
@@ -43,6 +44,7 @@ import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import com.helddertierwelt.mentalmath.domain.settings.enums.ThemeMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.AlreadyPlayedPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.DailyNotAvailablePopUp
+import com.helddertierwelt.mentalmath.presentation.component.popup.DailyReminderPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.DeepLinkPopUp
 import com.helddertierwelt.mentalmath.presentation.screen.Navigation
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
@@ -72,7 +74,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
             lifecycleScope.launch {
-                handleDeepLinkIntent(intent)
+                if (intent.getBooleanExtra(EXTRA_DAILY_REMINDER, false)) {
+                    handleDailyReminderIntent()
+                } else if (intent.data != null) {
+                    handleDeepLinkIntent(intent)
+                }
             }
         }
         enableEdgeToEdge()
@@ -160,6 +166,30 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    // Daily challenge reminder pop up
+                    MainActivityViewModel.PopUp.DailyReminder -> {
+                        DailyReminderPopUp(
+                            onDismissRequest = { mainActivityViewModel.closePopUp() },
+                            onConfirm = {
+                                resultViewModel.closeAllPopUps()
+                                mainActivityViewModel.playFeedback(FeedbackType.START)
+                                navController.navigate("game") {
+                                    popUpTo(0) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                                gameViewModel.startGame(
+                                    DailyChallenge.configFor(LocalDate.now()),
+                                    settingsViewModel.settingsState.value
+                                )
+                                mainActivityViewModel.closePopUp()
+                            },
+                            onCancel = {
+                                mainActivityViewModel.playFeedback(FeedbackType.TAP)
+                                mainActivityViewModel.closePopUp()
+                            }
+                        )
+                    }
+
                     null -> {}
                 }
             }
@@ -169,7 +199,19 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         Log.d("DeepLink", "onNewIntent called. Intent: $intent")
         super.onNewIntent(intent)
-        lifecycleScope.launch { handleDeepLinkIntent(intent) }
+        lifecycleScope.launch {
+            if (intent.getBooleanExtra(EXTRA_DAILY_REMINDER, false)) {
+                handleDailyReminderIntent()
+            } else if (intent.data != null) {
+                handleDeepLinkIntent(intent)
+            }
+        }
+    }
+
+    private suspend fun handleDailyReminderIntent() {
+        if (settingsViewModel.loadDailyStatus().isPlayable) {
+            mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DailyReminder)
+        }
     }
 
 

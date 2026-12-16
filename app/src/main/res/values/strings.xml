@@ -152,7 +152,15 @@ Thank you for contributing!
     <string name="notification_popup_title">Notifications are disabled</string>
     <string name="notification_popup_description">Please enable notifications in your system settings to set reminders.\n\nNote: Battery optimization settings may still block notifications.</string>
     <string name="notification_popup_confirmation_text">Open settings</string>
-    <string name="notification_toast_text">Reminders start in the evening after the interval</string>
+    <string name="notification_toast_text">Reminders start from 5 pm after the interval</string>
+    <string name="notification_channel_name">Reminders</string>
+    <string name="notification_channel_description">Reminders to practice mental math</string>
+    <string name="notification_title">Reminder</string>
+    <string name="notification_text">Take a moment to practice mental math + − × ÷</string>
+    <string name="daily_notification_text_one">1 day in a row! Keep your streak alive today</string>
+    <string name="daily_notification_text_other">%s days in a row! Keep your streak alive today</string>
+    <string name="daily_reminder_popup_description">Play today\'s challenge and keep your streak alive!\n\nAny current game progress will be lost.</string>
+    <string name="daily_done_popup_reminder_tip">Tip: Turn on the daily reminder in the menu so you never miss a challenge</string>
 
     <string name="reset_app_popup_title">Reset app?</string>
     <string name="reset_app_popup_description">Deletes all scores and settings.</string>

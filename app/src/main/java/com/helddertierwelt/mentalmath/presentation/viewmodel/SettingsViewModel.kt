@@ -249,7 +249,7 @@ class SettingsViewModel @Inject constructor(
     fun countCompletedGame() {
         viewModelScope.launch(Dispatchers.IO) {
             val completedGames = gameRecordRepository.countCompletedGames()
-            if (completedGames % 50 == 0) {
+            if (completedGames % 30 == 0) {
                 _popUp.value = PopUp.Donation
             }
         }

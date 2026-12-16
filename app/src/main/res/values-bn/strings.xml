@@ -97,7 +97,15 @@
     <string name="notification_popup_title">নোটিফিকেশন বন্ধ আছে</string>
     <string name="notification_popup_description">রিমাইন্ডার সেট করতে আপনার সিস্টেম সেটিংসে নোটিফিকেশন চালু করুন।\n\nবিঃদ্রঃ: ব্যাটারি অপ্টিমাইজেশন সেটিংস নোটিফিকেশন ব্লক করতে পারে।</string>
     <string name="notification_popup_confirmation_text">সেটিংস খুলুন</string>
-    <string name="notification_toast_text">নির্ধারিত ব্যবধানের পর সন্ধ্যায় রিমাইন্ডার শুরু হবে</string>
+    <string name="notification_toast_text">নির্ধারিত ব্যবধানের পর বিকেল 5টা থেকে রিমাইন্ডার শুরু হবে</string>
+    <string name="notification_channel_name">রিমাইন্ডার</string>
+    <string name="notification_channel_description">মানসিক গণিত অনুশীলনের রিমাইন্ডার</string>
+    <string name="notification_title">রিমাইন্ডার</string>
+    <string name="notification_text">মানসিক গণিত অনুশীলনের জন্য একটু সময় নিন + − × ÷</string>
+    <string name="daily_notification_text_one">টানা 1 দিন! আজও আপনার স্ট্রিক ধরে রাখুন</string>
+    <string name="daily_notification_text_other">টানা %s দিন! আজও আপনার স্ট্রিক ধরে রাখুন</string>
+    <string name="daily_reminder_popup_description">আজকের চ্যালেঞ্জ খেলুন এবং আপনার স্ট্রিক ধরে রাখুন!\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
+    <string name="daily_done_popup_reminder_tip">টিপ: কোনো চ্যালেঞ্জ মিস না করতে মেনুতে দৈনিক রিমাইন্ডার চালু করুন</string>
     <string name="reset_app_popup_title">অ্যাপ রিসেট করবেন?</string>
     <string name="reset_app_popup_description">সমস্ত স্কোর এবং সেটিংস মুছে ফেলা হবে।</string>
     <string name="reset_app_popup_confirmation_text">রিসেট</string>

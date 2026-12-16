@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Notifications désactivées</string>
     <string name="notification_popup_description">Les rappels utilisent des notifications : vous devez autoriser les notifications dans les paramètres avant d’activer les rappels.\n\nNote : Les paramètres d’optimisation de la batterie pourraient bloquer les notifications.</string>
     <string name="notification_popup_confirmation_text">Ouvrir les paramètres</string>
-    <string name="notification_toast_text">Les rappels se font en fin d’après-midi</string>
+    <string name="notification_toast_text">Les rappels commencent à partir de 17 h après l’intervalle choisi</string>
+    <string name="notification_channel_name">Rappels</string>
+    <string name="notification_channel_description">Rappels pour pratiquer le calcul mental</string>
+    <string name="notification_title">Rappel</string>
+    <string name="notification_text">Prends un moment pour pratiquer le calcul mental + − × ÷</string>
+    <string name="daily_notification_text_one">1 jour d’affilée ! Ne casse pas ta série aujourd’hui</string>
+    <string name="daily_notification_text_other">%s jours d’affilée ! Ne casse pas ta série aujourd’hui</string>
+    <string name="daily_reminder_popup_description">Joue le défi d’aujourd’hui pour ne pas casser ta série !\n\nSi une partie est en cours, sa progression sera perdue.</string>
+    <string name="daily_done_popup_reminder_tip">Astuce : active les rappels journaliers dans le menu pour ne manquer aucun défi</string>
     <string name="reset_app_popup_title">Réinitialiser l’app ?</string>
     <string name="reset_app_popup_description">Supprime tous les scores et tous les paramètres.</string>
     <string name="reset_app_popup_confirmation_text">Réinitialiser</string>

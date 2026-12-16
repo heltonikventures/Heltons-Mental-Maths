@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Οι ειδοποιήσεις είναι απενεργοποιημένες</string>
     <string name="notification_popup_description">Ενεργοποιήστε τις ειδοποιήσεις στις ρυθμίσεις του συστήματός σας για να ορίσετε υπενθυμίσεις.\n\nΣημείωση: Οι ρυθμίσεις βελτιστοποίησης μπαταρίας της συσκευής ενδέχεται να εξακολουθούν να αποκλείουν τις ειδοποιήσεις.</string>
     <string name="notification_popup_confirmation_text">Άνοιγμα ρυθμίσεων</string>
-    <string name="notification_toast_text">Οι υπενθυμίσεις ξεκινούν το βράδυ μετά το επιλεγμένο διάστημα</string>
+    <string name="notification_toast_text">Οι υπενθυμίσεις ξεκινούν από τις 17:00 μετά το επιλεγμένο διάστημα</string>
+    <string name="notification_channel_name">Υπενθυμίσεις</string>
+    <string name="notification_channel_description">Υπενθυμίσεις για εξάσκηση στους νοερούς υπολογισμούς</string>
+    <string name="notification_title">Υπενθύμιση</string>
+    <string name="notification_text">Αφιερώστε λίγο χρόνο στους νοερούς υπολογισμούς + − × ÷</string>
+    <string name="daily_notification_text_one">1 ημέρα στη σειρά! Κρατήστε το σερί σας ζωντανό σήμερα</string>
+    <string name="daily_notification_text_other">%s ημέρες στη σειρά! Κρατήστε το σερί σας ζωντανό σήμερα</string>
+    <string name="daily_reminder_popup_description">Παίξτε τη σημερινή πρόκληση και κρατήστε το σερί σας ζωντανό!\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
+    <string name="daily_done_popup_reminder_tip">Συμβουλή: Ενεργοποιήστε την ημερήσια υπενθύμιση στο μενού για να μη χάνετε καμία πρόκληση</string>
     <string name="reset_app_popup_title">Επαναφορά εφαρμογής;</string>
     <string name="reset_app_popup_description">Διαγράφονται όλες οι βαθμολογίες και ρυθμίσεις.</string>
     <string name="reset_app_popup_confirmation_text">Επαναφορά</string>

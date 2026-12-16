@@ -28,6 +28,7 @@ import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
 private const val MENTAL_MATH_REMINDER_TAG = "mental_math_reminder_tag"
+private const val REMINDER_HOUR = 17
 
 object NotificationScheduler {
 
@@ -47,7 +48,7 @@ object NotificationScheduler {
                 .setInitialDelay(delay, TimeUnit.MILLISECONDS)
                 .setInputData(
                     workDataOf(
-                        "anchor_time" to anchorTime,
+                        "anchor_time" to triggerAt,
                         "repeat_interval_days" to repeatInterval
                     )
                 )
@@ -66,17 +67,23 @@ object NotificationScheduler {
     }
 
     private fun nextTriggerTime(anchorTimeMillis: Long, intervalDays: Int): Long {
-        val now = System.currentTimeMillis()
-        if (now < anchorTimeMillis) return anchorTimeMillis
+        val trigger = Calendar.getInstance().apply {
+            timeInMillis = anchorTimeMillis
+            set(Calendar.HOUR_OF_DAY, REMINDER_HOUR)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        while (trigger.timeInMillis <= System.currentTimeMillis()) {
+            trigger.add(Calendar.DAY_OF_YEAR, intervalDays)
+        }
 
-        val intervalMillis = intervalDays * 24L * 60 * 60 * 1000
-        val passedIntervals = (now - anchorTimeMillis) / intervalMillis + 1
-        return anchorTimeMillis + passedIntervals * intervalMillis
+        return trigger.timeInMillis
     }
 
     fun calculateAnchorTime(notificationMode: NotificationMode): Long {
         val anchor = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 18)
+            set(Calendar.HOUR_OF_DAY, REMINDER_HOUR)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)

@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Obaveštenja su onemogućena</string>
     <string name="notification_popup_description">Omogućite obaveštenja u sistemskim podešavanjima da biste postavili podsetnike.\n\nNapomena: Podešavanja optimizacije baterije i dalje mogu blokirati obaveštenja.</string>
     <string name="notification_popup_confirmation_text">Otvori podešavanja</string>
-    <string name="notification_toast_text">Podsetnici počinju uveče nakon isteka intervala</string>
+    <string name="notification_toast_text">Podsetnici počinju od 17 časova nakon isteka intervala</string>
+    <string name="notification_channel_name">Podsetnici</string>
+    <string name="notification_channel_description">Podsetnici za vežbanje računanja napamet</string>
+    <string name="notification_title">Podsetnik</string>
+    <string name="notification_text">Odvojite trenutak za računanje napamet + − × ÷</string>
+    <string name="daily_notification_text_one">Dana zaredom: 1. Održite svoj niz i danas!</string>
+    <string name="daily_notification_text_other">Dana zaredom: %s. Održite svoj niz i danas!</string>
+    <string name="daily_reminder_popup_description">Odigrajte današnji izazov i održite svoj niz!\n\nTrenutni napredak igre će biti izgubljen.</string>
+    <string name="daily_done_popup_reminder_tip">Savet: uključite dnevni podsetnik u meniju kako ne biste propustili nijedan izazov</string>
     <string name="reset_app_popup_title">Resetovati aplikaciju?</string>
     <string name="reset_app_popup_description">Brišu se svi rezultati i podešavanja.</string>
     <string name="reset_app_popup_confirmation_text">Resetuj</string>

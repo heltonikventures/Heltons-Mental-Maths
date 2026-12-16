@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Уведомления отключены</string>
     <string name="notification_popup_description">Пожалуйста, включите уведомления в настройках, чтобы получать напоминания.\n\nПримечание: оптимизация батареи всё равно может блокировать уведомления.</string>
     <string name="notification_popup_confirmation_text">Настройки</string>
-    <string name="notification_toast_text">Напоминания начинают приходить вечером, согласно выбранному интервалу</string>
+    <string name="notification_toast_text">Напоминания приходят с 17:00 по истечении выбранного интервала</string>
+    <string name="notification_channel_name">Напоминания</string>
+    <string name="notification_channel_description">Напоминания о тренировке устного счёта</string>
+    <string name="notification_title">Напоминание</string>
+    <string name="notification_text">Уделите минутку устному счёту + − × ÷</string>
+    <string name="daily_notification_text_one">Дней подряд: 1. Не прерывайте серию сегодня!</string>
+    <string name="daily_notification_text_other">Дней подряд: %s. Не прерывайте серию сегодня!</string>
+    <string name="daily_reminder_popup_description">Пройдите сегодняшнее испытание и сохраните свою серию!\n\nТекущая игра будет при этом завершена.</string>
+    <string name="daily_done_popup_reminder_tip">Совет: включите ежедневное напоминание в меню, чтобы не пропустить ни одного испытания</string>
     <string name="reset_app_popup_title">Сбросить приложение?</string>
     <string name="reset_app_popup_description">Удалит все результаты и настройки.</string>
     <string name="reset_app_popup_confirmation_text">Сбросить</string>

@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Bildirimler kapalı</string>
     <string name="notification_popup_description">Hatırlatıcı kurmak için sistem ayarlarından bildirimleri açın.\n\nNot: Pil tasarrufu ayarları bildirimleri yine de engelleyebilir.</string>
     <string name="notification_popup_confirmation_text">Ayarları aç</string>
-    <string name="notification_toast_text">Hatırlatıcılar, aralık dolduktan sonraki akşam başlar</string>
+    <string name="notification_toast_text">Hatırlatıcılar, aralık dolduktan sonra saat 17:00\'den itibaren başlar</string>
+    <string name="notification_channel_name">Hatırlatıcılar</string>
+    <string name="notification_channel_description">Zihinden matematik pratiği için hatırlatıcılar</string>
+    <string name="notification_title">Hatırlatıcı</string>
+    <string name="notification_text">Zihinden matematik pratiği için bir dakikanızı ayırın + − × ÷</string>
+    <string name="daily_notification_text_one">Üst üste 1 gün! Serinizi bugün de sürdürün</string>
+    <string name="daily_notification_text_other">Üst üste %s gün! Serinizi bugün de sürdürün</string>
+    <string name="daily_reminder_popup_description">Bugünkü meydan okumayı oynayın ve serinizi sürdürün!\n\nMevcut oyun ilerlemesi kaybolur.</string>
+    <string name="daily_done_popup_reminder_tip">İpucu: Hiçbir meydan okumayı kaçırmamak için menüden günlük hatırlatıcıyı açın</string>
     <string name="reset_app_popup_title">Uygulama sıfırlansın mı?</string>
     <string name="reset_app_popup_description">Tüm puanlar ve ayarlar silinir.</string>
     <string name="reset_app_popup_confirmation_text">Sıfırla</string>

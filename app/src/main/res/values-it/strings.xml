@@ -97,7 +97,15 @@
     <string name="notification_popup_title">Le notifiche sono disattivate</string>
     <string name="notification_popup_description">Attiva le notifiche nelle impostazioni di sistema per impostare i promemoria.\n\nNota: le impostazioni di ottimizzazione della batteria potrebbero comunque bloccarle.</string>
     <string name="notification_popup_confirmation_text">Apri impostazioni</string>
-    <string name="notification_toast_text">I promemoria inizieranno di sera dopo l\'intervallo scelto</string>
+    <string name="notification_toast_text">I promemoria inizieranno dalle 17:00 dopo l\'intervallo scelto</string>
+    <string name="notification_channel_name">Promemoria</string>
+    <string name="notification_channel_description">Promemoria per esercitarsi con il calcolo mentale</string>
+    <string name="notification_title">Promemoria</string>
+    <string name="notification_text">Prenditi un momento per esercitarti con il calcolo mentale + − × ÷</string>
+    <string name="daily_notification_text_one">1 giorno di fila! Mantieni viva la tua serie oggi</string>
+    <string name="daily_notification_text_other">%s giorni di fila! Mantieni viva la tua serie oggi</string>
+    <string name="daily_reminder_popup_description">Gioca la sfida di oggi e mantieni viva la tua serie!\n\nI progressi della partita attuale andranno perduti.</string>
+    <string name="daily_done_popup_reminder_tip">Suggerimento: attiva il promemoria giornaliero nel menu per non perdere nessuna sfida</string>
     <string name="reset_app_popup_title">Ripristinare l\'app?</string>
     <string name="reset_app_popup_description">Cancella tutti i punteggi e le impostazioni.</string>
     <string name="reset_app_popup_confirmation_text">Ripristina</string>

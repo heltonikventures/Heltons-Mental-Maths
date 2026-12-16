@@ -35,6 +35,7 @@ class MainActivityViewModel @Inject constructor(
         data class DeepLink(val linkGame: LinkGame, val isDailyChallenge: Boolean) : PopUp
         data object AlreadyPlayed : PopUp
         data object DailyNotAvailable : PopUp
+        data object DailyReminder : PopUp
     }
 
     private val _popUp = MutableStateFlow<PopUp?>(null)

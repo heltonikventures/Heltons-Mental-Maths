@@ -28,24 +28,84 @@ import android.os.Build
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
-import androidx.work.Worker
+import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.helddertierwelt.mentalmath.MainActivity
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.data.repository.GameRecordRepository
+import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
+import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+import java.time.LocalDate
 
 private const val CHANNEL_ID = "mental_math"
-private const val CHANNEL_NAME = "Mental Math Reminders"
+const val EXTRA_DAILY_REMINDER = "daily_reminder"
 
-class NotificationWorker(context: Context, workerParams: WorkerParameters) : Worker(context, workerParams) {
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface NotificationWorkerEntryPoint {
+    fun gameRecordRepository(): GameRecordRepository
+}
 
-    override fun doWork(): Result {
+class NotificationWorker(context: Context, workerParams: WorkerParameters) : CoroutineWorker(context, workerParams) {
+
+    override suspend fun doWork(): Result {
+        val notificationMode = repeatIntervalToMode(inputData.getInt("repeat_interval_days", 0))
+        val dailyStreak = if (notificationMode == NotificationMode.DAILY) loadStreakIfDailyOpen() else 0
+
+        when (dailyStreak) {
+            0 -> {
+                showNotification(
+                    title = applicationContext.getString(R.string.notification_title),
+                    text = applicationContext.getString(R.string.notification_text),
+                    isDailyReminder = false
+                )
+            }
+            1 -> {
+                showNotification(
+                    title = applicationContext.getString(R.string.daily_challenge),
+                    text = applicationContext.getString(R.string.daily_notification_text_one),
+                    isDailyReminder = true
+                )
+            }
+            else -> {
+                showNotification(
+                    title = applicationContext.getString(R.string.daily_challenge),
+                    text = AppLocale.format(applicationContext.getString(R.string.daily_notification_text_other), dailyStreak),
+                    isDailyReminder = true
+                )
+            }
+        }
+
+        NotificationScheduler.scheduleNotificationWork(
+            applicationContext,
+            notificationMode,
+            inputData.getLong("anchor_time", 0L)
+        )
+
+        return Result.success()
+    }
+
+    private suspend fun loadStreakIfDailyOpen(): Int {
+        val gameRecordRepository = EntryPointAccessors
+            .fromApplication(applicationContext, NotificationWorkerEntryPoint::class.java)
+            .gameRecordRepository()
+        val dailyStatus = DailyChallenge.status(gameRecordRepository.findPlayedDailies(), LocalDate.now())
+        return if (dailyStatus.isPlayable) dailyStatus.streak else 0
+    }
+
+    private fun showNotification(title: String, text: String, isDailyReminder: Boolean) {
         createNotificationChannel()
         val notificationManager =
             applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            putExtra(EXTRA_DAILY_REMINDER, isDailyReminder)
         }
         val pendingIntent = PendingIntent.getActivity(
             applicationContext,
@@ -55,8 +115,8 @@ class NotificationWorker(context: Context, workerParams: WorkerParameters) : Wor
         )
 
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-            .setContentTitle("Reminder")
-            .setContentText("Take a moment to practice mental math + − × ÷")
+            .setContentTitle(title)
+            .setContentText(text)
             .setSmallIcon(R.drawable.icon_notification_monochrome)
             .setColor(Color(0xFF3C3F41).toArgb())
             .setContentIntent(pendingIntent)
@@ -67,26 +127,16 @@ class NotificationWorker(context: Context, workerParams: WorkerParameters) : Wor
             .build()
 
         notificationManager.notify(0, notification)
-
-        val repeatInterval = inputData.getInt("repeat_interval_days", 0)
-        val anchorTime = inputData.getLong("anchor_time", 0L)
-        NotificationScheduler.scheduleNotificationWork(
-            applicationContext,
-            repeatIntervalToMode(repeatInterval),
-            anchorTime
-        )
-
-        return Result.success()
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                CHANNEL_NAME,
+                applicationContext.getString(R.string.notification_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Channel for mental math reminders"
+                description = applicationContext.getString(R.string.notification_channel_description)
             }
 
             val notificationManager =

@@ -73,6 +73,7 @@ import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
+import com.helddertierwelt.mentalmath.domain.settings.enums.NotificationMode
 import com.helddertierwelt.mentalmath.presentation.component.popup.DailyChallengeDonePopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.LinkGameResultPopUp
 import com.helddertierwelt.mentalmath.presentation.component.popup.MemoryCompletedPopUp
@@ -89,6 +90,7 @@ import com.helddertierwelt.mentalmath.presentation.keyboard.rememberResultKeyboa
 import com.helddertierwelt.mentalmath.presentation.keyboard.resultKeyboardInput
 import com.helddertierwelt.mentalmath.presentation.theme.MentalMathTheme
 import com.helddertierwelt.mentalmath.presentation.viewmodel.ResultViewModel
+import com.helddertierwelt.mentalmath.presentation.viewmodel.SettingsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -108,6 +110,7 @@ fun ResultScreen(
     // viewModels
     val viewModelStoreOwner = LocalActivity.current as ViewModelStoreOwner
     val resultViewModel: ResultViewModel = hiltViewModel(viewModelStoreOwner)
+    val settingsViewModel: SettingsViewModel = hiltViewModel(viewModelStoreOwner)
 
     // variables
     val keyboard = rememberResultKeyboard()
@@ -396,14 +399,22 @@ fun ResultScreen(
                     resultViewModel.playResultFeedback()
                 }
             }
+            val notificationMode = settingsViewModel.settingsState.collectAsState().value.notificationMode
+            val doneDescription = AppLocale.format(
+                stringResource(R.string.daily_done_popup_description),
+                dailyDateText,
+                formatScore(currentScore),
+                streakText
+            )
+            val reminderTip = stringResource(R.string.daily_done_popup_reminder_tip)
+
             DailyChallengeDonePopUp(
                 streak = dailyStreak,
-                description = AppLocale.format(
-                    stringResource(R.string.daily_done_popup_description),
-                    dailyDateText,
-                    formatScore(currentScore),
-                    streakText
-                ),
+                description = if (notificationMode == NotificationMode.DAILY) {
+                    doneDescription
+                } else {
+                    "$doneDescription\n\n$reminderTip"
+                },
                 onDismissRequest = { resultViewModel.closePopUp(popUp) },
                 onCancel = {
                     resultViewModel.playFeedback(FeedbackType.TAP)
