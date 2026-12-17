@@ -188,8 +188,10 @@ fun HistoryScreen(
             operation = rangeFilterOperation,
             startRange = operationFilter[rangeFilterOperation] ?: 1..9,
             isOpenedByKeyboard = keyboard.position != null,
+            onRangeChangeSound = { historyViewModel.playFeedback(FeedbackType.SLIDER) },
             onConfirm = { historyViewModel.confirmRangeFilter(rangeFilterOperation, it) },
             onCancel = { historyViewModel.cancelRangeFilter() },
+            onDismissRequest = { historyViewModel.setRangeFilterOperation(null) },
         )
     }
 

@@ -52,8 +52,10 @@ class RangeFilterPopUpTest {
                     operation = Operation.ADDITION,
                     startRange = startRange,
                     isOpenedByKeyboard = isOpenedByKeyboard,
+                    onRangeChangeSound = {},
                     onConfirm = { confirmedRange = it },
                     onCancel = { cancelCount++ },
+                    onDismissRequest = {},
                 )
             }
         }

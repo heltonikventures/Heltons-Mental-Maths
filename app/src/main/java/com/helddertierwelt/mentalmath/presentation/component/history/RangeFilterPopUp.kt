@@ -53,8 +53,10 @@ fun RangeFilterPopUp(
     operation: Operation,
     startRange: IntRange,
     isOpenedByKeyboard: Boolean,
+    onRangeChangeSound: () -> Unit,
     onConfirm: (IntRange) -> Unit,
     onCancel: () -> Unit,
+    onDismissRequest: () -> Unit,
 ) {
     val dimens = MentalMathTheme.dimens
     val startPosition = if (isOpenedByKeyboard) RangeFilterPosition.SLIDER else null
@@ -86,11 +88,14 @@ fun RangeFilterPopUp(
         modifier = Modifier.rangeFilterKeyboardInput(
             keyboard = keyboard,
             range = range,
-            onRangeChange = { range = it },
+            onRangeChange = {
+                onRangeChangeSound()
+                range = it
+            },
             onConfirm = { onConfirm(range) },
             onCancel = onCancel,
         ),
-        onDismissRequest = onCancel,
+        onDismissRequest = onDismissRequest,
         icon = {
             Icon(
                 painter = painterResource(iconId),
@@ -104,7 +109,10 @@ fun RangeFilterPopUp(
                 CustomRangeSlider(
                     valueRange = 1..9,
                     value = range,
-                    onValueChange = { range = it },
+                    onValueChange = {
+                        onRangeChangeSound()
+                        range = it
+                    },
                     onValueChangeFinished = {},
                     isEnabled = true,
                     activeTrackColor = color,
