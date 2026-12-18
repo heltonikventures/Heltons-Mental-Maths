@@ -132,6 +132,9 @@ interface GameRecordDao {
     @Query("DELETE FROM game_records")
     suspend fun deleteAll()
 
+    @Query("DELETE FROM game_records WHERE id = :id")
+    suspend fun deleteById(id: Int)
+
     @Query("SELECT * FROM game_records WHERE score > 0 ORDER BY id DESC")
     suspend fun findAll(): List<GameRecord>
 

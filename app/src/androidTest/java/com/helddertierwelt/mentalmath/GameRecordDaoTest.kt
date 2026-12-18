@@ -35,6 +35,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -261,6 +262,18 @@ class GameRecordDaoTest {
 
         assertNull(dao.findById(id))
         assertFalse(wasAlreadyPlayed(game))
+    }
+
+    @Test
+    fun deleteByIdRemovesOnlyThisGame() = runBlocking {
+        val id = dao.insert(game).toInt()
+        val otherId = dao.insert(game.copy(seed = game.seed + 1)).toInt()
+
+        dao.deleteById(id)
+
+        assertNull(dao.findById(id))
+        assertFalse(wasAlreadyPlayed(game))
+        assertNotNull(dao.findById(otherId))
     }
 
     private fun dailyGame(seed: Long, playedAt: String, totalAnswers: Int) = game.copy(

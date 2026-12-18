@@ -72,6 +72,10 @@ class FakeGameRecordDao : GameRecordDao {
         records.clear()
     }
 
+    override suspend fun deleteById(id: Int) {
+        records.removeAll { it.id == id }
+    }
+
     override suspend fun resetAllRecords() {
         records.replaceAll {
             it.copy(

@@ -148,6 +148,10 @@ class GameRecordRepository @Inject constructor(
         gameRecordDao.deleteAll()
     }
 
+    suspend fun deleteGameRecord(id: Int) {
+        gameRecordDao.deleteById(id)
+    }
+
     suspend fun findAllGameRecords(): List<GameRecord> {
         return gameRecordDao.findAll()
     }

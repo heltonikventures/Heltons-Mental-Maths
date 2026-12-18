@@ -603,6 +603,27 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `game cancelled before the first answer is not saved`() = runGameTest {
+        startGame(GameMode.PROBLEMS, limit = 1)
+
+        viewModel.cancelGame()
+        scheduler.runCurrent()
+
+        assertTrue(gameRecordDao.records.isEmpty())
+    }
+
+    @Test
+    fun `game cancelled after a skipped problem is saved`() = runGameTest {
+        startGame(GameMode.PROBLEMS, limit = 1)
+        skipProblem()
+
+        viewModel.cancelGame()
+        scheduler.runCurrent()
+
+        assertEquals(1, gameRecordDao.records.size)
+    }
+
+    @Test
     fun `completed problems match the problems counted from the answers`() = runGameTest {
         startGame(GameMode.TRAINING, limit = 3)
 

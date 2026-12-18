@@ -234,7 +234,12 @@ class GameViewModel @Inject constructor(
     fun cancelGame() {
         playFeedback(FeedbackType.STOP)
         pauseTimer()
-        saveState(_gameState.value.copy(isGameStarted = false))
+        val state = _gameState.value
+        saveState(state.copy(isGameStarted = false))
+
+        if (state.totalAnswers == 0) {
+            deleteStartedGameRecord(state)
+        }
     }
 
     fun resetGameData() {
@@ -718,6 +723,14 @@ class GameViewModel @Inject constructor(
             // wait first, the state must be read after the insert, otherwise an outdated state is saved
             val gameRecordId = insert.await().toInt()
             saveState(_gameState.value.copy(gameRecordId = gameRecordId))
+        }
+    }
+
+    private fun deleteStartedGameRecord(state: GameState) {
+        val insert = startedGameRecordId
+        applicationScope.launch {
+            val id = insert?.await()?.toInt() ?: state.gameRecordId
+            gameRecordRepository.deleteGameRecord(id)
         }
     }
 
