@@ -53,8 +53,8 @@ fun ProgressColumn(
 ) {
     val dimens = MentalMathTheme.dimens
     val tooltipText = when (gameMode) {
-        GameMode.TIMED -> stringResource(R.string.time_spent)
-        GameMode.PROBLEMS -> stringResource(R.string.problems_completed)
+        GameMode.TIMED -> stringResource(R.string.problems_completed)
+        GameMode.PROBLEMS -> stringResource(R.string.time_spent)
         GameMode.SURVIVAL -> stringResource(R.string.problems_completed)
         GameMode.MEMORY -> stringResource(R.string.problems_completed)
         GameMode.TRAINING -> stringResource(R.string.time_spent)

@@ -198,7 +198,7 @@ fun GameScreen(
             when (event) {
                 GameViewModel.GameEvent.GameFinished -> {
 
-                    settingsViewModel.countCompletedGame()
+                    settingsViewModel.checkDonationPopUp()
                     val currentGameState = gameViewModel.gameState.value
                     val isDailyGame = DailyChallenge.isDailyGame(currentGameState.toGameConfig(), currentGameState.startedAt)
                     if (isDailyGame) {
