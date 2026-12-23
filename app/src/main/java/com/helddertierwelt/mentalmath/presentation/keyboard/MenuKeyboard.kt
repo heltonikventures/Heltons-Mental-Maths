@@ -30,7 +30,7 @@ enum class MenuEntry {
     GAME_SETTINGS, FORM, INPUT_DIRECTION, INPUT_MODE,
     APP_SETTINGS, THEME, SOUND, VIBRATION, NOTIFICATION, LANGUAGE,
     SUPPORT, FEEDBACK, TRANSLATE, RECOMMEND, DONATE,
-    ABOUT, RESET
+    HOW_TO_PLAY, ABOUT, RESET
 }
 
 fun Modifier.menuEntry(keyboard: SettingsKeyboard, entry: MenuEntry, onConfirm: () -> Unit): Modifier = composed {
@@ -123,6 +123,6 @@ private fun visibleMenuEntries(expandedGroup: SettingsGroup?): List<MenuEntry> {
     if (expandedGroup == SettingsGroup.SUPPORT) {
         entries += listOf(MenuEntry.FEEDBACK, MenuEntry.TRANSLATE, MenuEntry.RECOMMEND, MenuEntry.DONATE)
     }
-    entries += listOf(MenuEntry.ABOUT, MenuEntry.RESET)
+    entries += listOf(MenuEntry.HOW_TO_PLAY, MenuEntry.ABOUT, MenuEntry.RESET)
     return entries
 }

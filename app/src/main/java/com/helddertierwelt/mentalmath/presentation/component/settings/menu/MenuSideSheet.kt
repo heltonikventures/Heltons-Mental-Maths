@@ -692,6 +692,22 @@ fun MenuSideSheet(
                             }
                         )
 
+                        IntentRow(
+                            iconResId = R.drawable.help_24dp,
+                            contentDescription = "How to Play",
+                            text = stringResource(R.string.how_to_play),
+                            intentProvider = {
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    "https://mental-math.codeberg.page/how-to-play/".toUri()
+                                )
+                            },
+                            onClickSound = { settingsViewModel.playFeedback(FeedbackType.TAP) },
+                            errorMessage = stringResource(R.string.no_browser),
+                            keyboard = keyboard,
+                            entry = MenuEntry.HOW_TO_PLAY
+                        )
+
                         // Website Link
                         IntentRow(
                             iconResId = R.drawable.info_24dp,

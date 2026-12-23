@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">Вибрация может зависеть от устройства или настроек системы</string>
     <string name="language">Язык</string>
     <string name="about">О приложении</string>
+    <string name="how_to_play">Как играть</string>
     <string name="feedback">Обратная связь</string>
     <string name="recommend">Рекомендовать</string>
     <string name="translate">Перевести</string>

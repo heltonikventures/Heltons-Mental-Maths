@@ -85,6 +85,7 @@ Thank you for contributing!
     <string name="vibration_toast_text">Vibration may be affected by your device or system settings</string>
     <string name="language">Language</string>
     <string name="about">About</string>
+    <string name="how_to_play">How to Play</string>
     <string name="feedback">Feed\u200Bback</string>
     <string name="recommend">Recom\u200Bmend</string>
     <string name="translate">Translate</string>

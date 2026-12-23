@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">Vibracija može zavisiti od uređaja ili podešavanja sistema</string>
     <string name="language">Jezik</string>
     <string name="about">O aplikaciji</string>
+    <string name="how_to_play">Kako igrati</string>
     <string name="feedback">Povratne informacije</string>
     <string name="recommend">Preporuči</string>
     <string name="translate">Prevedi</string>

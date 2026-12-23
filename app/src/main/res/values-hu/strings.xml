@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">A rezgés függhet az eszköztől vagy a rendszerbeállításoktól</string>
     <string name="language">Nyelv</string>
     <string name="about">Rólunk</string>
+    <string name="how_to_play">Útmutató</string>
     <string name="feedback">Vissza\u200Bjelzés</string>
     <string name="recommend">Aján\u200Blás</string>
     <string name="translate">Fordítás</string>

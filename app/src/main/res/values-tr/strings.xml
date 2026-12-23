@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">Titreşim, cihazınızın veya sistem ayarlarınızın etkisiyle değişebilir</string>
     <string name="language">Dil</string>
     <string name="about">Hakkında</string>
+    <string name="how_to_play">Nasıl Oynanır</string>
     <string name="feedback">Geri​bildirim</string>
     <string name="recommend">Tavsiye​et</string>
     <string name="translate">Çeviri yap</string>

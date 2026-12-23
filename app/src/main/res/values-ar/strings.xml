@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">قد تتأثر الاهتزازات بالجهاز أو إعدادات النظام</string>
     <string name="language">اللغة</string>
     <string name="about">حول التطبيق</string>
+    <string name="how_to_play">طريقة اللعب</string>
     <string name="feedback">علِّق حول التطبيق</string>
     <string name="recommend">وصِّ بالتطبيق</string>
     <string name="translate">ترجِم التطبيق</string>

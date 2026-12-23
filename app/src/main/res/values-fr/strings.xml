@@ -35,6 +35,7 @@
     <string name="vibration_toast_text">Les vibrations peuvent dépendre de l’appareil ou des paramètres système</string>
     <string name="language">Langue</string>
     <string name="about">À propos</string>
+    <string name="how_to_play">Comment jouer</string>
     <string name="feedback">Commenter</string>
     <string name="recommend">Recommander</string>
     <string name="translate">Traduire</string>
