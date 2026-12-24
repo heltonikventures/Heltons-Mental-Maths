@@ -52,7 +52,7 @@ Explore the complete history of all your scored games. You can sort the list by 
 Play a new Daily Challenge every day with the same 20 problems for everyone and keep your streak going. Or start a Random Game with randomly chosen settings for some variety.
 
 #### Practice Reminders
-Set up periodic reminders to support regular mental math practice. Notifications are sent in the evening (around 6 p.m.) and can be scheduled daily, every three days, or weekly.
+Set up periodic reminders to support regular mental math practice. Notifications are sent in the late afternoon (from 5 p.m.) and can be scheduled daily, every three days, or weekly.
 
 #### Customizable Interface
 Display math problems horizontally or vertically. Set the input direction to left-to-right or right-to-left. Choose your preferred keypad style, either numeric or phone-style.

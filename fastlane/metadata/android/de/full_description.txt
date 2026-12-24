@@ -31,7 +31,7 @@ Tägliche Challenge & Zufälliges Spiel
 Jeden Tag gibt es eine neue Challenge mit denselben 20 Aufgaben für alle. Spiele sie täglich, um deine Serie am Laufen zu halten. Oder starte ein zufälliges Spiel mit zufälligen Einstellungen für mehr Abwechslung.
 
 Übungs-Erinnerungen
-Erhalte regelmäßige Erinnerungen für dein Kopfrechentraining. Die Benachrichtigungen werden am frühen Abend (nach 18 Uhr) gesendet und können täglich, alle drei Tage oder wöchentlich geplant werden.
+Erhalte regelmäßige Erinnerungen für dein Kopfrechentraining. Die Benachrichtigungen werden am späten Nachmittag (ab 17 Uhr) gesendet und können täglich, alle drei Tage oder wöchentlich geplant werden.
 
 Anpassbare Benutzeroberfläche
 Wähle deine bevorzugte Eingabemethode (Ziffernblock oder Telefon-Tastatur), zeige die Aufgaben horizontal oder vertikal an und passe die Eingaberichtung an deine persönlichen Vorlieben an (links-nach-rechts oder rechts-nach-links).
