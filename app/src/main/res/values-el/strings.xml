@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Υπενθυμίσεις για εξάσκηση στους νοερούς υπολογισμούς</string>
     <string name="notification_title">Υπενθύμιση</string>
     <string name="notification_text">Αφιερώστε λίγο χρόνο στους νοερούς υπολογισμούς + − × ÷</string>
-    <string name="daily_notification_text_one">1 ημέρα στη σειρά! Παίξτε πριν τα μεσάνυχτα για να συνεχίσετε</string>
-    <string name="daily_notification_text_other">%s ημέρες στη σειρά! Παίξτε πριν τα μεσάνυχτα για να συνεχίσετε</string>
+    <string name="daily_notification_text_one">1 ημέρα στη σειρά! Παίξτε ξανά πριν τα μεσάνυχτα</string>
+    <string name="daily_notification_text_other">%s ημέρες στη σειρά! Παίξτε ξανά πριν τα μεσάνυχτα</string>
     <string name="daily_reminder_popup_description">Παίξτε τη σημερινή πρόκληση και κρατήστε το σερί σας ζωντανό!\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
     <string name="daily_reminder_popup_expired_description">Η πρόκληση της %s έληξε. Παίξτε τη σημερινή και ξεκινήστε ένα νέο σερί!\n\nΗ τρέχουσα πρόοδος σε παιχνίδι θα χαθεί.</string>
     <string name="daily_done_popup_reminder_tip">Συμβουλή: Ενεργοποιήστε την ημερήσια υπενθύμιση στο μενού για να μη χάνετε καμία πρόκληση</string>

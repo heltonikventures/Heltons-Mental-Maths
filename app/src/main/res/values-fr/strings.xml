@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Rappels pour pratiquer le calcul mental</string>
     <string name="notification_title">Rappel</string>
     <string name="notification_text">Prends un moment pour pratiquer le calcul mental + − × ÷</string>
-    <string name="daily_notification_text_one">1 jour d’affilée ! Joue avant minuit pour continuer</string>
-    <string name="daily_notification_text_other">%s jours d’affilée ! Joue avant minuit pour continuer</string>
+    <string name="daily_notification_text_one">1 jour d’affilée ! Rejoue avant minuit</string>
+    <string name="daily_notification_text_other">%s jours d’affilée ! Rejoue avant minuit</string>
     <string name="daily_reminder_popup_description">Joue le défi d’aujourd’hui pour ne pas casser ta série !\n\nSi une partie est en cours, sa progression sera perdue.</string>
     <string name="daily_reminder_popup_expired_description">Le défi du %s est terminé. Joue celui d’aujourd’hui et commence une nouvelle série !\n\nSi une partie est en cours, sa progression sera perdue.</string>
     <string name="daily_done_popup_reminder_tip">Astuce : active les rappels journaliers dans le menu pour ne manquer aucun défi</string>

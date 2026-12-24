@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Lembretes para praticar cálculo mental</string>
     <string name="notification_title">Lembrete</string>
     <string name="notification_text">Reserve um momento para praticar cálculo mental + − × ÷</string>
-    <string name="daily_notification_text_one">1 dia seguido! Jogue antes da meia-noite para continuar</string>
-    <string name="daily_notification_text_other">%s dias seguidos! Jogue antes da meia-noite para continuar</string>
+    <string name="daily_notification_text_one">1 dia seguido! Jogue de novo antes da meia-noite</string>
+    <string name="daily_notification_text_other">%s dias seguidos! Jogue de novo antes da meia-noite</string>
     <string name="daily_reminder_popup_description">Jogue o desafio de hoje e mantenha sua sequência viva!\n\nQualquer progresso de jogo atual será perdido.</string>
     <string name="daily_reminder_popup_expired_description">O desafio de %s terminou. Jogue o de hoje e comece uma nova sequência!\n\nQualquer progresso de jogo atual será perdido.</string>
     <string name="daily_done_popup_reminder_tip">Dica: ative o lembrete diário no menu para não perder nenhum desafio</string>

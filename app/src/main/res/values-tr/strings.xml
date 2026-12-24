@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Zihinden matematik pratiği için hatırlatıcılar</string>
     <string name="notification_title">Hatırlatıcı</string>
     <string name="notification_text">Zihinden matematik pratiği için bir dakikanızı ayırın + − × ÷</string>
-    <string name="daily_notification_text_one">Üst üste 1 gün! Seriniz için gece yarısından önce oynayın</string>
-    <string name="daily_notification_text_other">Üst üste %s gün! Seriniz için gece yarısından önce oynayın</string>
+    <string name="daily_notification_text_one">Üst üste 1 gün! Gece yarısından önce tekrar oynayın</string>
+    <string name="daily_notification_text_other">Üst üste %s gün! Gece yarısından önce tekrar oynayın</string>
     <string name="daily_reminder_popup_description">Bugünkü meydan okumayı oynayın ve serinizi sürdürün!\n\nMevcut oyun ilerlemesi kaybolur.</string>
     <string name="daily_reminder_popup_expired_description">%s tarihli meydan okuma sona erdi. Bugünkünü oynayın ve yeni bir seri başlatın!\n\nMevcut oyun ilerlemesi kaybolur.</string>
     <string name="daily_done_popup_reminder_tip">İpucu: Hiçbir meydan okumayı kaçırmamak için menüden günlük hatırlatıcıyı açın</string>

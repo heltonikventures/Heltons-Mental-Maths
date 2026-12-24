@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Podsjetnici za vježbanje računanja napamet</string>
     <string name="notification_title">Podsjetnik</string>
     <string name="notification_text">Odvojite trenutak za računanje napamet + − × ÷</string>
-    <string name="daily_notification_text_one">Dana zaredom: 1. Igrajte prije ponoći i održite svoj niz!</string>
-    <string name="daily_notification_text_other">Dana zaredom: %s. Igrajte prije ponoći i održite svoj niz!</string>
+    <string name="daily_notification_text_one">Dana zaredom: 1. Igrajte ponovno prije ponoći!</string>
+    <string name="daily_notification_text_other">Dana zaredom: %s. Igrajte ponovno prije ponoći!</string>
     <string name="daily_reminder_popup_description">Odigrajte današnji izazov i održite svoj niz!\n\nTrenutni napredak igre bit će izgubljen.</string>
     <string name="daily_reminder_popup_expired_description">Izazov od %s je istekao. Odigrajte današnji i započnite novi niz!\n\nTrenutni napredak igre bit će izgubljen.</string>
     <string name="daily_done_popup_reminder_tip">Savjet: uključite dnevni podsjetnik u izborniku kako ne biste propustili nijedan izazov</string>

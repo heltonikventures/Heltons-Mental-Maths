@@ -103,8 +103,8 @@
     <string name="notification_channel_description">মানসিক গণিত অনুশীলনের রিমাইন্ডার</string>
     <string name="notification_title">রিমাইন্ডার</string>
     <string name="notification_text">মানসিক গণিত অনুশীলনের জন্য একটু সময় নিন + − × ÷</string>
-    <string name="daily_notification_text_one">টানা 1 দিন! স্ট্রিক ধরে রাখতে রাত 12টার আগে খেলুন</string>
-    <string name="daily_notification_text_other">টানা %s দিন! স্ট্রিক ধরে রাখতে রাত 12টার আগে খেলুন</string>
+    <string name="daily_notification_text_one">টানা 1 দিন! রাত 12টার আগে আবার খেলুন</string>
+    <string name="daily_notification_text_other">টানা %s দিন! রাত 12টার আগে আবার খেলুন</string>
     <string name="daily_reminder_popup_description">আজকের চ্যালেঞ্জ খেলুন এবং আপনার স্ট্রিক ধরে রাখুন!\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
     <string name="daily_reminder_popup_expired_description">%s-এর চ্যালেঞ্জ শেষ হয়ে গেছে। আজকের চ্যালেঞ্জ খেলুন এবং নতুন স্ট্রিক শুরু করুন!\n\nবর্তমান গেমের যেকোনো অগ্রগতি মুছে যাবে।</string>
     <string name="daily_done_popup_reminder_tip">টিপ: কোনো চ্যালেঞ্জ মিস না করতে মেনুতে দৈনিক রিমাইন্ডার চালু করুন</string>

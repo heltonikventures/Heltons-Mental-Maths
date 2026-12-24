@@ -103,8 +103,8 @@
     <string name="notification_channel_description">Напоминания о тренировке устного счёта</string>
     <string name="notification_title">Напоминание</string>
     <string name="notification_text">Уделите минутку устному счёту + − × ÷</string>
-    <string name="daily_notification_text_one">Дней подряд: 1. Сыграйте до полуночи, чтобы продолжить серию!</string>
-    <string name="daily_notification_text_other">Дней подряд: %s. Сыграйте до полуночи, чтобы продолжить серию!</string>
+    <string name="daily_notification_text_one">Дней подряд: 1. Сыграйте снова до полуночи!</string>
+    <string name="daily_notification_text_other">Дней подряд: %s. Сыграйте снова до полуночи!</string>
     <string name="daily_reminder_popup_description">Пройдите сегодняшнее испытание и сохраните свою серию!\n\nТекущая игра будет при этом завершена.</string>
     <string name="daily_reminder_popup_expired_description">Испытание за %s уже закончилось. Пройдите сегодняшнее и начните новую серию!\n\nТекущая игра будет при этом завершена.</string>
     <string name="daily_done_popup_reminder_tip">Совет: включите ежедневное напоминание в меню, чтобы не пропустить ни одного испытания</string>
