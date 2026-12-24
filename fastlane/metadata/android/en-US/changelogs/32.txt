@@ -1,7 +1,10 @@
 - Landscape mode for phones, with a button to move the number pad to the left or right side
 - New Daily Challenge: 20 problems every day, the same for everyone. Play daily to keep your streak going. You can find it in the menu
+- History: press and hold an operation at the top to filter by its exact difficulty as well
 - The daily reminder now reminds you of the Daily Challenge while your streak is running, and tapping it lets you start the challenge right away
 - Reminders arrive from 5 pm, no longer end a running game and are translated into all app languages
-- History: press and hold an operation at the top to filter by its exact difficulty as well
 - Training sessions can now be shared with a link, from the menu or the result screen. The link can be played as often as you like
 - New menu entry under Support to help translate the app on Weblate
+- Survival and Memory now share the same score: 1,000 points per correct answer plus a speed bonus of up to 1,000. Scores of your previous games were recalculated
+- Shared results can only be opened with this version or newer
+- New menu entry How to Play opens a step-by-step guide to all screens and features on the website

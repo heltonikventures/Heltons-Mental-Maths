@@ -69,6 +69,8 @@ import com.helddertierwelt.mentalmath.data.entity.toGameConfig
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGamePopUpInfo
+import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGameResultType
+import com.helddertierwelt.mentalmath.domain.result.GameResultType
 import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil
@@ -425,11 +427,19 @@ fun ResultScreen(
         }
 
         ResultViewModel.PopUp.LinkGameResult -> {
-            val gamePopUpInfo = getGamePopUpInfo(currentScore, linkScore, seed)
+            val showScoreDecimals = linkScore != null &&
+                formatScore(currentScore) == formatScore(linkScore) &&
+                getGameResultType(currentScore, linkScore) != GameResultType.DRAW
+            val gamePopUpInfo = getGamePopUpInfo(currentScore, linkScore, seed, showScoreDecimals)
             val shareMessage = if (linkScore == null) {
                 AppLocale.format(stringResource(R.string.result_share_message_waiting), formatScore(currentScore), seed)
             } else {
-                AppLocale.format(stringResource(R.string.result_share_message), formatScore(currentScore), formatScore(linkScore), seed)
+                AppLocale.format(
+                    stringResource(R.string.result_share_message),
+                    formatScore(currentScore, showScoreDecimals),
+                    formatScore(linkScore, showScoreDecimals),
+                    seed
+                )
             }
             LaunchedEffect(popUp) { playPopUpFeedback(gamePopUpInfo.feedbackType) }
             LinkGameResultPopUp(

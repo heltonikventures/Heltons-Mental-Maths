@@ -127,6 +127,24 @@ class GameRecordMigrationTest {
     }
 
     @Test
+    fun survivalAndMemoryScoresAreRecalculated() {
+        migrationHelper.createDatabase(TEST_DATABASE, 3).use { database ->
+            database.insertGameFromVersion3(id = 1, solvedProblems = "[]", gameMode = GameMode.SURVIVAL)
+            database.insertGameFromVersion3(id = 2, solvedProblems = "[]", gameMode = GameMode.MEMORY)
+            database.insertGameFromVersion3(id = 3, solvedProblems = "[]", gameMode = GameMode.PROBLEMS)
+            database.insertGameFromVersion3(id = 4, solvedProblems = "[]", gameMode = GameMode.SURVIVAL, score = 0f)
+        }
+
+        migrateToLatestVersion()
+
+        val scores = withMigratedDao { dao -> (1..4).map { id -> requireNotNull(dao.findById(id)).score } }
+        assertEquals(18.5f, scores[0], 0.001f)
+        assertEquals(18.5f, scores[1], 0.001f)
+        assertEquals(12.5f, scores[2], 0f)
+        assertEquals(0f, scores[3], 0f)
+    }
+
+    @Test
     fun newGamesGetNewIdsAfterMigration() {
         migrationHelper.createDatabase(TEST_DATABASE, 1).use { database ->
             database.insertLegacyGame(id = 5, isModeEnabled = true, problemsColumn = "taskResults", "[]")
@@ -178,7 +196,12 @@ class GameRecordMigrationTest {
         )
     }
 
-    private fun SupportSQLiteDatabase.insertGameFromVersion3(id: Int, solvedProblems: String) {
+    private fun SupportSQLiteDatabase.insertGameFromVersion3(
+        id: Int,
+        solvedProblems: String,
+        gameMode: GameMode = GameMode.PROBLEMS,
+        score: Float = 12.5f
+    ) {
         execSQL(
             """
             INSERT INTO game_records (
@@ -188,9 +211,9 @@ class GameRecordMigrationTest {
                 totalAnswers, correctAnswers, activeTime, totalTime, activeScore, totalScore, seed,
                 solvedProblems
             )
-            VALUES (?, 'PROBLEMS', 2, 1, 3, 2, 4, 3, 5, 4, 6, 3, 1, 45000, 50000, 12.5, 11.25, 987654321, ?)
+            VALUES (?, ?, 2, 1, 3, 2, 4, 3, 5, 4, 6, 3, 1, 45000, 50000, ?, 11.25, 987654321, ?)
             """.trimIndent(),
-            arrayOf<Any?>(id, solvedProblems)
+            arrayOf<Any?>(id, gameMode.name, score, solvedProblems)
         )
     }
 

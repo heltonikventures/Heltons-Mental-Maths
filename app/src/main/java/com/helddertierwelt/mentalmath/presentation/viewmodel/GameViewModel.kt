@@ -39,6 +39,7 @@ import com.helddertierwelt.mentalmath.domain.game.MemoryPhase
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.calculateScore
 import com.helddertierwelt.mentalmath.domain.game.hasRetryLeft
 import com.helddertierwelt.mentalmath.domain.game.toGameConfig
 import com.helddertierwelt.mentalmath.domain.settings.SettingsState
@@ -66,7 +67,6 @@ import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -740,7 +740,12 @@ class GameViewModel @Inject constructor(
             val id = startedGameRecordId?.await()?.toInt() ?: state.gameRecordId
             val gameRecord = createGameRecord(
                 state = state,
-                score = calculateScore(state, state.activeTime)
+                score = calculateScore(
+                    gameMode = state.gameMode,
+                    correctAnswers = state.correctAnswers,
+                    totalAnswers = state.totalAnswers,
+                    activeTime = state.activeTime
+                )
             ).copy(id = id)
 
             val newId = gameRecordRepository.insertGameRecord(gameRecord)
@@ -748,32 +753,6 @@ class GameViewModel @Inject constructor(
                 gameRecord.copy(id = newId.toInt())
             )
         }.join()
-    }
-
-    private fun calculateScore(state: GameState, time: Long): Float {
-        val seconds = max(0.1f, time.toTenths())
-        val correctAnswers = state.correctAnswers.toFloat()
-        val totalAnswers = max(1, state.totalAnswers).toFloat()
-
-        return when (state.gameMode) {
-            GameMode.PROBLEMS, GameMode.TIMED -> {
-                val minutes = seconds / 60f
-                10f * correctAnswers.pow(2f) / (minutes * totalAnswers)
-            }
-
-            GameMode.SURVIVAL -> {
-                val timeLimit = state.modeLimit * 10f
-                val timeRatio = seconds / (totalAnswers * timeLimit)
-                (correctAnswers * 10f - timeRatio * 10f).coerceAtLeast(0f)
-            }
-
-            GameMode.MEMORY -> {
-                val averageSeconds = seconds / totalAnswers
-                if (correctAnswers > 0f) correctAnswers * 10f + min(10f, 10f / averageSeconds) else 0f
-            }
-
-            GameMode.TRAINING -> correctAnswers / totalAnswers * 100f
-        }
     }
 
     private fun createGameRecord(state: GameState, score: Float = 0f): GameRecord {
@@ -797,9 +776,5 @@ class GameViewModel @Inject constructor(
     private fun saveState(newState: GameState) {
         _gameState.value = newState
         savedStateHandle["game_state"] = newState
-    }
-
-    private fun Long.toTenths(): Float {
-        return (this / 100L) / 10f
     }
 }

@@ -21,6 +21,9 @@ package com.helddertierwelt.mentalmath
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.helddertierwelt.mentalmath.domain.game.GameConfig
 import com.helddertierwelt.mentalmath.domain.game.Operation
+import com.helddertierwelt.mentalmath.domain.game.calculateScore
+import com.helddertierwelt.mentalmath.domain.result.GameResultInfoGenerator.getGameResultType
+import com.helddertierwelt.mentalmath.domain.result.GameResultType
 import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.createLink
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
@@ -88,6 +91,25 @@ class SettingsLinkUtilTest {
 
         assertTrue(isValidQueryParameter(link))
         assertEquals(memory, deserialize(link))
+    }
+
+    @Test
+    fun linksKeepTwoDecimalsOfTheScore() {
+        GameMode.entries.forEach { gameMode ->
+            val game = sharedGame.withConfig { copy(gameMode = gameMode) }.copy(challengerScore = 1009.8473f)
+            val link = serialize(game)
+
+            assertTrue(isValidQueryParameter(link))
+            assertEquals(1009.8473f, requireNotNull(deserialize(link).challengerScore), 0.0001f)
+        }
+    }
+
+    @Test
+    fun equalTimedGamesAreADraw() {
+        val score = calculateScore(GameMode.TIMED, correctAnswers = 80, totalAnswers = 90, activeTime = 180_000)
+        val game = sharedGame.withConfig { copy(gameMode = GameMode.TIMED) }.copy(challengerScore = score)
+
+        assertEquals(GameResultType.DRAW, getGameResultType(score, deserialize(serialize(game)).challengerScore))
     }
 
     @Test

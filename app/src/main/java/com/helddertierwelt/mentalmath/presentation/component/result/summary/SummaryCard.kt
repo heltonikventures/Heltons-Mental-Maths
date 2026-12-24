@@ -299,7 +299,11 @@ fun formatPercentage(percentage: Float): String {
     }
 }
 
-fun formatScore(score: Float): String {
-    return AppLocale.format("%,d", (score * 100).roundToInt())
+fun formatScore(score: Float, showDecimals: Boolean = false): String {
+    return if (showDecimals) {
+        AppLocale.format("%,.2f", score * 100)
+    } else {
+        AppLocale.format("%,d", (score * 100).roundToInt())
+    }
 }
 

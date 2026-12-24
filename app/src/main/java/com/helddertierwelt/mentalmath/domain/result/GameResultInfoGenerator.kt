@@ -20,31 +20,41 @@ package com.helddertierwelt.mentalmath.domain.result
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import kotlin.math.roundToInt
 
 object GameResultInfoGenerator {
+
+    fun getGameResultType(currentScore: Float, linkScore: Float?): GameResultType {
+        if (linkScore == null) return GameResultType.WAITING
+
+        val ownScore = (currentScore * 10_000).roundToInt()
+        val opponentScore = (linkScore * 10_000).roundToInt()
+
+        return when {
+            opponentScore == 0 && ownScore > 0 -> GameResultType.EASY_WIN
+            opponentScore == 0 -> GameResultType.ANYONE_HERE
+            ownScore == opponentScore -> GameResultType.DRAW
+            currentScore / linkScore > 1.1f -> GameResultType.WIN
+            ownScore > opponentScore -> GameResultType.CLOSE_WIN
+            currentScore / linkScore >= 0.9f -> GameResultType.CLOSE_DEFEAT
+            else -> GameResultType.DEFEAT
+        }
+    }
 
     @Composable
     fun getGamePopUpInfo(
         currentScore: Float,
         linkScore: Float?,
-        seed: Long
+        seed: Long,
+        showScoreDecimals: Boolean
     ): GameResultInfo {
-        val type = when {
-            linkScore == null -> GameResultType.WAITING
-            linkScore == 0f && currentScore > 0f -> GameResultType.EASY_WIN
-            linkScore == 0f && currentScore <= 0f -> GameResultType.ANYONE_HERE
-            currentScore / linkScore > 1.1f -> GameResultType.WIN
-            currentScore / linkScore > 1.0f -> GameResultType.CLOSE_WIN
-            currentScore / linkScore == 1.0f -> GameResultType.DRAW
-            currentScore / linkScore >= 0.9f -> GameResultType.CLOSE_DEFEAT
-            else -> GameResultType.DEFEAT
-        }
+        val type = getGameResultType(currentScore, linkScore)
 
         return GameResultInfo(
             icon = type.icon,
             color = type.color,
             title = stringResource(type.title),
-            description = type.getRandomDescription(currentScore, linkScore, seed),
+            description = type.getRandomDescription(currentScore, linkScore, seed, showScoreDecimals),
             feedbackType = type.feedbackType
         )
     }

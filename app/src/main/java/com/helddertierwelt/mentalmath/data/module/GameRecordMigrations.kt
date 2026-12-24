@@ -24,6 +24,7 @@ import com.helddertierwelt.mentalmath.data.converter.SolvedProblemConverter
 import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.game.ProblemStatus
 import com.helddertierwelt.mentalmath.domain.game.SolvedProblem
+import com.helddertierwelt.mentalmath.domain.game.calculateScore
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -406,6 +407,39 @@ object GameRecordMigrations {
                 ON game_records (seed, startedAt, totalAnswers, gameMode)
                 """.trimIndent()
             )
+
+            recalculateSurvivalAndMemoryScores(db)
+        }
+    }
+
+    private fun recalculateSurvivalAndMemoryScores(db: SupportSQLiteDatabase) {
+        val newScores = mutableMapOf<Int, Float>()
+
+        db.query(
+            """
+            SELECT id, gameMode, correctAnswers, totalAnswers, activeTime
+            FROM game_records
+            WHERE gameMode IN ('SURVIVAL', 'MEMORY') AND score > 0
+            """.trimIndent()
+        ).use { cursor ->
+            val idIndex = cursor.getColumnIndexOrThrow("id")
+            val gameModeIndex = cursor.getColumnIndexOrThrow("gameMode")
+            val correctAnswersIndex = cursor.getColumnIndexOrThrow("correctAnswers")
+            val totalAnswersIndex = cursor.getColumnIndexOrThrow("totalAnswers")
+            val activeTimeIndex = cursor.getColumnIndexOrThrow("activeTime")
+
+            while (cursor.moveToNext()) {
+                newScores[cursor.getInt(idIndex)] = calculateScore(
+                    gameMode = GameMode.valueOf(cursor.getString(gameModeIndex)),
+                    correctAnswers = cursor.getInt(correctAnswersIndex),
+                    totalAnswers = cursor.getInt(totalAnswersIndex),
+                    activeTime = cursor.getLong(activeTimeIndex)
+                )
+            }
+        }
+
+        newScores.forEach { (id, score) ->
+            db.execSQL("UPDATE game_records SET score = ? WHERE id = ?", arrayOf<Any?>(score, id))
         }
     }
 

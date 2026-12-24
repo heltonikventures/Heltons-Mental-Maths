@@ -30,4 +30,5 @@ object GameLimits {
     const val TRAINING_UNLIMITED_RETRIES_LIMIT = 5
     const val TRAINING_MAX_PROBLEMS = 100
     const val LIVES = 3
+    const val SCORE_NO_BONUS_SECONDS = 100
 }

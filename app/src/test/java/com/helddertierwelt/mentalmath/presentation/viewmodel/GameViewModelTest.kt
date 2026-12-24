@@ -212,6 +212,21 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `survival - slow game gets a smaller time bonus`() = runGameTest {
+        startGame(GameMode.SURVIVAL, limit = 5)
+
+        repeat(2) {
+            advanceTime(50.seconds)
+            answerCorrectly()
+        }
+        repeat(3) { answerWrong() }
+
+        val record = gameRecordDao.records.single()
+        assertEquals(5, record.totalAnswers)
+        assertEquals(27.98f, record.score, 0.03f)
+    }
+
+    @Test
     fun `time in the background is not counted`() = runGameTest {
         startGame(GameMode.TIMED, limit = 1)
 
@@ -866,7 +881,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `memory - score counts the correct answers plus a small time bonus`() = runGameTest {
+    fun `memory - fast game gets almost the full time bonus`() = runGameTest {
         startGame(GameMode.MEMORY)
 
         repeat(2) {
@@ -878,9 +893,7 @@ class GameViewModelTest {
             answerWrong()
         }
 
-        val score = gameRecordDao.records.single().score
-        assertTrue(score > 20f)
-        assertTrue(score <= 30f)
+        assertEquals(29.95f, gameRecordDao.records.single().score, 0.04f)
     }
 
     @Test

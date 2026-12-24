@@ -26,6 +26,7 @@ import com.helddertierwelt.mentalmath.domain.game.Operation
 import com.helddertierwelt.mentalmath.domain.settings.enums.GameMode
 import java.math.BigInteger
 import java.util.Locale
+import kotlin.math.roundToInt
 
 object SettingsLinkUtil {
 
@@ -63,7 +64,7 @@ object SettingsLinkUtil {
             }
             add("%019d".format(Locale.ENGLISH, config.seed))
             if (linkGame.challengerScore != null) {
-                add("%06d".format(Locale.ENGLISH, (linkGame.challengerScore * 100).toInt()))
+                add("%08d".format(Locale.ENGLISH, (linkGame.challengerScore * 10_000).roundToInt()))
             }
         }.joinToString("").toBigInteger().toByteArray()
 
@@ -76,11 +77,16 @@ object SettingsLinkUtil {
         val rawString = BigInteger(byteArray).toString()
         val bigIntString = when (rawString.length) {
             in 28..29 -> rawString.padStart(29, '0') // without score
-            in 34..35 -> rawString.padStart(35, '0') // with score
+            in 34..35 -> rawString.padStart(35, '0') // with score from version 31 or older
+            in 36..37 -> rawString.padStart(37, '0') // with score and two decimals
             else -> rawString
         }
 
-        val hasScore = bigIntString.length == 35
+        val challengerScore = when (bigIntString.length) {
+            35 -> bigIntString.substring(29, 35).toInt() / 100f
+            37 -> bigIntString.substring(29, 37).toInt() / 10_000f
+            else -> null
+        }
 
         // the ranges start at index 2, two digits per operation, a disabled operation is 0 to 0
         val operatorRanges = buildMap {
@@ -109,7 +115,7 @@ object SettingsLinkUtil {
 
         return LinkGame(
             config = config,
-            challengerScore = if (hasScore) bigIntString.substring(29, 35).toInt() / 100f else null
+            challengerScore = challengerScore
         )
     }
 
@@ -121,6 +127,7 @@ object SettingsLinkUtil {
             val bigIntString = when (rawString.length) {
                 in 28..29 -> rawString.padStart(29, '0')
                 in 34..35 -> rawString.padStart(35, '0')
+                in 36..37 -> rawString.padStart(37, '0')
                 else -> return false
             }
             Log.d("SettingsLinkUtil", "bigIntString: $bigIntString")

@@ -101,14 +101,20 @@ enum class GameResultType(
     fun getRandomDescription(
         currentScore: Float,
         linkScore: Float?,
-        seed: Long
+        seed: Long,
+        showScoreDecimals: Boolean
     ): String {
 
         val template = stringResource(descriptions.random())
         return if (linkScore == null) {
             AppLocale.format(template, formatScore(currentScore), seed)
         } else {
-            AppLocale.format(template, formatScore(currentScore), formatScore(linkScore), seed)
+            AppLocale.format(
+                template,
+                formatScore(currentScore, showScoreDecimals),
+                formatScore(linkScore, showScoreDecimals),
+                seed
+            )
         }
     }
 }
