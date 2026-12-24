@@ -85,8 +85,11 @@ A simple and minimalist app design with no unnecessary elements or distractions,
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png" alt="Main Screen" width="30%">
 </p>
 
+## How to Play
+New to "Mental Math"? The [How to Play](https://mental-math.codeberg.page/how-to-play/) page walks you through the app screen by screen and explains all its features.
+
 ## Keyboard Controls
-There are two key layouts, one for the numpad and one for keyboards without it, which can be mixed freely. The game screen has its own controls, because the digit keys are needed for your answers there.
+There are two key layouts, one for the numpad and one for keyboards without it, which can be mixed freely. The game screen has its own controls, because the digit keys are needed for your answers there. A short demo on the [How to Play](https://mental-math.codeberg.page/how-to-play/#keyboard-controls) page shows the controls in action.
 
 <table>
 <tr>
@@ -125,7 +128,7 @@ There are two key layouts, one for the numpad and one for keyboards without it, 
 
 • The cursor appears with the first navigation key and disappears on touch. Holding a key keeps it moving, and at the end it continues from the other end.  
 • On a difficulty slider, 4 / A moves the left handle to the left and 6 / D the right handle to the right. Past its end, a handle jumps to the other one, so every range can be set. 5 / Space toggles the operation.  
-• In the history, 7 / Q switches the mode filter on the far left instead, since there is no left button in the top bar. Holding + − * /, or 5 / Space on an operation, opens its difficulty filter.  
+• In the history, 7 / Q switches the mode filter on the far left instead, since there is no left button in the top bar. Holding + − * / or holding 5 / Space on an operation filter lets you choose a difficulty range.  
 • Switching the number pad side only works in landscape, where the number pad sits at the screen edge.  
 
 ## Certificate Verification
