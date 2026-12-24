@@ -21,11 +21,14 @@ package com.helddertierwelt.mentalmath.presentation.component.popup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.helddertierwelt.mentalmath.R
+import com.helddertierwelt.mentalmath.domain.settings.AppLocale
 import com.helddertierwelt.mentalmath.presentation.theme.green
 import com.helddertierwelt.mentalmath.presentation.theme.red
+import java.time.LocalDate
 
 @Composable
 fun DailyReminderPopUp(
+    expiredDate: LocalDate?,
     onDismissRequest: () -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit
@@ -35,7 +38,11 @@ fun DailyReminderPopUp(
         onConfirm = onConfirm,
         onCancel = onCancel,
         title = stringResource(R.string.daily_challenge),
-        description = stringResource(R.string.daily_reminder_popup_description),
+        description = if (expiredDate != null) {
+            stringResource(R.string.daily_reminder_popup_expired_description, AppLocale.formatDayAndMonth(expiredDate))
+        } else {
+            stringResource(R.string.daily_reminder_popup_description)
+        },
         confirmationText = stringResource(R.string.app_link_popup_confirmation_text),
         cancelText = stringResource(R.string.cancel),
         dismissColor = red,

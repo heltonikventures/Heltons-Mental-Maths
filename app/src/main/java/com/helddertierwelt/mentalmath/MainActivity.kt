@@ -36,6 +36,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.helddertierwelt.mentalmath.data.notification.EXTRA_DAILY_REMINDER
+import com.helddertierwelt.mentalmath.data.notification.EXTRA_DAILY_REMINDER_DATE
 import com.helddertierwelt.mentalmath.domain.feedback.FeedbackType
 import com.helddertierwelt.mentalmath.domain.game.DailyChallenge
 import com.helddertierwelt.mentalmath.domain.settings.SettingsLinkUtil.deserialize
@@ -75,7 +76,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             lifecycleScope.launch {
                 if (intent.getBooleanExtra(EXTRA_DAILY_REMINDER, false)) {
-                    handleDailyReminderIntent()
+                    handleDailyReminderIntent(intent)
                 } else if (intent.data != null) {
                     handleDeepLinkIntent(intent)
                 }
@@ -167,8 +168,9 @@ class MainActivity : ComponentActivity() {
                     }
 
                     // Daily challenge reminder pop up
-                    MainActivityViewModel.PopUp.DailyReminder -> {
+                    is MainActivityViewModel.PopUp.DailyReminder -> {
                         DailyReminderPopUp(
+                            expiredDate = popUp.expiredDate,
                             onDismissRequest = { mainActivityViewModel.closePopUp() },
                             onConfirm = {
                                 resultViewModel.closeAllPopUps()
@@ -201,16 +203,20 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         lifecycleScope.launch {
             if (intent.getBooleanExtra(EXTRA_DAILY_REMINDER, false)) {
-                handleDailyReminderIntent()
+                handleDailyReminderIntent(intent)
             } else if (intent.data != null) {
                 handleDeepLinkIntent(intent)
             }
         }
     }
 
-    private suspend fun handleDailyReminderIntent() {
-        if (settingsViewModel.loadDailyStatus().isPlayable) {
-            mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DailyReminder)
+    private suspend fun handleDailyReminderIntent(intent: Intent) {
+        val dailyStatus = settingsViewModel.loadDailyStatus()
+        if (dailyStatus.isPlayable) {
+            val reminderDate = intent.getStringExtra(EXTRA_DAILY_REMINDER_DATE)?.let { LocalDate.parse(it) }
+            val isExpired = reminderDate != null && reminderDate < dailyStatus.today && dailyStatus.streak == 0
+            val expiredDate = if (isExpired) reminderDate else null
+            mainActivityViewModel.showPopUp(MainActivityViewModel.PopUp.DailyReminder(expiredDate))
         }
     }
 

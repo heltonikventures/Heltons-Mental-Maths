@@ -25,6 +25,7 @@ import com.helddertierwelt.mentalmath.domain.settings.LinkGame
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
@@ -35,7 +36,7 @@ class MainActivityViewModel @Inject constructor(
         data class DeepLink(val linkGame: LinkGame, val isDailyChallenge: Boolean) : PopUp
         data object AlreadyPlayed : PopUp
         data object DailyNotAvailable : PopUp
-        data object DailyReminder : PopUp
+        data class DailyReminder(val expiredDate: LocalDate?) : PopUp
     }
 
     private val _popUp = MutableStateFlow<PopUp?>(null)

@@ -44,6 +44,7 @@ import java.time.LocalDate
 
 private const val CHANNEL_ID = "mental_math"
 const val EXTRA_DAILY_REMINDER = "daily_reminder"
+const val EXTRA_DAILY_REMINDER_DATE = "daily_reminder_date"
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -55,28 +56,30 @@ class NotificationWorker(context: Context, workerParams: WorkerParameters) : Cor
 
     override suspend fun doWork(): Result {
         val notificationMode = repeatIntervalToMode(inputData.getInt("repeat_interval_days", 0))
-        val dailyStreak = if (notificationMode == NotificationMode.DAILY) loadStreakIfDailyOpen() else 0
+        val today = LocalDate.now()
+        val dailyStreak = if (notificationMode == NotificationMode.DAILY) loadStreakIfDailyOpen(today) else 0
+        val dailyTitle = "${applicationContext.getString(R.string.daily_challenge)} ${AppLocale.formatDayAndMonth(today)}"
 
         when (dailyStreak) {
             0 -> {
                 showNotification(
                     title = applicationContext.getString(R.string.notification_title),
                     text = applicationContext.getString(R.string.notification_text),
-                    isDailyReminder = false
+                    dailyDate = null
                 )
             }
             1 -> {
                 showNotification(
-                    title = applicationContext.getString(R.string.daily_challenge),
+                    title = dailyTitle,
                     text = applicationContext.getString(R.string.daily_notification_text_one),
-                    isDailyReminder = true
+                    dailyDate = today
                 )
             }
             else -> {
                 showNotification(
-                    title = applicationContext.getString(R.string.daily_challenge),
+                    title = dailyTitle,
                     text = AppLocale.format(applicationContext.getString(R.string.daily_notification_text_other), dailyStreak),
-                    isDailyReminder = true
+                    dailyDate = today
                 )
             }
         }
@@ -90,22 +93,23 @@ class NotificationWorker(context: Context, workerParams: WorkerParameters) : Cor
         return Result.success()
     }
 
-    private suspend fun loadStreakIfDailyOpen(): Int {
+    private suspend fun loadStreakIfDailyOpen(today: LocalDate): Int {
         val gameRecordRepository = EntryPointAccessors
             .fromApplication(applicationContext, NotificationWorkerEntryPoint::class.java)
             .gameRecordRepository()
-        val dailyStatus = DailyChallenge.status(gameRecordRepository.findPlayedDailies(), LocalDate.now())
+        val dailyStatus = DailyChallenge.status(gameRecordRepository.findPlayedDailies(), today)
         return if (dailyStatus.isPlayable) dailyStatus.streak else 0
     }
 
-    private fun showNotification(title: String, text: String, isDailyReminder: Boolean) {
+    private fun showNotification(title: String, text: String, dailyDate: LocalDate?) {
         createNotificationChannel()
         val notificationManager =
             applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            putExtra(EXTRA_DAILY_REMINDER, isDailyReminder)
+            putExtra(EXTRA_DAILY_REMINDER, dailyDate != null)
+            putExtra(EXTRA_DAILY_REMINDER_DATE, dailyDate?.toString())
         }
         val pendingIntent = PendingIntent.getActivity(
             applicationContext,

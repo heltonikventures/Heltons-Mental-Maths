@@ -18,6 +18,9 @@ along with this program.  If not, see https://www.gnu.org/licenses/gpl-3.0.md.
 
 package com.helddertierwelt.mentalmath.domain.settings
 
+import android.text.format.DateFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 object AppLocale {
@@ -26,4 +29,9 @@ object AppLocale {
 
     fun format(format: String, vararg args: Any?): String =
         format.format(westernDigits, *args)
+
+    fun formatDayAndMonth(date: LocalDate): String {
+        val pattern = DateFormat.getBestDateTimePattern(westernDigits, "dM")
+        return date.format(DateTimeFormatter.ofPattern(pattern, westernDigits))
+    }
 }

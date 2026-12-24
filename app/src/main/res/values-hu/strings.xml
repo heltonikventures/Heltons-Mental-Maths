@@ -103,9 +103,10 @@
     <string name="notification_channel_description">Emlékeztetők a fejszámolás gyakorlásához</string>
     <string name="notification_title">Emlékeztető</string>
     <string name="notification_text">Szánj egy percet a fejszámolásra + − × ÷</string>
-    <string name="daily_notification_text_one">1 nap zsinórban! Ne szakadjon meg ma a sorozatod</string>
-    <string name="daily_notification_text_other">%s nap zsinórban! Ne szakadjon meg ma a sorozatod</string>
+    <string name="daily_notification_text_one">1 nap zsinórban! Játssz éjfél előtt, hogy ne szakadjon meg</string>
+    <string name="daily_notification_text_other">%s nap zsinórban! Játssz éjfél előtt, hogy ne szakadjon meg</string>
     <string name="daily_reminder_popup_description">Játszd le a mai kihívást, hogy ne szakadjon meg a sorozatod!\n\nA jelenlegi játékállás elvész.</string>
+    <string name="daily_reminder_popup_expired_description">A napi kihívás (%s) lejárt. Játszd le a mait, és kezdj új sorozatot!\n\nA jelenlegi játékállás elvész.</string>
     <string name="daily_done_popup_reminder_tip">Tipp: Kapcsold be a menüben a napi emlékeztetőt, hogy ne maradj le egy kihívásról sem</string>
     <string name="reset_app_popup_title">Visszaállítod az alkalmazást?</string>
     <string name="reset_app_popup_description">Törli az összes pontszámot és beállítást.</string>

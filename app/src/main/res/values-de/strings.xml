@@ -103,9 +103,10 @@
     <string name="notification_channel_description">Erinnerungen zum Kopfrechnen</string>
     <string name="notification_title">Erinnerung</string>
     <string name="notification_text">Nimm dir einen Moment zum Kopfrechnen + − × ÷</string>
-    <string name="daily_notification_text_one">1 Tag in Folge! Halte deine Serie heute am Leben</string>
-    <string name="daily_notification_text_other">%s Tage in Folge! Halte deine Serie heute am Leben</string>
+    <string name="daily_notification_text_one">1 Tag in Folge! Spiel vor Mitternacht weiter</string>
+    <string name="daily_notification_text_other">%s Tage in Folge! Spiel vor Mitternacht weiter</string>
     <string name="daily_reminder_popup_description">Spiel die heutige Challenge und halte deine Serie am Leben!\n\nEin laufendes Spiel wird dadurch beendet.</string>
+    <string name="daily_reminder_popup_expired_description">Die Challenge vom %s ist vorbei. Spiel die heutige und starte eine neue Serie!\n\nEin laufendes Spiel wird dadurch beendet.</string>
     <string name="daily_done_popup_reminder_tip">Tipp: Schalte im Menü die tägliche Erinnerung ein, damit du keine Challenge verpasst</string>
     <string name="reset_app_popup_title">App zurücksetzen?</string>
     <string name="reset_app_popup_description">Löscht alle Scores und Einstellungen.</string>

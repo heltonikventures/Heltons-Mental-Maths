@@ -103,9 +103,10 @@
     <string name="notification_channel_description">Promemoria per esercitarsi con il calcolo mentale</string>
     <string name="notification_title">Promemoria</string>
     <string name="notification_text">Prenditi un momento per esercitarti con il calcolo mentale + − × ÷</string>
-    <string name="daily_notification_text_one">1 giorno di fila! Mantieni viva la tua serie oggi</string>
-    <string name="daily_notification_text_other">%s giorni di fila! Mantieni viva la tua serie oggi</string>
+    <string name="daily_notification_text_one">1 giorno di fila! Gioca prima di mezzanotte per continuare</string>
+    <string name="daily_notification_text_other">%s giorni di fila! Gioca prima di mezzanotte per continuare</string>
     <string name="daily_reminder_popup_description">Gioca la sfida di oggi e mantieni viva la tua serie!\n\nI progressi della partita attuale andranno perduti.</string>
+    <string name="daily_reminder_popup_expired_description">La sfida del %s è terminata. Gioca quella di oggi e inizia una nuova serie!\n\nI progressi della partita attuale andranno perduti.</string>
     <string name="daily_done_popup_reminder_tip">Suggerimento: attiva il promemoria giornaliero nel menu per non perdere nessuna sfida</string>
     <string name="reset_app_popup_title">Ripristinare l\'app?</string>
     <string name="reset_app_popup_description">Cancella tutti i punteggi e le impostazioni.</string>

@@ -167,9 +167,10 @@
     <string name="notification_channel_description">Påminnelser om att träna huvudräkning</string>
     <string name="notification_title">Påminnelse</string>
     <string name="notification_text">Ta en stund och träna huvudräkning + − × ÷</string>
-    <string name="daily_notification_text_one">1 dag i rad! Håll liv i din svit i dag</string>
-    <string name="daily_notification_text_other">%s dagar i rad! Håll liv i din svit i dag</string>
+    <string name="daily_notification_text_one">1 dag i rad! Spela före midnatt för att fortsätta</string>
+    <string name="daily_notification_text_other">%s dagar i rad! Spela före midnatt för att fortsätta</string>
     <string name="daily_reminder_popup_description">Spela dagens utmaning och håll liv i din svit!\n\nDina aktuella framsteg i spelet går förlorade.</string>
+    <string name="daily_reminder_popup_expired_description">Utmaningen den %s är över. Spela dagens och starta en ny svit!\n\nDina aktuella framsteg i spelet går förlorade.</string>
     <string name="daily_done_popup_reminder_tip">Tips: Slå på den dagliga påminnelsen i menyn så missar du aldrig en utmaning</string>
     <string name="app_link_training_popup_title">Starta träning från länken?</string>
     <string name="app_link_popup_description_training">Starta ett träningspass med förvalda inställningar och uppgifter.\n\nDina aktuella framsteg i spelet går förlorade.</string>
