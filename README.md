@@ -190,12 +190,12 @@ If you enjoy this app, you can support me via [Ko-fi](https://ko-fi.com/mental_m
 ## Contact
 Feel free to contact me for questions, feedback, issues or any other reason:
 
-Alexander Goy  
+ilemona Ikani  
 aka HeldDerTierwelt  
 mental_math_app@pm.me
 
 ## License Information
-Mental Math © 2025-2026 HeldDerTierwelt  
+Mental Math © 2026 - 2027 HeldDerTierwelt  
 This project is licensed under the [GNU General Public License Version 3 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html).
 
 <p align="center">
