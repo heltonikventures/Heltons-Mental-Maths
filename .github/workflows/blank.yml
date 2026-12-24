@@ -16,10 +16,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-name: CI
+
 
 # Controls when the workflow will run
-on:
   # Triggers the workflow on push or
 
   # Allows you to run this workflow manually from the Actions tab
