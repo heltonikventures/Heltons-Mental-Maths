@@ -4,7 +4,7 @@
 </p>
 
 ## App Overview
-"Mental Math" is a simple and clean Android app for mental arithmetic training. You can practice on your own or challenge friends to compete and improve your skills. The app is [open source](https://codeberg.org/Mental-Math/MentalMath) and respects your privacy.
+"Heltons Mental Math" is a simple and clean Android app for mental arithmetic training. You can practice on your own or challenge friends to compete and improve your skills. The app is [open source](https://codeberg.org/Mental-Math/MentalMath) and respects your privacy.
 
 <p align="center">
   <a href="https://f-droid.org/packages/com.helddertierwelt.mentalmath/">
